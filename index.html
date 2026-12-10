@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEARCH () — หาเพื่อน & เพื่อนร่วมงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-primary: #1565c0;
+      --blue-deep: #0d47a1;
+      --blue-accent: #2b95f6;
+      --blue-soft: #e6f2ff;
+      --blue-tint: #f2f8ff;
+      --ink: #1565c0;
+      --ink-body: #1e4b82;
+      --muted: #5882b2;
+      --red-action: #dc2626;
+      --sec-top: #ffffff;
+      --sec-search: #f5faff;
+      --sec-banner: #ebf5ff;
+      --sec-hub: #f7fbff;
+      --sec-feed: #ffffff;
+      --surface-card: #ffffff;
+      --shadow-lux: 0 14px 34px rgba(21, 101, 192, 0.08);
+      --shadow-soft: 0 6px 18px rgba(21, 101, 192, 0.05);
+    }
+
+    body.dark-mode {
+      --blue-primary: #60a5fa;
+      --blue-deep: #93c5fd;
+      --blue-accent: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --blue-tint: rgba(30, 41, 59, 0.72);
+      --ink: #93c5fd;
+      --ink-body: #bfdbfe;
+      --muted: #7dd3fc;
+      --red-action: #f87171;
+      --sec-top: rgba(15, 23, 42, 0.92);
+      --sec-search: #0e1a2e;
+      --sec-banner: #13233d;
+      --sec-hub: #0d182b;
+      --sec-feed: #09111f;
+      --surface-card: #132138;
+      --shadow-lux: 0 14px 34px rgba(2, 6, 23, 0.45);
+      --shadow-soft: 0 6px 18px rgba(2, 6, 23, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      min-height: 100vh;
+      background: var(--sec-feed);
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* ส่วนหัวเว็บไซต์ คงอยู่ด้านบนตลอดเวลาเมื่อเลื่อนหน้า */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--sec-top);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 6px 22px rgba(21, 101, 192, 0.07);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .logo-only-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: var(--blue-tint);
+      border-radius: 13px;
+      padding: 3px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .logo-only-btn:hover { transform: scale(1.04); }
+    .logo-only-btn img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* กรอบขาวเล็กแสดง STATUS สีแดง / สีเขียว */
+    .status-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1565c0;
+      box-shadow: var(--shadow-soft);
+    }
+    body.dark-mode .status-box { background: var(--surface-card); color: var(--ink); }
+    .status-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+      flex-shrink: 0;
+    }
+    .status-box.is-logged-in .status-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--blue-tint);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { color: var(--blue-primary); }
+    .nav-btn.active {
+      background: var(--surface-card);
+      color: var(--blue-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gear-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 11px;
+      border: none;
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.2s ease;
+    }
+    .btn-gear-icon:hover { transform: rotate(35deg); background: var(--blue-soft); }
+    .btn-gear-icon svg { width: 17px; height: 17px; }
+
+    .btn-start-work {
+      border: none;
+      background: #fff1f2;
+      color: var(--red-action);
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    body.dark-mode .btn-start-work { background: rgba(248, 113, 113, 0.14); }
+    .btn-start-work:hover { filter: brightness(0.97); }
+
+    .btn-primary-lux {
+      border: none;
+      background: linear-gradient(135deg, #2b95f6, #1565c0);
+      color: #ffffff;
+      padding: 7px 15px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(21, 101, 192, 0.22);
+      transition: 0.2s;
+    }
+    .btn-primary-lux:hover { filter: brightness(1.06); }
+
+    .btn-ghost-lux {
+      border: none;
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      padding: 7px 13px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-ghost-lux:hover { background: var(--blue-soft); }
+
+    .user-logged-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      padding: 4px 12px 4px 5px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+    .user-logged-btn img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--blue-soft);
+    }
+
+    /* สัดส่วนสีพื้นหลังแยกโซน ไม่ใช้กรอบเส้นทึบ */
+    .band-search {
+      background: var(--sec-search);
+      padding: 26px 16px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .band-banner {
+      background: var(--sec-banner);
+      padding: 14px 16px;
+    }
+    .band-hub {
+      background: var(--sec-hub);
+      padding: 24px 16px 22px;
+    }
+    .band-feed {
+      background: var(--sec-feed);
+      padding: 24px 16px 64px;
+    }
+    .band-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* ปุ่มนักศึกษา / คนทำงาน ที่น่าสนใจ */
+    .aud-showcase {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .aud-pill-card {
+      border: none;
+      background: var(--surface-card);
+      color: var(--blue-primary);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .aud-pill-card:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: var(--shadow-lux);
+    }
+    .aud-pill-card.active {
+      background: linear-gradient(135deg, #2b95f6, #1565c0);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(21, 101, 192, 0.26);
+    }
+    .aud-badge-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .aud-pill-card.active .aud-badge-icon {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* ปุ่มค้นหาไฟวิ่งรอบๆ เหมือน Google AI */
+    .ai-beam-shell {
+      max-width: 650px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 999px;
+      padding: 2.5px;
+      overflow: hidden;
+      background: rgba(21, 101, 192, 0.12);
+      box-shadow: var(--shadow-lux);
+    }
+    .ai-beam-shell::before {
+      content: '';
+      position: absolute;
+      inset: -140%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        #60a5fa 55deg,
+        #ffffff 95deg,
+        #38bdf8 135deg,
+        transparent 200deg,
+        #93c5fd 275deg,
+        transparent 360deg
+      );
+      animation: aiOrbit 4.2s linear infinite;
+      z-index: 0;
+    }
+    @keyframes aiOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    .search-capsule {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-card);
+      border-radius: 999px;
+      padding: 8px 14px 8px 18px;
+    }
+    .search-capsule input {
+      flex: 1; min-width: 90px; border: none; background: transparent;
+      font-family: inherit; font-size: 0.92rem; color: var(--blue-primary); outline: none;
+    }
+    .search-capsule input::placeholder { color: var(--muted); }
+
+    .ai-switch {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px;
+      border-radius: 999px; cursor: pointer; user-select: none; flex-shrink: 0;
+    }
+    .ai-switch-label {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 0.8rem; font-weight: 700; color: var(--blue-primary);
+    }
+    .switch-track {
+      width: 34px; height: 19px; background: #d5e6fb; border-radius: 999px;
+      position: relative; transition: 0.25s;
+    }
+    .switch-thumb {
+      width: 15px; height: 15px; background: #fff; border-radius: 50%;
+      position: absolute; top: 2px; left: 2px; transition: 0.25s;
+      box-shadow: 0 2px 4px rgba(21, 101, 192, 0.16);
+    }
+    .ai-switch.on .switch-track { background: #1565c0; }
+    .ai-switch.on .switch-thumb { transform: translateX(15px); }
+
+    /* ลูกเล่นหุ่นยนต์ AI วิ่งผ่านเมื่อกดปุ่ม AI */
+    .ai-robot-runner {
+      position: fixed;
+      top: 76px;
+      left: -80px;
+      z-index: 55;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #1565c0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(21, 101, 192, 0.22);
+      opacity: 0;
+    }
+    .ai-robot-runner.run {
+      opacity: 1;
+      animation: robotDash 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes robotDash {
+      0% { left: -90px; transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+      100% { left: calc(100vw + 90px); transform: translateY(0) rotate(-2deg); }
+    }
+
+    .ai-prompt-wrap { display: none; max-width: 650px; margin: 10px auto 0; }
+    .ai-prompt-wrap.show { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .ai-prompt-box {
+      background: var(--surface-card);
+      border-radius: 18px; padding: 8px 12px; display: flex; flex-wrap: wrap;
+      align-items: center; gap: 8px; box-shadow: var(--shadow-soft);
+    }
+    .ai-prompt-box input {
+      flex: 1; min-width: 160px; border: none; background: transparent;
+      font-family: inherit; font-size: 0.88rem; color: var(--blue-primary); outline: none;
+    }
+    .ai-prompt-box input::placeholder { color: var(--muted); }
+    .btn-try {
+      border: none; background: var(--blue-tint); color: var(--blue-primary);
+      font-family: inherit; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .btn-ai-send {
+      width: 30px; height: 30px; border: none; border-radius: 50%;
+      background: #1565c0; color: #fff; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* พื้นที่แบนเนอร์โฆษณา (เว้นไว้ ยังไม่ทำรายละเอียด) */
+    .ad-banner-slot {
+      min-height: 76px;
+      border-radius: 18px;
+      background: var(--surface-card);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* หมวดหมู่ แบ่งด้วยสีพื้นหลัง ไม่ตีกรอบหนา */
+    .macro-bar {
+      display: flex; justify-content: space-between; gap: 10px; overflow-x: auto;
+      padding-bottom: 14px; margin-bottom: 16px; scrollbar-width: none;
+    }
+    .macro-bar::-webkit-scrollbar { display: none; }
+    .macro-btn {
+      border: none; background: transparent; font-family: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      min-width: 104px; padding: 6px 10px; border-radius: 14px; color: var(--muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .macro-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--surface-card); box-shadow: var(--shadow-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 1.08rem;
+      color: var(--blue-primary);
+    }
+    .macro-label { font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+    .macro-btn.active { background: var(--blue-soft); color: var(--blue-primary); }
+
+    .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 768px) { .topic-grid { grid-template-columns: repeat(4, 1fr); } }
+    .topic-tile {
+      height: 76px; border-radius: 16px; border: none;
+      padding: 12px; cursor: pointer; text-align: left; display: flex; align-items: flex-end;
+      font-family: inherit; box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .topic-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lux); }
+    .topic-tile.selected { box-shadow: 0 0 0 3px #1565c0, var(--shadow-lux); }
+    .topic-tile.extra-topic { display: none; }
+    .topic-grid.expanded .topic-tile.extra-topic { display: flex; }
+    .tile-label {
+      font-size: 0.88rem; font-weight: 700; color: #1565c0;
+      background: rgba(255, 255, 255, 0.94); padding: 3px 10px; border-radius: 9px;
+    }
+    .hub-bottom { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .filter-info { font-size: 0.8rem; color: var(--muted); }
+    .btn-more {
+      border: none; background: transparent; color: var(--blue-primary);
+      font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; margin-left: auto;
+    }
+
+    /* Feed Header & Cards */
+    .feed-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    .feed-title { font-size: 1rem; font-weight: 700; color: var(--blue-primary); }
+    .sort-select {
+      padding: 7px 12px; border-radius: 11px; border: none;
+      background: var(--blue-tint); box-shadow: var(--shadow-soft);
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--blue-primary); outline: none;
+    }
+
+    .feed-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 680px) { .feed-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .feed-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .friend-card {
+      background: var(--surface-card);
+      border-radius: 20px;
+      overflow: hidden; box-shadow: var(--shadow-soft); display: flex; flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer;
+    }
+    .friend-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lux); }
+    .card-cover { position: relative; height: 120px; background: var(--blue-soft); }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-layer {
+      position: absolute; inset: 8px; display: flex; flex-direction: column;
+      justify-content: space-between; pointer-events: none;
+    }
+    .cover-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pill-topic {
+      background: #ffffff; color: #1565c0;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.1);
+    }
+    .pill-rate {
+      background: #ffffff; color: #1565c0;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.1);
+    }
+    .pill-law {
+      align-self: flex-start; background: #ffffff; color: #1565c0;
+      font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    }
+    .card-body { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .person-line { display: flex; align-items: center; gap: 9px; }
+    .person-avatar {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      background: var(--blue-soft); flex-shrink: 0;
+    }
+    .person-name { font-size: 0.88rem; font-weight: 700; color: var(--blue-primary); }
+    .person-sub { font-size: 0.74rem; color: var(--muted); }
+    .help-text {
+      font-size: 0.88rem; font-weight: 500; color: var(--ink-body);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ai-reason {
+      font-size: 0.76rem; background: var(--blue-tint);
+      color: var(--blue-primary); padding: 6px 10px; border-radius: 10px; font-weight: 600;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; color: var(--blue-primary); }
+    .meta-chip { background: var(--blue-tint); padding: 3px 8px; border-radius: 8px; }
+    .card-foot {
+      margin-top: auto; padding-top: 9px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .cond-cap { font-size: 0.68rem; color: var(--muted); display: block; }
+    .cond-price { font-size: 0.84rem; font-weight: 700; color: var(--blue-primary); }
+
+    /* Views, Chat, Profile */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+    .panel-glass {
+      background: var(--blue-tint);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+    .line-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 760px) { .line-layout { grid-template-columns: 320px 1fr; align-items: stretch; } }
+    .chat-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .cf-pill {
+      border: none; background: var(--surface-card);
+      color: var(--blue-primary); padding: 5px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .cf-pill.active { background: #1565c0; color: #fff; }
+    .chat-thread-list { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; }
+    .thread-card {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px;
+      background: var(--surface-card); border: none; box-shadow: var(--shadow-soft);
+      cursor: pointer; text-align: left; width: 100%; font-family: inherit; color: var(--blue-primary);
+    }
+    .thread-card.selected { box-shadow: 0 0 0 2px var(--blue-accent), var(--shadow-soft); }
+    .thread-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: var(--blue-soft); flex-shrink: 0; }
+    .thread-type-tag {
+      font-size: 0.68rem; font-weight: 700; padding: 1px 7px;
+      border-radius: 999px; background: var(--blue-soft); color: var(--blue-primary);
+    }
+    .line-window {
+      display: flex; flex-direction: column; min-height: 430px; border-radius: 20px;
+      background: var(--surface-card); box-shadow: var(--shadow-soft); overflow: hidden;
+    }
+    .line-win-top {
+      padding: 12px 16px; background: var(--blue-tint);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .line-messages {
+      flex: 1; padding: 14px 16px; overflow-y: auto; display: flex;
+      flex-direction: column; gap: 10px; max-height: 310px;
+    }
+    .line-row { display: flex; flex-direction: column; max-width: 80%; }
+    .line-row.me { align-self: flex-end; align-items: flex-end; }
+    .line-row.them { align-self: flex-start; align-items: flex-start; }
+    .line-sender { font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; padding: 0 4px; }
+    .line-bubble { padding: 8px 13px; border-radius: 16px; font-size: 0.86rem; }
+    .line-row.them .line-bubble { background: var(--blue-tint); color: var(--blue-primary); border-top-left-radius: 4px; }
+    .line-row.me .line-bubble { background: linear-gradient(135deg, #2b95f6, #1565c0); color: #fff; border-top-right-radius: 4px; }
+    .quick-replies { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 8px; }
+    .qr-btn {
+      border: none; background: var(--blue-tint); color: var(--blue-primary);
+      padding: 4px 10px; border-radius: 999px; font-family: inherit; font-size: 0.73rem; font-weight: 600; cursor: pointer;
+    }
+    .line-input-bar {
+      padding: 10px 14px; background: var(--blue-tint);
+      display: flex; gap: 8px;
+    }
+    .line-input-bar input {
+      flex: 1; padding: 9px 13px; border-radius: 999px; border: none;
+      background: var(--surface-card); color: var(--blue-primary); font-family: inherit; font-size: 0.88rem; outline: none;
+    }
+
+    .profile-hero {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px;
+      border-radius: 20px; background: var(--surface-card); box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+    .prof-avatar-img {
+      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      background: var(--blue-soft); flex-shrink: 0;
+    }
+    .vibe-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue-primary); border: none; cursor: pointer;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 12px; }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      padding: 9px 12px; border-radius: 12px; border: none;
+      font-family: inherit; font-size: 0.88rem; outline: none; background: var(--surface-card); color: var(--blue-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Modals & Settings Modal กลางจอ + ฉากหลังเบลอ */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(235, 244, 255, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    body.dark-mode .modal-bg { background: rgba(9, 15, 29, 0.65); }
+    .modal-bg.open { display: flex; animation: modalFade 0.2s ease; }
+    @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-box {
+      width: 100%; max-width: 530px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface-card);
+      border-radius: 24px; padding: 22px;
+      color: var(--blue-primary); box-shadow: 0 24px 60px rgba(21, 101, 192, 0.18);
+      animation: modalPop 0.22s ease;
+    }
+    @keyframes modalPop { from { transform: scale(0.96); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--blue-tint);
+      margin-top: 10px;
+    }
+    .wall-switch {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface-card); border-radius: 999px;
+      padding: 4px 10px 4px 8px; cursor: pointer; user-select: none;
+      font-size: 0.78rem; font-weight: 600; color: var(--blue-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .wall-switch-track {
+      width: 34px; height: 19px; border-radius: 999px; background: #d5e6fb;
+      position: relative; transition: background 0.25s ease;
+    }
+    .wall-switch-knob {
+      width: 15px; height: 15px; border-radius: 50%; background: #ffffff;
+      position: absolute; top: 2px; left: 2px; transition: transform 0.25s ease;
+      box-shadow: 0 2px 4px rgba(21, 101, 192, 0.22);
+    }
+    body.dark-mode .wall-switch-track { background: #38bdf8; }
+    body.dark-mode .wall-switch-knob { transform: translateX(15px); }
+
+    .gps-card {
+      margin-top: 12px; padding: 14px; border-radius: 18px;
+      background: var(--blue-tint);
+    }
+    .gps-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .radar-wrap { display: flex; align-items: center; gap: 12px; }
+    .radar-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid var(--blue-accent);
+      background: radial-gradient(circle, rgba(43, 149, 246, 0.22) 0%, rgba(255, 255, 255, 0.92) 72%);
+      position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .radar-circle::before {
+      content: ''; position: absolute; inset: 0;
+      background: conic-gradient(from 0deg, rgba(21, 101, 192, 0.45), transparent 65%);
+      animation: radarSpin 2.6s linear infinite;
+    }
+    .radar-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #1565c0; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff;
+    }
+    @keyframes radarSpin { to { transform: rotate(360deg); } }
+
+    .zone-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .zone-chip {
+      border: none; background: var(--surface-card); color: var(--blue-primary);
+      padding: 5px 11px; border-radius: 999px; font-family: inherit;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .zone-chip.active { background: #1565c0; color: #ffffff; }
+
+    .lang-pill-group {
+      display: inline-flex; background: var(--surface-card); padding: 3px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      border: none; background: transparent; padding: 4px 12px; border-radius: 999px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .lang-btn.active { background: #1565c0; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <!-- ลูกเล่นหุ่นยนต์วิ่งผ่านเมื่อกดปุ่ม AI -->
+  <div class="ai-robot-runner" id="aiRobotRunner" aria-hidden="true">
+    <span>🤖</span>
+    <span>AI พร้อมช่วยหา</span>
+  </div>
+
+  <!-- ส่วนหัวเว็บไซต์ คงอยู่ด้านบนตลอดเวลาเมื่อเลื่อนหน้า -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="logo-only-btn" id="logoHomeBtn" title="กลับหน้า Home">
+          <img src="https://drive.google.com/thumbnail?id=1ZJD81Z9TiZgVGf6LwW72x_4QYKarRjwu&sz=w200" alt="Logo" />
+        </button>
+
+        <!-- กรอบขาวเล็กแสดง STATUS สีแดง / สีเขียว -->
+        <div class="status-box" id="topStatusBox">
+          <span class="status-label">STATUS</span>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="topStatusText">ยังไม่เข้าสู่ระบบ</span>
+        </div>
+
+        <nav class="nav-group" aria-label="เมนูหลัก">
+          <button type="button" class="nav-btn active" data-tab="explore" id="navHome">Home</button>
+          <button type="button" class="nav-btn" data-tab="chat" id="navChat">Chat <span id="chatCount"></span></button>
+          <button type="button" class="nav-btn" data-tab="profile" id="navProfile">โปรไฟล์</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="btn-gear-icon" id="btnSettingsTop" title="การตั้งค่า" aria-label="การตั้งค่า">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-start-work" id="btnOpenPost">เริ่มรับงาน</button>
+        <button type="button" class="btn-primary-lux" id="btnHeaderAuth">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- หน้า 1: Home แบ่งสัดส่วนด้วยสีพื้นหลัง ไม่ใช้กรอบ -->
+  <main id="view-explore" class="page-view active">
+    <section class="band-search">
+      <div class="band-inner" style="text-align:center;">
+        <div class="aud-showcase" role="group" aria-label="สลับกลุ่มผู้ใช้">
+          <button type="button" class="aud-pill-card active" data-aud="student" id="audStudent">
+            <span class="aud-badge-icon">🎓</span>
+            <span>นักศึกษา</span>
+          </button>
+          <button type="button" class="aud-pill-card" data-aud="worker" id="audWorker">
+            <span class="aud-badge-icon">💼</span>
+            <span>คนทำงาน</span>
+          </button>
+        </div>
+
+        <div class="ai-beam-shell">
+          <div class="search-capsule">
+            <span style="color:var(--muted);font-size:0.9rem;">🔍</span>
+            <input type="text" id="searchInput" placeholder="ค้นหาบริการหรือเพื่อนช่วยงานที่คุณต้องการ..." />
+            <div class="ai-switch" id="aiToggleMain" role="switch" aria-checked="false" tabindex="0">
+              <span class="ai-switch-label">Ask AI</span>
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-prompt-wrap" id="aiPromptWrap">
+          <div class="ai-prompt-box">
+            <input type="text" id="aiPromptInput" placeholder="บอก AI เช่น หาตากล้องถ่ายโปรไฟล์วันเสาร์ งบเบาๆ..." />
+            <button type="button" class="btn-try" id="btnTry">Try</button>
+            <div class="ai-switch on" id="aiToggleInline" title="ปิด/เปิด Ask AI">
+              <span class="ai-switch-label">Ask AI</span>
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+            </div>
+            <button type="button" class="btn-ai-send" id="btnAiSend" title="ค้นหาด้วย AI">➔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- พื้นที่แบนเนอร์โฆษณา (เว้นไว้ ยังไม่ทำรายละเอียด) -->
+    <section class="band-banner" aria-label="พื้นที่โฆษณา">
+      <div class="band-inner">
+        <div class="ad-banner-slot" id="adBannerSlot">พื้นที่แบนเนอร์โฆษณา</div>
+      </div>
+    </section>
+
+    <section class="band-hub">
+      <div class="band-inner">
+        <div class="macro-bar" id="macroBar">
+          <button type="button" class="macro-btn active" data-macro="popular">
+            <span class="macro-icon">✦</span>
+            <span class="macro-label" id="macroPopular">ยอดนิยม</span>
+          </button>
+          <button type="button" class="macro-btn" data-macro="media">
+            <span class="macro-icon">◔</span>
+            <span class="macro-label" id="macroMedia">สื่อ &amp; ถ่ายทำ</span>
+          </button>
+          <button type="button" class="macro-btn" data-macro="study">
+            <span class="macro-icon">❖</span>
+            <span class="macro-label" id="macroStudy">เรียน &amp; โปรเจก</span>
+          </button>
+          <button type="button" class="macro-btn" data-macro="travel">
+            <span class="macro-icon">➤</span>
+            <span class="macro-label" id="macroTravel">เดินทาง &amp; ทั่วไป</span>
+          </button>
+        </div>
+
+        <div class="topic-grid" id="topicGrid"></div>
+
+        <div class="hub-bottom">
+          <span class="filter-info" id="filterStatus">แสดงทั้งหมด</span>
+          <button type="button" class="btn-more" id="btnMoreTopics">ดูเพิ่มเติม -&gt;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-feed">
+      <div class="band-inner">
+        <div class="feed-head">
+          <span class="feed-title"><span id="feedHeadingText">เพื่อนพร้อมร่วมงาน</span> (<span id="feedCount">0</span>) • <span id="activeZoneBadge" style="font-size:0.82rem;color:var(--muted);">📍 สงขลา - หาดใหญ่ (5 กม.)</span></span>
+          <select id="sortSelect" class="sort-select" aria-label="เรียงลำดับ">
+            <option value="recommended">เรียงตาม: แนะนำ</option>
+            <option value="rating">เรียงตาม: คะแนนสูงสุด ★</option>
+            <option value="priceAsc">เรียงตาม: งบเริ่มต้นน้อยสุด</option>
+          </select>
+        </div>
+
+        <div class="feed-grid" id="feedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- หน้า 2: Chat -->
+  <section id="view-chat" class="page-view band-feed">
+    <div class="band-inner">
+      <div class="panel-glass">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.12rem;">Chat</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">ห้องสนทนาสไตล์ LINE แยกทั้งแชตกลุ่ม แชตคนจ้างงาน และแชตเพื่อน</p>
+          </div>
+          <div class="chat-filter-pills" id="chatFilterPills">
+            <button type="button" class="cf-pill active" data-ctype="all">ทั้งหมด</button>
+            <button type="button" class="cf-pill" data-ctype="group">แชตกลุ่ม</button>
+            <button type="button" class="cf-pill" data-ctype="client">คนจ้างงาน</button>
+            <button type="button" class="cf-pill" data-ctype="friend">เพื่อน</button>
+          </div>
+        </div>
+
+        <div class="line-layout">
+          <div class="chat-thread-list" id="chatThreadList"></div>
+
+          <div class="line-window" id="lineWindow">
+            <div class="line-win-top">
+              <div>
+                <strong id="lineRoomName" style="font-size:0.94rem;">เลือกห้องแชต</strong>
+                <div id="lineRoomStatus" style="font-size:0.75rem;color:var(--muted);">พร้อมส่งข้อความ</div>
+              </div>
+              <span class="thread-type-tag" id="lineRoomBadge">LINE Chat</span>
+            </div>
+
+            <div class="line-messages" id="lineMessages"></div>
+
+            <div class="quick-replies">
+              <button type="button" class="qr-btn" data-qr="สะดวกนัดคุยวันนี้ช่วงเย็นไหมครับ?">นัดคุยเย็นนี้</button>
+              <button type="button" class="qr-btn" data-qr="ส่งบรีฟและตัวอย่างงานให้ดูหน่อยนะ">ขอดูบรีฟ/ตัวอย่าง</button>
+              <button type="button" class="qr-btn" data-qr="โอเคเลย เดี๋ยวคอนเฟิร์มเวลาอีกที">คอนเฟิร์มคิว</button>
+            </div>
+
+            <div class="line-input-bar">
+              <input type="text" id="lineInput" placeholder="พิมพ์ข้อความ..." />
+              <button type="button" class="btn-primary-lux" id="btnSendLine">ส่ง</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- หน้า 3: โปรไฟล์ -->
+  <section id="view-profile" class="page-view band-feed">
+    <div class="band-inner">
+      <div class="panel-glass">
+        <div class="profile-hero">
+          <img id="profMainAvatar" class="prof-avatar-img" src="" alt="รูปโปรไฟล์" />
+          <div style="flex:1;min-width:210px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 id="profDisplayHeading" style="font-size:1.15rem;">ผู้ใช้งาน SEARCH ()</h2>
+              <button type="button" class="vibe-badge" id="btnCycleVibe">
+                ✦ <span id="vibeText">พร้อมรับงาน &amp; หาเพื่อนจอยๆ</span>
+              </button>
+            </div>
+            <p id="profDisplayBio" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">ยังไม่ได้เขียนคำอธิบายตัวอย่าง ลองกรอกด้านล่างได้เลย</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <label class="btn-ghost-lux" style="display:inline-flex;align-items:center;gap:6px;">
+                📷 เลือกรูปจากเครื่อง
+                <input type="file" id="profFileInput" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" class="btn-ghost-lux" id="btnSparkleBurst">✨ ลูกเล่นแสงฟ้า</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="authBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:1rem;" id="authTitle">สมัครสมาชิก / เข้าสู่ระบบ</strong>
+            <button type="button" class="btn-ghost-lux" id="btnSwitchAuth">สลับเป็นเข้าสู่ระบบ</button>
+          </div>
+          <form id="authForm">
+            <div class="form-grid">
+              <div class="field" id="wrapName">
+                <label>ชื่อผู้ใช้ / ชื่อเล่น *</label>
+                <input type="text" id="regName" placeholder="เช่น เปรม นิเทศฯ" required />
+              </div>
+              <div class="field" id="wrapPhone">
+                <label>เบอร์โทรศัพท์ *</label>
+                <input type="tel" id="regPhone" placeholder="08X-XXX-XXXX" required />
+              </div>
+              <div class="field">
+                <label>อีเมล *</label>
+                <input type="email" id="regEmail" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label>รหัสผ่าน *</label>
+                <input type="password" id="regPass" placeholder="ตั้งรหัสผ่าน" required />
+              </div>
+              <div class="field">
+                <label>ลิงก์รูปโปรไฟล์ (URL)</label>
+                <input type="url" id="regPhotoUrl" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label>ข้อมูลเพิ่มเติม (คณะ / อาชีพ / โซน)</label>
+                <input type="text" id="regExtraInfo" placeholder="เช่น นิเทศศาสตร์ • โซนสงขลา/หาดใหญ่" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>เขียนคำอธิบายตัวอย่าง (แนะนำตัว / ตัวอย่างการช่วยงานหรือรับงาน)</label>
+              <textarea id="regSampleDesc" rows="3" placeholder="ตัวอย่าง: รับถ่ายคลิปสั้นโทนขาว-ฟ้า ตัดต่อไว หรือหาเพื่อนทำโปรเจก/นั่งคาเฟ่ คุยง่ายตรงเวลา"></textarea>
+            </div>
+            <button type="submit" class="btn-primary-lux" style="margin-top:12px;" id="btnAuthSubmit">บันทึกและเข้าสู่ระบบ</button>
+          </form>
+        </div>
+
+        <div id="loggedEditBox" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:1rem;">แก้ไขข้อมูลโปรไฟล์ &amp; คำอธิบายตัวอย่าง</strong>
+            <button type="button" class="btn-ghost-lux" id="btnLogout">ออกจากระบบ</button>
+          </div>
+          <div style="background:var(--surface-card);padding:12px 14px;border-radius:14px;font-size:0.86rem;display:grid;gap:4px;box-shadow:var(--shadow-soft);">
+            <div><strong>อีเมล:</strong> <span id="infoEmail">-</span></div>
+            <div><strong>เบอร์โทร:</strong> <span id="infoPhone">-</span></div>
+            <div><strong>ข้อมูลเพิ่มเติม:</strong> <span id="infoExtra">-</span></div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label>ลิงก์รูปโปรไฟล์</label>
+            <input type="url" id="editPhotoUrl" placeholder="วางลิงก์รูปภาพ..." />
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>ข้อมูลเพิ่มเติม (คณะ / อาชีพ / โซน)</label>
+            <input type="text" id="editExtraInfo" placeholder="เช่น นิเทศศาสตร์ • โซนสงขลา/หาดใหญ่" />
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>คำอธิบายตัวอย่าง</label>
+            <textarea id="editSampleDesc" rows="3" placeholder="เขียนคำอธิบายตัวอย่างของคุณ..."></textarea>
+          </div>
+          <button type="button" class="btn-primary-lux" style="margin-top:10px;" id="btnSaveProfileEdit">อัปเดตโปรไฟล์</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal การตั้งค่า (เด้งตรงกลาง ด้านหลังเบลอ) -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-box" style="max-width:490px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;">
+        <div>
+          <h3 style="font-size:1.12rem;" id="setModalTitle">การตั้งค่า</h3>
+          <p style="font-size:0.78rem;color:var(--muted);" id="setModalSub">ปรับภาษา ธีมสี และโซนรับงานแบบ GPS</p>
+        </div>
+        <button type="button" class="btn-ghost-lux" id="btnCloseSettings">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.88rem;display:block;" id="setLangLabel">ภาษา / Language</strong>
+          <span style="font-size:0.76rem;color:var(--muted);" id="setLangDesc">เลือกภาษาที่แสดงบนแถบเมนู</span>
+        </div>
+        <div class="lang-pill-group">
+          <button type="button" class="lang-btn active" data-lang="th">ไทย</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.88rem;display:block;" id="setThemeLabel">โหมดแสดงผล</strong>
+          <span style="font-size:0.76rem;color:var(--muted);" id="setThemeDesc">สลับโหมดสว่างขาว-ฟ้า หรือโหมดมืด</span>
+        </div>
+        <div class="wall-switch" id="settingsThemeSwitch" role="switch" aria-checked="false" tabindex="0">
+          <span id="settingsThemeText">โหมดสว่าง</span>
+          <div class="wall-switch-track"><div class="wall-switch-knob"></div></div>
+        </div>
+      </div>
+
+      <div class="gps-card">
+        <div class="gps-head">
+          <div class="radar-wrap">
+            <div class="radar-circle"><span class="radar-dot"></span></div>
+            <div>
+              <strong style="font-size:0.88rem;display:block;" id="setGpsTitle">โซนรับงาน (GPS)</strong>
+              <span style="font-size:0.76rem;color:var(--muted);" id="gpsCoordText">7.1897° N, 100.5954° E • สงขลา - หาดใหญ่</span>
+            </div>
+          </div>
+          <button type="button" class="btn-primary-lux" style="padding:6px 11px;font-size:0.78rem;" id="btnDetectGps">จับพิกัด GPS</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-top:6px;">
+          <span id="setRadiusLabel">รัศมีพื้นที่รับงาน</span>
+          <strong id="gpsRadiusValue">5 กม.</strong>
+        </div>
+        <input type="range" id="gpsRadiusRange" min="1" max="30" value="5" style="width:100%;margin-top:4px;accent-color:#1565c0;cursor:pointer;" />
+
+        <div class="zone-chips" id="gpsZoneChips">
+          <button type="button" class="zone-chip active" data-zone="สงขลา - หาดใหญ่" data-coord="7.1897° N, 100.5954° E">สงขลา - หาดใหญ่</button>
+          <button type="button" class="zone-chip" data-zone="หน้ามอ / ม.ทักษิณ" data-coord="7.1631° N, 100.6012° E">หน้ามอ / ม.ทักษิณ</button>
+          <button type="button" class="zone-chip" data-zone="ในเมืองหาดใหญ่" data-coord="7.0086° N, 100.4747° E">ในเมืองหาดใหญ่</button>
+          <button type="button" class="zone-chip" data-zone="ออนไลน์ทั่วประเทศ" data-coord="Online / Remote">ออนไลน์ทั่วประเทศ</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.88rem;display:block;" id="setReadyTitle">สถานะพร้อมรับงานด่วน</strong>
+          <span style="font-size:0.76rem;color:var(--muted);" id="setReadyDesc">แสดงป้ายว่าพร้อมรับคิวทันที</span>
+        </div>
+        <input type="checkbox" id="chkReadyWork" checked style="width:18px;height:18px;accent-color:#1565c0;cursor:pointer;" />
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.88rem;display:block;" id="setNotifTitle">แจ้งเตือนแชตและงานใหม่</strong>
+          <span style="font-size:0.76rem;color:var(--muted);" id="setNotifDesc">รับการแจ้งเตือนเมื่อเพื่อนทักชวน</span>
+        </div>
+        <input type="checkbox" id="chkNotifWork" checked style="width:18px;height:18px;accent-color:#1565c0;cursor:pointer;" />
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;">
+        <button type="button" class="btn-ghost-lux" style="color:var(--red-action);font-size:0.78rem;" id="btnResetDemo">รีเซ็ตข้อมูลเริ่มต้น</button>
+        <button type="button" class="btn-primary-lux" id="btnSaveSettings">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal รายละเอียดเพื่อน -->
+  <div class="modal-bg" id="detailModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <span class="pill-topic" style="background:var(--blue-soft);" id="mTopic">หมวด</span>
+          <h3 style="font-size:1.1rem;margin-top:6px;" id="mHelp">-</h3>
+          <div style="font-size:0.8rem;color:var(--muted);" id="mPerson">-</div>
+        </div>
+        <button type="button" class="btn-ghost-lux" id="btnCloseDetail">✕</button>
+      </div>
+      <img id="mImg" src="" alt="ตัวอย่างงาน" style="width:100%;height:150px;object-fit:cover;border-radius:14px;margin-top:10px;" />
+      <div style="background:var(--blue-tint);padding:12px;border-radius:14px;margin-top:10px;">
+        <strong style="font-size:0.86rem;color:var(--blue-primary);">ขอบเขตงาน &amp; สิ่งที่จะได้รับ</strong>
+        <p style="font-size:0.84rem;margin-top:4px;color:var(--ink-body);" id="mPkg">-</p>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="mMeta">-</p>
+      </div>
+      <div style="margin-top:12px;">
+        <strong style="font-size:0.86rem;">รีวิวจากเพื่อนที่เคยร่วมงาน</strong>
+        <div id="mReviews"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;">
+        <div>
+          <span class="cond-cap">เงื่อนไข / งบ</span>
+          <span class="cond-price" id="mCond">-</span>
+        </div>
+        <button type="button" class="btn-primary-lux" id="mBtnInvite">ทักชวนเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ลงประกาศรับงาน -->
+  <div class="modal-bg" id="postModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-size:1.08rem;">เริ่มรับงาน / ลงประกาศช่วยเพื่อน</h3>
+        <button type="button" class="btn-ghost-lux" id="btnClosePost">✕</button>
+      </div>
+      <form id="postForm" style="margin-top:10px;display:grid;gap:10px;">
+        <div class="field">
+          <label>ชื่อหรือชื่อเล่น *</label>
+          <input type="text" id="pName" placeholder="เช่น เปรม (รับถ่ายคลิป & ตัดต่อ)" required />
+        </div>
+        <div class="form-grid" style="margin-top:0;">
+          <div class="field">
+            <label>กลุ่มผู้ใช้</label>
+            <select id="pAud">
+              <option value="student">นักศึกษา</option>
+              <option value="worker">คนทำงาน</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>หัวข้อ</label>
+            <select id="pTopic">
+              <option value="ตากล้อง">ตากล้อง</option>
+              <option value="ปรึกษากฎหมาย">ปรึกษากฎหมาย</option>
+              <option value="คิดโปรเจก">คิดโปรเจก</option>
+              <option value="รับงานแสดง">รับงานแสดง</option>
+              <option value="คนขับรถ">คนขับรถ</option>
+              <option value="ติว">ติว</option>
+              <option value="คาเฟ่">คาเฟ่</option>
+              <option value="เสาร์-อาทิตย์">เสาร์-อาทิตย์</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>ช่วยอะไรได้บ้าง (1 บรรทัด) *</label>
+          <input type="text" id="pHelp" placeholder="เช่น ถ่ายคลิปสั้นโทนขาว-ฟ้า ตัดต่อไว ส่งงานใน 2 วัน" required />
+        </div>
+        <div class="field">
+          <label>ลิงก์รูปภาพตัวอย่าง (ไม่ใส่ก็ได้ จะใช้ภาพโทนฟ้าให้อัตโนมัติ)</label>
+          <input type="url" id="pPhoto" placeholder="https://..." />
+        </div>
+        <div class="form-grid" style="margin-top:0;">
+          <div class="field">
+            <label>เวลาที่สะดวก</label>
+            <input type="text" id="pTime" value="เสาร์-อาทิตย์ / นัดคิว" required />
+          </div>
+          <div class="field">
+            <label>โซน / พื้นที่</label>
+            <input type="text" id="pZone" value="สงขลา - หาดใหญ่ / ออนไลน์" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>งบเริ่มต้น (บาท)</label>
+          <input type="number" id="pPrice" value="300" min="0" required />
+        </div>
+        <button type="submit" class="btn-primary-lux">ลงประกาศขึ้นฟีดทันที</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const LOGO_URL = 'https://drive.google.com/thumbnail?id=1ZJD81Z9TiZgVGf6LwW72x_4QYKarRjwu&sz=w200';
+
+    const storage = {
+      get(k, fb) {
+        try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch (e) { return fb; }
+      },
+      set(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      }
+    };
+
+    function skyImg(title, sub) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d4ecff"/><stop offset="55%" stop-color="#f7fbff"/><stop offset="100%" stop-color="#9fd3ff"/>
+        </linearGradient></defs>
+        <rect width="600" height="300" fill="url(#g)"/>
+        <circle cx="515" cy="60" r="95" fill="#ffffff" opacity="0.72"/>
+        <circle cx="85" cy="255" r="105" fill="#1565c0" opacity="0.1"/>
+        <text x="34" y="144" font-family="sans-serif" font-size="30" font-weight="700" fill="#1565c0">${title}</text>
+        <text x="34" y="184" font-family="sans-serif" font-size="17" fill="#3b6fa8">${sub}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const TOPICS = [
+      { id: 'ตากล้อง', label: 'ตากล้อง', macro: 'media', grad: 'linear-gradient(135deg,#d4ecff,#f7fbff)', extra: false },
+      { id: 'ปรึกษากฎหมาย', label: 'ปรึกษากฎหมาย', macro: 'study', grad: 'linear-gradient(135deg,#dff0ff,#ffffff)', extra: false },
+      { id: 'คิดโปรเจก', label: 'คิดโปรเจก', macro: 'study', grad: 'linear-gradient(135deg,#c9e6ff,#f2f8ff)', extra: false },
+      { id: 'รับงานแสดง', label: 'รับงานแสดง', macro: 'media', grad: 'linear-gradient(135deg,#d8eeff,#f8fcff)', extra: false },
+      { id: 'คนขับรถ', label: 'คนขับรถ', macro: 'travel', grad: 'linear-gradient(135deg,#cce8ff,#f3f9ff)', extra: false },
+      { id: 'ติว', label: 'ติวหนังสือ', macro: 'study', grad: 'linear-gradient(135deg,#d5edff,#f7fbff)', extra: true, aud: 'student' },
+      { id: 'กีฬา', label: 'เพื่อนเล่นกีฬา', macro: 'travel', grad: 'linear-gradient(135deg,#e0f2ff,#ffffff)', extra: true, aud: 'student' },
+      { id: 'คาเฟ่', label: 'นั่งทำงานคาเฟ่', macro: 'popular', grad: 'linear-gradient(135deg,#cfe9ff,#f4faff)', extra: true, aud: 'student' },
+      { id: 'หลังเลิกงาน', label: 'ตี้หลังเลิกงาน', macro: 'travel', grad: 'linear-gradient(135deg,#d9efff,#f8fcff)', extra: true, aud: 'worker' },
+      { id: 'เสาร์-อาทิตย์', label: 'โปรเจกเสาร์-อาทิตย์', macro: 'popular', grad: 'linear-gradient(135deg,#c8e6ff,#f2f8ff)', extra: true, aud: 'worker' }
+    ];
+
+    const DEFAULT_FRIENDS = [
+      { id: 1, aud: 'student', macro: 'media', topic: 'ตากล้อง', name: 'ฟิล์ม • นิเทศฯ', help: 'ถ่ายภาพพอร์ตเทรต งานรับปริญญา และคลิป Reels สั้น', time: 'เย็นวันธรรมดา / ส.-อา.', zone: 'สงขลา - หาดใหญ่', cond: 'เริ่ม 300.- / 1 ชม.', price: 300, rating: 4.9, done: 18, photo: skyImg('CAMERA & REELS', 'ถ่ายพอร์ตเทรต & คลิปสั้นโทนใส'), avatar: skyImg('F', ''), pkg: 'ถ่าย 1 ชม. ปรับโทนสีให้ 20 ภาพ + คลิปสั้น 1 ตัว พร้อมส่งไฟล์ผ่านไดรฟ์', reviews: ['ถ่ายไว โทนละมุนมาก ได้รูปทันส่งงาน', 'คุยง่าย ตรงเวลา ไม่กดดันคนโพส'], tags: ['กล้อง', 'ถ่ายรูป', 'วิดีโอ', 'โปรไฟล์'] },
+      { id: 2, aud: 'student', macro: 'study', topic: 'ปรึกษากฎหมาย', name: 'ต้นกล้า • นิติศาสตร์', help: 'ช่วยอ่านสัญญาเช่าหอ ลิขสิทธิ์งานสื่อ และสิทธิ์ผู้บริโภค', time: '18:00 - 21:00 น.', zone: 'ออนไลน์ / หน้ามอ', cond: 'เลี้ยงกาแฟ 1 แก้ว (~80.-)', price: 80, rating: 4.8, done: 11, photo: skyImg('CONTRACT & LAW', 'แลกเปลี่ยนมุมมองสัญญา & ลิขสิทธิ์'), avatar: skyImg('T', ''), pkg: 'ชี้จุดสำคัญในร่างสัญญาเช่าหรือใบอนุญาต และแลกเปลี่ยนมุมมองแบบเข้าใจง่าย', reviews: ['ช่วยเตือนจุดค่าปรับในสัญญาหอได้ทันเวลา', 'อธิบายเป็นกันเอง ไม่ใช้ศัพท์ยากเกินไป'], tags: ['สัญญา', 'กฎหมาย', 'ลิขสิทธิ์', 'หอพัก'] },
+      { id: 3, aud: 'student', macro: 'study', topic: 'คิดโปรเจก', name: 'มิ้นท์ • ครีเอทีฟ & สไลด์', help: 'ช่วยระดมไอเดีย Pitching ทำสไลด์สวยๆ และวางโครงงานวิจัย', time: 'พุธ-ศุกร์ บ่าย', zone: 'หอสมุด / Google Meet', cond: 'เริ่ม 190.- / เดรฟแรก', price: 190, rating: 5.0, done: 24, photo: skyImg('PITCH & SLIDES', 'วางโครงโปรเจก & ออกแบบสไลด์คลีน'), avatar: skyImg('M', ''), pkg: 'วางโครงเรื่อง + ออกแบบสไลด์ 10-15 หน้า พร้อมช่วยซ้อมพูดพรีเซนต์', reviews: ['สไลด์สวยสะอาด อาจารย์ชมว่าลำดับเรื่องดีมาก', 'ช่วยดึงไอเดียที่กระจัดกระจายให้เป็นรูปธรรม'], tags: ['สไลด์', 'ไอเดีย', 'วิจัย', 'พรีเซนต์', 'โปรเจก'] },
+      { id: 4, aud: 'student', macro: 'media', topic: 'รับงานแสดง', name: 'เจแปน • การแสดง', help: 'เป็นแบบถ่ายเสื้อผ้า รีวิวคาเฟ่ หรือเล่นหนังสั้นนักศึกษา', time: 'เสาร์-อาทิตย์ ทั้งวัน', zone: 'หาดใหญ่ - สงขลา', cond: 'เริ่ม 250.- / ฟรีพอร์ต', price: 250, rating: 4.9, done: 15, photo: skyImg('TALENT & MODEL', 'ถ่ายแบบ คอนเทนต์คาเฟ่ & หนังสั้น'), avatar: skyImg('J', ''), pkg: 'รับบทสมทบ ถ่ายแบบสินค้า หรือรีวิวไลฟ์สไตล์ตามบรีฟและเวลาที่ตกลง', reviews: ['แสดงสีหน้าธรรมชาติ รับบรีฟผู้กำกับไวมาก', 'ตรงต่อเวลา ทำงานด้วยสบายใจ'], tags: ['นางแบบ', 'นายแบบ', 'รีวิว', 'หนังสั้น', 'แสดง'] },
+      { id: 5, aud: 'student', macro: 'travel', topic: 'คนขับรถ', name: 'บอส • รถเก๋งส่วนตัว', help: 'รับ-ส่งสนามบิน ขนอุปกรณ์ถ่ายทำ หรือหารค่าน้ำมันออกทริป', time: 'ยืดหยุ่น นัดล่วงหน้า', zone: 'หาดใหญ่ - เมืองสงขลา', cond: 'เริ่ม 150.- + ค่าน้ำมัน', price: 150, rating: 4.9, done: 29, photo: skyImg('RIDE & GEAR', 'รับ-ส่ง ขนอุปกรณ์ถ่ายทำ & ออกทริป'), avatar: skyImg('B', ''), pkg: 'มีพื้นที่ท้ายรถพับเบาะขนไฟสตูดิโอ กระเป๋า หรือเดินทางร่วมกันเป็นกลุ่ม', reviews: ['ขับนิ่ม ปลอดภัย ช่วยยกของขึ้นรถด้วย', 'ตรงเวลา แจ้งเส้นทางชัดเจน'], tags: ['รถ', 'เดินทาง', 'สนามบิน', 'ขนของ', 'ทริป'] },
+      { id: 6, aud: 'student', macro: 'study', topic: 'ติว', name: 'แพรว • วิทย์คอม', help: 'ติวเขียนเว็บ HTML/CSS/JS พื้นฐาน และสรุปสอบก่อนมิดเทอม', time: 'อังคาร-พฤหัส ค่ำ', zone: 'Discord / คาเฟ่', cond: 'เริ่ม 150.- / ชม.', price: 150, rating: 4.8, done: 14, photo: skyImg('WEB & STUDY', 'ติวเว็บ HTML/CSS/JS & สรุปสอบ'), avatar: skyImg('P', ''), pkg: 'ติวแบบลงมือทำจริง มีชีทสรุปและโจทย์ตัวอย่างให้ทบทวนหลังจบเซสชัน', reviews: ['เข้าใจเลย์เอาต์เว็บขึ้นเยอะเลย', 'ใจเย็น คอยแก้บั๊กให้ทีละบรรทัด'], tags: ['โค้ด', 'เว็บ', 'สอบ', 'ติว', 'เขียนโปรแกรม'] },
+      { id: 7, aud: 'worker', macro: 'media', topic: 'ตากล้อง', name: 'เอก • ช่างภาพ & วิดีโอ', help: 'ถ่ายภาพสินค้า อาหาร และวิดีโอโปรโมตร้านลง TikTok', time: 'เสาร์-อาทิตย์ / นัดคิว', zone: 'ในเมือง / นอกสถานที่', cond: 'เริ่ม 800.- / คิว', price: 800, rating: 4.9, done: 37, photo: skyImg('BRAND & PRODUCT', 'ภาพสินค้า เมนูร้าน & วิดีโอสั้น'), avatar: skyImg('E', ''), pkg: 'จัดไฟถ่ายสินค้า/เมนูร้าน พร้อมตัดคลิปสั้นแนวตั้ง 2 คลิปพร้อมใช้งาน', reviews: ['รูปอาหารน่ากินมาก ยอดทักเพจเพิ่มขึ้นจริง', 'งานเนี๊ยบ ส่งงานตรงตามกำหนด'], tags: ['สินค้า', 'อาหาร', 'ร้านค้า', 'โฆษณา', 'กล้อง'] },
+      { id: 8, aud: 'worker', macro: 'study', topic: 'ปรึกษากฎหมาย', name: 'นัท • ที่ปรึกษาธุรกิจ', help: 'แชร์มุมมองสัญญาจ้างฟรีแลนซ์ PDPA และข้อตกลงหุ้นส่วน', time: 'หลัง 19:00 น.', zone: 'ออนไลน์ 30 นาที', cond: 'เริ่ม 500.- / เซสชัน', price: 500, rating: 5.0, done: 19, photo: skyImg('FREELANCE TERMS', 'แลกเปลี่ยนมุมมองสัญญา & ข้อตกลง'), avatar: skyImg('N', ''), pkg: 'รีวิวร่างข้อตกลงเบื้องต้นและแนะนำจุดที่ควรระวังก่อนเซ็นร่วมงาน', reviews: ['ช่วยให้เห็นความเสี่ยงเรื่องขอบเขตงานชัดเจน', 'ให้คำแนะนำตรงไปตรงมา เป็นประโยชน์มาก'], tags: ['ฟรีแลนซ์', 'สัญญา', 'บริษัท', 'กฎหมาย', 'หุ้นส่วน'] },
+      { id: 9, aud: 'worker', macro: 'travel', topic: 'หลังเลิกงาน', name: 'กอล์ฟ • ทีมแบดมินตัน', help: 'ชวนตีแบดมินตันและวิ่งออกกำลังกายคลายเครียดหลังเลิกงาน', time: '18:30 - 20:30 น.', zone: 'คอร์ทแบดกลางเมือง', cond: 'เริ่ม 120.- / หารคอร์ท', price: 120, rating: 4.8, done: 22, photo: skyImg('AFTER WORK', 'ตีแบด & วิ่งออกกำลังกายหลังเลิกงาน'), avatar: skyImg('G', ''), pkg: 'รวมค่าคอร์ทและลูกแบดเฉลี่ยตามผู้เข้าร่วม บรรยากาศเป็นกันเองไม่ซีเรียส', reviews: ['คนเดียวก็จอยได้ เพื่อนร่วมก๊วนเฟรนด์ลี่', 'ได้เหงื่อหายเครียดจากงานประจำสุดๆ'], tags: ['แบด', 'วิ่ง', 'ออกกำลังกาย', 'เพื่อน', 'เย็น'] },
+      { id: 10, aud: 'worker', macro: 'popular', topic: 'เสาร์-อาทิตย์', name: 'มายด์ • คาเฟ่ & ตัดต่อ', help: 'นัดนั่งทำงาน Co-working ตัดต่อคลิป และแชร์ไอเดียทำเพจ', time: 'เสาร์ 13:00 - 17:00 น.', zone: 'คาเฟ่โซนสงบ', cond: 'เริ่ม 0.- (ต่างคนต่างจ่าย)', price: 0, rating: 4.9, done: 16, photo: skyImg('WEEKEND SPRINT', 'นั่งทำคอนเทนต์ & ตัดต่อวันหยุด'), avatar: skyImg('M', ''), pkg: 'นั่งทำงานเป็นเพื่อน แลกเปลี่ยนทริคตัดต่อและวางแผนคอนเทนต์รายสัปดาห์', reviews: ['มีเพื่อนช่วยดูจังหวะตัดต่อทำให้ทำงานไวขึ้น', 'บรรยากาศชิล เหมาะกับสายทำคอนเทนต์'], tags: ['คาเฟ่', 'ตัดต่อ', 'เพจ', 'ทำงาน', 'วันหยุด'] }
+    ];
+
+    const DEFAULT_THREADS = {
+      101: {
+        id: 101, type: 'group', typeLabel: 'แชตกลุ่ม', name: 'ก๊วนถ่ายโปรเจก & คาเฟ่',
+        status: 'สมาชิก 6 คน • ออนไลน์', avatar: skyImg('GRP', 'กลุ่ม'),
+        messages: [
+          { who: 'them', sender: 'ฟิล์ม', text: 'เสาร์นี้ใครว่างเข้าคาเฟ่ถ่ายคลิปสั้นโทนขาว-ฟ้าด้วยกันไหม?' },
+          { who: 'them', sender: 'มิ้นท์', text: 'เราว่างบ่ายสอง ช่วยดูโครงสคริปต์กับสไลด์ให้ได้นะ' },
+          { who: 'me', sender: 'เรา', text: 'น่าสนใจมาก เดี๋ยวเตรียมพร็อปไปด้วย' }
+        ]
+      },
+      102: {
+        id: 102, type: 'client', typeLabel: 'คนจ้างงาน', name: 'คุณแอน (เจ้าของร้านเบเกอรี่)',
+        status: 'คุยเรื่องถ่ายภาพสินค้า & คลิปสั้น', avatar: skyImg('A', 'จ้างงาน'),
+        messages: [
+          { who: 'them', sender: 'คุณแอน', text: 'สวัสดีค่ะ สนใจให้ช่วยถ่ายรูปขนมโทนสว่างคลีนๆ ลงเพจสัปดาห์หน้าค่ะ' },
+          { who: 'me', sender: 'เรา', text: 'สวัสดีครับ ยินดีเลย ขอรับบรีฟจำนวนรูปและวันเวลาที่สะดวกได้เลยครับ' }
+        ]
+      },
+      103: {
+        id: 103, type: 'friend', typeLabel: 'เพื่อน', name: 'แพรว • วิทย์คอม',
+        status: 'เพื่อนร่วมติว & แชร์ทริค', avatar: skyImg('P', 'เพื่อน'),
+        messages: [
+          { who: 'them', sender: 'แพรว', text: 'วันนี้ทำเว็บถึงไหนแล้ว มีติดตรง CSS หรือ JS ตรงไหนไหม?' },
+          { who: 'me', sender: 'เรา', text: 'กำลังเกลาหน้าการตั้งค่ากับโซน GPS อยู่เลย' }
+        ]
+      }
+    };
+
+    const VIBES = ['พร้อมรับงาน & หาเพื่อนจอยๆ', 'โหมดลุยโปรเจกสุดสัปดาห์', 'สายคาเฟ่ ตัดต่อ ถ่ายคลิป', 'ว่างคุยบรีฟ / นัดเจอ'];
+    const PROMPTS = ['หาตากล้องถ่ายโปรไฟล์วันเสาร์ งบไม่แรง', 'อยากได้คนช่วยดูสัญญาเช่าหอหรือฟรีแลนซ์', 'หาเพื่อนมีรถช่วยขนของไปถ่ายงาน', 'อยากได้คนช่วยคิดโปรเจกทำสไลด์พรีเซนต์', 'หาเพื่อนเล่นกีฬาหรือตีแบดหลังเลิกงาน'];
+
+    let state = {
+      aud: 'student', macro: 'popular', topic: '', sort: 'recommended', expanded: false,
+      darkMode: storage.get('search_dark_mode', false),
+      lang: storage.get('search_lang', 'th'),
+      gpsZone: storage.get('search_gps_zone', 'สงขลา - หาดใหญ่'),
+      gpsCoord: storage.get('search_gps_coord', '7.1897° N, 100.5954° E'),
+      gpsRadius: storage.get('search_gps_radius', 5),
+      readyWork: storage.get('search_ready_work', true),
+      notifWork: storage.get('search_notif_work', true),
+      aiOn: storage.get('search_ai_on', false),
+      friends: storage.get('search_friends_v8', DEFAULT_FRIENDS),
+      user: storage.get('search_user_v8', null),
+      threads: storage.get('search_threads_v8', DEFAULT_THREADS),
+      activeThreadId: 101, chatFilter: 'all',
+      vibeIdx: storage.get('search_vibe_idx', 0),
+      modalId: null, loginMode: false
+    };
+
+    const settingsThemeSwitch = document.getElementById('settingsThemeSwitch');
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      settingsThemeSwitch.setAttribute('aria-checked', String(state.darkMode));
+      document.getElementById('settingsThemeText').textContent = state.lang === 'en'
+        ? (state.darkMode ? 'Dark Mode' : 'Light Mode')
+        : (state.darkMode ? 'โหมดมืด' : 'โหมดสว่าง');
+      storage.set('search_dark_mode', state.darkMode);
+    }
+    settingsThemeSwitch.addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    function applyLanguage() {
+      const en = state.lang === 'en';
+      document.getElementById('navHome').textContent = 'Home';
+      document.getElementById('navProfile').textContent = en ? 'Profile' : 'โปรไฟล์';
+      document.getElementById('btnOpenPost').textContent = en ? 'Start Working' : 'เริ่มรับงาน';
+      document.getElementById('audStudent').lastElementChild.textContent = en ? 'Student' : 'นักศึกษา';
+      document.getElementById('audWorker').lastElementChild.textContent = en ? 'Worker' : 'คนทำงาน';
+      document.getElementById('searchInput').placeholder = en
+        ? 'Search friends or services you need...'
+        : 'ค้นหาบริการหรือเพื่อนช่วยงานที่คุณต้องการ...';
+      document.getElementById('macroPopular').textContent = en ? 'Popular' : 'ยอดนิยม';
+      document.getElementById('macroMedia').textContent = en ? 'Media & Shoot' : 'สื่อ & ถ่ายทำ';
+      document.getElementById('macroStudy').textContent = en ? 'Study & Project' : 'เรียน & โปรเจก';
+      document.getElementById('macroTravel').textContent = en ? 'Travel & General' : 'เดินทาง & ทั่วไป';
+      document.getElementById('feedHeadingText').textContent = en ? 'Available Friends' : 'เพื่อนพร้อมร่วมงาน';
+      document.getElementById('setModalTitle').textContent = en ? 'Settings' : 'การตั้งค่า';
+      document.getElementById('setModalSub').textContent = en
+        ? 'Language, light/dark theme, and GPS work zone'
+        : 'ปรับภาษา ธีมสี และโซนรับงานแบบ GPS';
+      document.getElementById('setLangLabel').textContent = en ? 'Language' : 'ภาษา / Language';
+      document.getElementById('setLangDesc').textContent = en ? 'Choose interface language' : 'เลือกภาษาที่แสดงบนแถบเมนู';
+      document.getElementById('setThemeLabel').textContent = en ? 'Appearance' : 'โหมดแสดงผล';
+      document.getElementById('setThemeDesc').textContent = en ? 'Switch between clean white-blue or dark mode' : 'สลับโหมดสว่างขาว-ฟ้า หรือโหมดมืด';
+      document.getElementById('setGpsTitle').textContent = en ? 'Work Zone (GPS)' : 'โซนรับงาน (GPS)';
+      document.getElementById('btnDetectGps').textContent = en ? 'Detect GPS' : 'จับพิกัด GPS';
+      document.getElementById('setRadiusLabel').textContent = en ? 'Work Radius' : 'รัศมีพื้นที่รับงาน';
+      document.getElementById('setReadyTitle').textContent = en ? 'Open to Quick Work' : 'สถานะพร้อมรับงานด่วน';
+      document.getElementById('setReadyDesc').textContent = en ? 'Show badge that you are ready now' : 'แสดงป้ายว่าพร้อมรับคิวทันที';
+      document.getElementById('setNotifTitle').textContent = en ? 'Chat & Job Alerts' : 'แจ้งเตือนแชตและงานใหม่';
+      document.getElementById('setNotifDesc').textContent = en ? 'Notify when someone invites you' : 'รับการแจ้งเตือนเมื่อเพื่อนทักชวน';
+      document.getElementById('btnSaveSettings').textContent = en ? 'Save Settings' : 'บันทึกการตั้งค่า';
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+      applyTheme();
+      syncTopBarAuthAndStatus();
+      syncGpsDisplay();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        storage.set('search_lang', state.lang);
+        applyLanguage();
+      });
+    });
+
+    function syncGpsDisplay() {
+      const unit = state.lang === 'en' ? 'km' : 'กม.';
+      document.getElementById('gpsRadiusValue').textContent = `${state.gpsRadius} ${unit}`;
+      document.getElementById('gpsCoordText').textContent = `${state.gpsCoord} • ${state.gpsZone}`;
+      document.getElementById('activeZoneBadge').textContent = `📍 ${state.gpsZone} (${state.gpsRadius} ${unit})`;
+      document.querySelectorAll('#gpsZoneChips .zone-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.zone === state.gpsZone);
+      });
+    }
+
+    document.getElementById('gpsRadiusRange').value = state.gpsRadius;
+    document.getElementById('gpsRadiusRange').addEventListener('input', (e) => {
+      state.gpsRadius = Number(e.target.value);
+      storage.set('search_gps_radius', state.gpsRadius);
+      syncGpsDisplay();
+    });
+
+    document.querySelectorAll('#gpsZoneChips .zone-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.gpsZone = chip.dataset.zone;
+        state.gpsCoord = chip.dataset.coord;
+        storage.set('search_gps_zone', state.gpsZone);
+        storage.set('search_gps_coord', state.gpsCoord);
+        syncGpsDisplay();
+      });
+    });
+
+    document.getElementById('btnDetectGps').addEventListener('click', () => {
+      const btn = document.getElementById('btnDetectGps');
+      btn.textContent = state.lang === 'en' ? 'Locating...' : 'กำลังจับพิกัด...';
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(4);
+            const lng = pos.coords.longitude.toFixed(4);
+            state.gpsZone = state.lang === 'en' ? 'Current GPS Location' : 'ตำแหน่ง GPS ปัจจุบัน';
+            state.gpsCoord = `${lat}° N, ${lng}° E`;
+            storage.set('search_gps_zone', state.gpsZone);
+            storage.set('search_gps_coord', state.gpsCoord);
+            btn.textContent = state.lang === 'en' ? 'Detect GPS' : 'จับพิกัด GPS';
+            syncGpsDisplay();
+          },
+          () => {
+            state.gpsZone = 'สงขลา - หาดใหญ่ (GPS)';
+            state.gpsCoord = '7.1897° N, 100.5954° E';
+            storage.set('search_gps_zone', state.gpsZone);
+            storage.set('search_gps_coord', state.gpsCoord);
+            btn.textContent = state.lang === 'en' ? 'Detect GPS' : 'จับพิกัด GPS';
+            syncGpsDisplay();
+          }
+        );
+      }
+    });
+
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('btnSettingsTop').addEventListener('click', () => {
+      document.getElementById('chkReadyWork').checked = state.readyWork;
+      document.getElementById('chkNotifWork').checked = state.notifWork;
+      settingsModal.classList.add('open');
+    });
+    document.getElementById('btnCloseSettings').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      state.readyWork = document.getElementById('chkReadyWork').checked;
+      state.notifWork = document.getElementById('chkNotifWork').checked;
+      storage.set('search_ready_work', state.readyWork);
+      storage.set('search_notif_work', state.notifWork);
+      settingsModal.classList.remove('open');
+    });
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      localStorage.clear();
+      location.reload();
+    });
+
+    // Ask AI + หุ่นยนต์วิ่งผ่าน + เริ่มพิมพ์ได้ทันที
+    const aiToggleMain = document.getElementById('aiToggleMain');
+    const aiToggleInline = document.getElementById('aiToggleInline');
+    const aiPromptWrap = document.getElementById('aiPromptWrap');
+    const aiPromptInput = document.getElementById('aiPromptInput');
+    const searchInput = document.getElementById('searchInput');
+    const aiRobotRunner = document.getElementById('aiRobotRunner');
+
+    function triggerRobotRun() {
+      aiRobotRunner.classList.remove('run');
+      void aiRobotRunner.offsetWidth;
+      aiRobotRunner.classList.add('run');
+    }
+
+    function syncAi(shouldFocus = false) {
+      aiToggleMain.classList.toggle('on', state.aiOn);
+      aiToggleMain.setAttribute('aria-checked', String(state.aiOn));
+      aiToggleInline.classList.toggle('on', state.aiOn);
+      aiPromptWrap.classList.toggle('show', state.aiOn);
+      storage.set('search_ai_on', state.aiOn);
+      if (state.aiOn && shouldFocus) {
+        triggerRobotRun();
+        setTimeout(() => aiPromptInput.focus(), 60);
+      }
+      renderFeed();
+    }
+    function toggleAi() {
+      state.aiOn = !state.aiOn;
+      if (state.aiOn && !aiPromptInput.value && searchInput.value) aiPromptInput.value = searchInput.value;
+      syncAi(state.aiOn);
+    }
+    aiToggleMain.addEventListener('click', toggleAi);
+    aiToggleInline.addEventListener('click', toggleAi);
+
+    document.getElementById('btnTry').addEventListener('click', () => {
+      aiPromptInput.value = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
+      triggerRobotRun();
+      aiPromptInput.focus();
+      renderFeed();
+    });
+    document.getElementById('btnAiSend').addEventListener('click', () => {
+      triggerRobotRun();
+      renderFeed();
+    });
+    aiPromptInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderFeed(); });
+    searchInput.addEventListener('input', renderFeed);
+    document.getElementById('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderFeed(); });
+
+    function switchTab(t) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === 'view-' + t));
+      if (t === 'chat') renderChatView();
+      if (t === 'profile') renderProfileView();
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('logoHomeBtn').addEventListener('click', () => switchTab('explore'));
+    document.getElementById('btnHeaderAuth').addEventListener('click', () => switchTab('profile'));
+
+    document.querySelectorAll('.aud-pill-card').forEach(b => {
+      b.addEventListener('click', () => {
+        state.aud = b.dataset.aud;
+        state.topic = '';
+        document.querySelectorAll('.aud-pill-card').forEach(x => x.classList.toggle('active', x === b));
+        renderTopics();
+        renderFeed();
+      });
+    });
+
+    document.querySelectorAll('.macro-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.macro = b.dataset.macro;
+        state.topic = '';
+        document.querySelectorAll('.macro-btn').forEach(x => x.classList.toggle('active', x === b));
+        renderTopics();
+        renderFeed();
+      });
+    });
+
+    function renderTopics() {
+      const grid = document.getElementById('topicGrid');
+      grid.classList.toggle('expanded', state.expanded);
+      const list = TOPICS.filter(t => {
+        if (t.extra && t.aud !== state.aud) return false;
+        if (state.macro === 'popular') return true;
+        return t.macro === state.macro || !t.extra;
+      });
+      grid.innerHTML = list.map(t => `
+        <button type="button" class="topic-tile ${t.extra ? 'extra-topic' : ''} ${state.topic === t.id ? 'selected' : ''}"
+          style="background:${t.grad}" data-topic="${t.id}">
+          <span class="tile-label">${t.label}</span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.topic-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const val = tile.dataset.topic;
+          state.topic = (state.topic === val) ? '' : val;
+          renderTopics();
+          renderFeed();
+        });
+      });
+
+      document.getElementById('filterStatus').textContent = state.topic
+        ? `กรองหัวข้อ: ${state.topic} (กดซ้ำเพื่อยกเลิก)`
+        : 'แสดงทั้งหมด';
+    }
+
+    document.getElementById('btnMoreTopics').addEventListener('click', (e) => {
+      state.expanded = !state.expanded;
+      e.target.textContent = state.expanded ? 'ย่อหัวข้อเสริม ↑' : 'ดูเพิ่มเติม ->';
+      renderTopics();
+    });
+
+    function matchAi(f, qText) {
+      const q = (qText || searchInput.value || '').toLowerCase();
+      if (!q) return { score: 1, reason: `AI แนะนำ: คะแนน ${f.rating} ★ • พร้อมนัดช่วง ${f.time}` };
+      let score = 0;
+      const hits = [];
+      const rules = [
+        { keys: ['กล้อง', 'ถ่าย', 'รูป', 'วิดีโอ', 'คลิป', 'โปรไฟล์'], ok: f.topic === 'ตากล้อง', msg: 'ถนัดงานถ่ายภาพและวิดีโอ' },
+        { keys: ['กฎหมาย', 'สัญญา', 'หอ', 'ลิขสิทธิ์', 'pdpa'], ok: f.topic === 'ปรึกษากฎหมาย', msg: 'ช่วยอ่านสัญญาและแลกเปลี่ยนมุมมองได้' },
+        { keys: ['โปรเจก', 'สไลด์', 'ไอเดีย', 'วิจัย', 'พรีเซนต์'], ok: f.topic === 'คิดโปรเจก', msg: 'ช่วยวางโครงโปรเจกและสไลด์ตรงจุด' },
+        { keys: ['แสดง', 'แบบ', 'รีวิว', 'หนังสั้น'], ok: f.topic === 'รับงานแสดง', msg: 'พร้อมรับคิวถ่ายแบบและงานแสดง' },
+        { keys: ['รถ', 'ขับ', 'สนามบิน', 'ขน', 'เดินทาง'], ok: f.topic === 'คนขับรถ', msg: 'มีรถส่วนตัวและสะดวกเดินทาง' },
+        { keys: ['ติว', 'สอบ', 'โค้ด', 'เว็บ'], ok: f.topic === 'ติว', msg: 'ช่วยติวสรุปเนื้อหาเข้าใจง่าย' },
+        { keys: ['กีฬา', 'แบด', 'วิ่ง', 'เลิกงาน', 'คาเฟ่', 'เสาร์', 'อาทิตย์'], ok: ['กีฬา', 'คาเฟ่', 'หลังเลิกงาน', 'เสาร์-อาทิตย์'].includes(f.topic), msg: 'เวลาว่างและไลฟ์สไตล์ตรงกัน' },
+        { keys: ['เบา', 'ฟรี', 'หาร', 'กาแฟ', 'สบาย'], ok: f.price <= 200, msg: 'งบเริ่มต้นเบาๆ เข้าถึงง่าย' }
+      ];
+      rules.forEach(r => { if (r.keys.some(k => q.includes(k)) && r.ok) { score += 3; hits.push(r.msg); } });
+      const blob = `${f.name} ${f.topic} ${f.help} ${f.zone} ${(f.tags || []).join(' ')}`.toLowerCase();
+      q.split(/\s+/).forEach(w => { if (w.length > 1 && blob.includes(w)) score += 1; });
+      return {
+        score,
+        reason: hits.length ? `AI คัดให้: ${hits[0]} (${f.cond})` : `AI แนะนำ: ตรงโซน ${f.zone} • ${f.cond}`
+      };
+    }
+
+    function renderFeed() {
+      const kw = searchInput.value.trim().toLowerCase();
+      let list = state.friends.filter(f => f.aud === state.aud);
+      if (state.topic) list = list.filter(f => f.topic === state.topic);
+      else if (state.macro !== 'popular') list = list.filter(f => f.macro === state.macro);
+
+      if (state.aiOn) {
+        const q = aiPromptInput.value.trim() || kw;
+        const scored = list.map(f => ({ ...f, ai: matchAi(f, q) }));
+        const matched = q ? scored.filter(x => x.ai.score > 0) : scored;
+        list = (matched.length ? matched : scored).sort((a, b) => b.ai.score - a.ai.score);
+      } else {
+        if (kw) list = list.filter(f => `${f.name} ${f.topic} ${f.help} ${f.zone} ${f.cond}`.toLowerCase().includes(kw));
+        if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+        if (state.sort === 'priceAsc') list.sort((a, b) => a.price - b.price);
+      }
+
+      document.getElementById('feedCount').textContent = list.length;
+      const grid = document.getElementById('feedGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="panel-glass" style="grid-column:1/-1;text-align:center;color:var(--muted);">ไม่พบเพื่อนที่ตรงเงื่อนไข ลองกดยกเลิกหัวข้อหรือเปิด Ask AI</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(f => {
+        const fb = skyImg(f.topic, f.zone);
+        return `
+          <article class="friend-card" data-detail="${f.id}">
+            <div class="card-cover">
+              <img src="${f.photo || fb}" alt="${f.topic}" onerror="this.src='${fb}'" />
+              <div class="cover-layer">
+                <div class="cover-top">
+                  <span class="pill-topic">${f.topic}</span>
+                  <span class="pill-rate">★ ${f.rating} (${f.done})</span>
+                </div>
+                ${f.topic === 'ปรึกษากฎหมาย' ? '<span class="pill-law">แลกเปลี่ยนมุมมอง ไม่ใช่ทนาย</span>' : ''}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="person-line">
+                <img class="person-avatar" src="${f.avatar || skyImg(f.name.charAt(0), '')}" alt="${f.name}" onerror="this.src='${skyImg(f.name.charAt(0), '')}'" />
+                <div>
+                  <div class="person-name">${f.name}</div>
+                  <div class="person-sub">ช่วยแล้ว ${f.done} ครั้ง</div>
+                </div>
+              </div>
+              <div class="help-text" title="${f.help}">${f.help}</div>
+              ${state.aiOn && f.ai ? `<div class="ai-reason">✦ ${f.ai.reason}</div>` : ''}
+              <div class="meta-row">
+                <span class="meta-chip">⏰ ${f.time}</span>
+                <span class="meta-chip">📍 ${f.zone}</span>
+              </div>
+              <div class="card-foot">
+                <div>
+                  <span class="cond-cap">เงื่อนไข / งบ</span>
+                  <span class="cond-price">${f.cond}</span>
+                </div>
+                <button type="button" class="btn-primary-lux" style="padding:6px 13px;border-radius:999px;" data-invite="${f.id}">ทักชวน</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-detail]').forEach(c => {
+        c.addEventListener('click', (e) => {
+          if (e.target.closest('[data-invite]')) return;
+          openDetail(Number(c.dataset.detail));
+        });
+      });
+      grid.querySelectorAll('[data-invite]').forEach(b => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          inviteFriendToChat(Number(b.dataset.invite));
+        });
+      });
+    }
+
+    const detailModal = document.getElementById('detailModal');
+    function openDetail(id) {
+      const f = state.friends.find(x => x.id === id);
+      if (!f) return;
+      state.modalId = id;
+      document.getElementById('mTopic').textContent = f.topic + (f.topic === 'ปรึกษากฎหมาย' ? ' • แลกเปลี่ยนมุมมอง ไม่ใช่ทนาย' : '');
+      document.getElementById('mHelp').textContent = f.help;
+      document.getElementById('mPerson').textContent = `${f.name} • ★ ${f.rating} • ช่วยแล้ว ${f.done} ครั้ง`;
+      const fb = skyImg(f.topic, f.zone);
+      const mImg = document.getElementById('mImg');
+      mImg.src = f.photo || fb;
+      mImg.onerror = () => { mImg.src = fb; };
+      document.getElementById('mPkg').textContent = f.pkg || f.cond;
+      document.getElementById('mMeta').textContent = `เวลา: ${f.time} | โซน: ${f.zone}`;
+      document.getElementById('mCond').textContent = f.cond;
+      document.getElementById('mReviews').innerHTML = (f.reviews || ['เพื่อนร่วมงานอัธยาศัยดี']).map(r =>
+        `<div style="background:var(--blue-tint);padding:8px 11px;border-radius:10px;margin-top:6px;font-size:0.82rem;color:var(--ink-body);">“${r}”</div>`
+      ).join('');
+      detailModal.classList.add('open');
+    }
+    document.getElementById('btnCloseDetail').addEventListener('click', () => detailModal.classList.remove('open'));
+    detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.classList.remove('open'); });
+    document.getElementById('mBtnInvite').addEventListener('click', () => {
+      detailModal.classList.remove('open');
+      if (state.modalId) inviteFriendToChat(state.modalId);
+    });
+
+    const postModal = document.getElementById('postModal');
+    document.getElementById('btnOpenPost').addEventListener('click', () => {
+      if (state.user && !document.getElementById('pName').value) document.getElementById('pName').value = state.user.name;
+      if (state.gpsZone) document.getElementById('pZone').value = state.gpsZone;
+      postModal.classList.add('open');
+    });
+    document.getElementById('btnClosePost').addEventListener('click', () => postModal.classList.remove('open'));
+    postModal.addEventListener('click', (e) => { if (e.target === postModal) postModal.classList.remove('open'); });
+
+    document.getElementById('postForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const price = Number(document.getElementById('pPrice').value) || 0;
+      const aud = document.getElementById('pAud').value;
+      const topic = document.getElementById('pTopic').value;
+      const name = document.getElementById('pName').value.trim();
+      const zone = document.getElementById('pZone').value.trim();
+      const photo = document.getElementById('pPhoto').value.trim();
+      const tObj = TOPICS.find(t => t.id === topic);
+      state.friends.unshift({
+        id: Date.now(), aud, macro: tObj ? tObj.macro : 'popular', topic, name,
+        help: document.getElementById('pHelp').value.trim(),
+        time: document.getElementById('pTime').value.trim(), zone,
+        cond: price > 0 ? `เริ่ม ${price}.-` : 'ฟรี / แลกเปลี่ยน', price, rating: 5.0, done: 1,
+        photo: photo || skyImg(topic, zone), avatar: skyImg(name.charAt(0), ''),
+        pkg: 'ประกาศใหม่จากสมาชิก พร้อมรับบรีฟและนัดเวลาพูดคุย',
+        reviews: ['โพสต์ใหม่ล่าสุด พร้อมร่วมงาน'], tags: [topic]
+      });
+      storage.set('search_friends_v8', state.friends);
+      state.aud = aud;
+      document.querySelectorAll('.aud-pill-card').forEach(b => b.classList.toggle('active', b.dataset.aud === aud));
+      postModal.classList.remove('open');
+      e.target.reset();
+      switchTab('explore');
+      renderTopics();
+      renderFeed();
+    });
+
+    function inviteFriendToChat(friendId) {
+      const f = state.friends.find(x => x.id === friendId);
+      if (!f) return;
+      const tid = 'friend_' + f.id;
+      if (!state.threads[tid]) {
+        state.threads[tid] = {
+          id: tid, type: 'friend', typeLabel: 'เพื่อน', name: f.name,
+          status: `${f.topic} • ${f.zone}`, avatar: f.avatar || skyImg(f.name.charAt(0), ''),
+          messages: [
+            { who: 'them', sender: f.name, text: `สวัสดี! ยินดีช่วยเรื่อง "${f.topic}" (${f.cond}) ทักคุยได้เลย` },
+            { who: 'me', sender: state.user ? state.user.name : 'เรา', text: `สวัสดีครับ สนใจทักชวนเรื่อง "${f.topic}" สะดวกช่วงไหนครับ` }
+          ]
+        };
+        storage.set('search_threads_v8', state.threads);
+      }
+      state.activeThreadId = tid;
+      updateChatCount();
+      switchTab('chat');
+    }
+
+    function updateChatCount() {
+      const n = Object.keys(state.threads).length;
+      document.getElementById('chatCount').textContent = n ? `(${n})` : '';
+    }
+
+    document.querySelectorAll('#chatFilterPills .cf-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chatFilter = btn.dataset.ctype;
+        document.querySelectorAll('#chatFilterPills .cf-pill').forEach(x => x.classList.toggle('active', x === btn));
+        renderChatView();
+      });
+    });
+
+    function renderChatView() {
+      const all = Object.values(state.threads);
+      const filtered = state.chatFilter === 'all' ? all : all.filter(t => t.type === state.chatFilter);
+      const listEl = document.getElementById('chatThreadList');
+      listEl.innerHTML = filtered.map(th => {
+        const lastMsg = th.messages[th.messages.length - 1]?.text || '';
+        return `
+          <button type="button" class="thread-card ${String(th.id) === String(state.activeThreadId) ? 'selected' : ''}" data-tid="${th.id}">
+            <img class="thread-avatar" src="${th.avatar || skyImg(th.name.charAt(0), '')}" alt="${th.name}" />
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${th.name}</strong>
+                <span class="thread-type-tag">${th.typeLabel}</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${lastMsg}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      listEl.querySelectorAll('[data-tid]').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeThreadId = btn.dataset.tid; renderChatView(); });
+      });
+
+      const current = state.threads[state.activeThreadId] || filtered[0];
+      if (!current) return;
+      state.activeThreadId = current.id;
+      document.getElementById('lineRoomName').textContent = current.name;
+      document.getElementById('lineRoomStatus').textContent = current.status;
+      document.getElementById('lineRoomBadge').textContent = current.typeLabel;
+      const msgBox = document.getElementById('lineMessages');
+      msgBox.innerHTML = current.messages.map(m => `
+        <div class="line-row ${m.who}">
+          <span class="line-sender">${m.sender}</span>
+          <div class="line-bubble">${m.text}</div>
+        </div>
+      `).join('');
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function sendLineMessage(customText) {
+      const inp = document.getElementById('lineInput');
+      const txt = (typeof customText === 'string' ? customText : inp.value).trim();
+      const th = state.threads[state.activeThreadId];
+      if (!txt || !th) return;
+      th.messages.push({ who: 'me', sender: state.user ? state.user.name : 'เรา', text: txt });
+      th.messages.push({ who: 'them', sender: th.name.split(' ')[0], text: 'รับทราบข้อความแล้ว เดี๋ยวประสานรายละเอียดต่อให้เลยนะ' });
+      storage.set('search_threads_v8', state.threads);
+      if (typeof customText !== 'string') inp.value = '';
+      renderChatView();
+    }
+    document.getElementById('btnSendLine').addEventListener('click', () => sendLineMessage());
+    document.getElementById('lineInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendLineMessage(); });
+    document.querySelectorAll('.qr-btn').forEach(b => b.addEventListener('click', () => sendLineMessage(b.dataset.qr)));
+
+    function getAvatarSrc() {
+      if (state.user && state.user.photo) return state.user.photo;
+      return LOGO_URL;
+    }
+
+    function syncTopBarAuthAndStatus() {
+      const statusBox = document.getElementById('topStatusBox');
+      const statusText = document.getElementById('topStatusText');
+      const btnAuth = document.getElementById('btnHeaderAuth');
+      const avatarUrl = getAvatarSrc();
+      const en = state.lang === 'en';
+
+      if (state.user) {
+        statusBox.classList.add('is-logged-in');
+        statusText.textContent = en ? 'Logged In' : 'เข้าสู่ระบบสำเร็จ';
+        btnAuth.className = 'user-logged-btn';
+        btnAuth.innerHTML = `<img src="${avatarUrl}" alt="${state.user.name}" onerror="this.src='${LOGO_URL}'" /><span>${state.user.name}</span>`;
+      } else {
+        statusBox.classList.remove('is-logged-in');
+        statusText.textContent = en ? 'Not Logged In' : 'ยังไม่เข้าสู่ระบบ';
+        btnAuth.className = 'btn-primary-lux';
+        btnAuth.textContent = en ? 'Log In' : 'เข้าสู่ระบบ';
+      }
+    }
+
+    function renderProfileView() {
+      syncTopBarAuthAndStatus();
+      const avatarUrl = getAvatarSrc();
+      const mainAv = document.getElementById('profMainAvatar');
+      mainAv.src = avatarUrl;
+      mainAv.onerror = () => { mainAv.src = LOGO_URL; };
+      document.getElementById('vibeText').textContent = VIBES[state.vibeIdx % VIBES.length];
+
+      if (state.user) {
+        document.getElementById('profDisplayHeading').textContent = state.user.name;
+        document.getElementById('profDisplayBio').textContent = state.user.sampleDesc || 'ยังไม่ได้เขียนคำอธิบายตัวอย่าง';
+        document.getElementById('authBox').style.display = 'none';
+        document.getElementById('loggedEditBox').style.display = 'block';
+        document.getElementById('infoEmail').textContent = state.user.email || '-';
+        document.getElementById('infoPhone').textContent = state.user.phone || '-';
+        document.getElementById('infoExtra').textContent = state.user.extraInfo || '-';
+        document.getElementById('editPhotoUrl').value = state.user.photo || '';
+        document.getElementById('editExtraInfo').value = state.user.extraInfo || '';
+        document.getElementById('editSampleDesc').value = state.user.sampleDesc || '';
+      } else {
+        document.getElementById('profDisplayHeading').textContent = 'ผู้ใช้งาน SEARCH ()';
+        document.getElementById('profDisplayBio').textContent = 'สมัครหรือเข้าสู่ระบบเพื่อแสดงรูปและชื่อบนปุ่มด้านบน พร้อมเขียนคำอธิบายตัวอย่าง';
+        document.getElementById('authBox').style.display = 'block';
+        document.getElementById('loggedEditBox').style.display = 'none';
+      }
+    }
+
+    document.getElementById('btnCycleVibe').addEventListener('click', () => {
+      state.vibeIdx = (state.vibeIdx + 1) % VIBES.length;
+      storage.set('search_vibe_idx', state.vibeIdx);
+      renderProfileView();
+    });
+
+    document.getElementById('btnSparkleBurst').addEventListener('click', () => {
+      const box = document.querySelector('.profile-hero');
+      box.style.boxShadow = '0 0 0 4px rgba(56, 189, 248, 0.35), 0 16px 36px rgba(21, 101, 192, 0.25)';
+      setTimeout(() => { box.style.boxShadow = ''; }, 650);
+    });
+
+    document.getElementById('profFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        if (!state.user) {
+          state.user = { name: 'ชื่อผู้ใช้', email: '', phone: '-', extraInfo: '', sampleDesc: '', photo: dataUrl };
+        } else {
+          state.user.photo = dataUrl;
+        }
+        storage.set('search_user_v8', state.user);
+        renderProfileView();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnSwitchAuth').addEventListener('click', (e) => {
+      state.loginMode = !state.loginMode;
+      document.getElementById('authTitle').textContent = state.loginMode ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก / เข้าสู่ระบบ';
+      document.getElementById('btnAuthSubmit').textContent = state.loginMode ? 'เข้าสู่ระบบ' : 'บันทึกและเข้าสู่ระบบ';
+      e.target.textContent = state.loginMode ? 'กลับไปหน้าสมัครสมาชิก' : 'สลับเป็นเข้าสู่ระบบ';
+      document.getElementById('wrapName').style.display = state.loginMode ? 'none' : 'flex';
+      document.getElementById('wrapPhone').style.display = state.loginMode ? 'none' : 'flex';
+      document.getElementById('regName').required = !state.loginMode;
+      document.getElementById('regPhone').required = !state.loginMode;
+    });
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      if (!email || !pass) return;
+      const saved = storage.get('search_reg_v8', null);
+      const photoUrl = document.getElementById('regPhotoUrl').value.trim();
+      const extraInfo = document.getElementById('regExtraInfo').value.trim();
+      const sampleDesc = document.getElementById('regSampleDesc').value.trim();
+
+      if (state.loginMode) {
+        const base = (saved && saved.email === email) ? saved : { name: email.split('@')[0], email, phone: '-', extraInfo: '', sampleDesc: '', photo: '' };
+        state.user = {
+          ...base,
+          photo: photoUrl || base.photo || '',
+          extraInfo: extraInfo || base.extraInfo || '',
+          sampleDesc: sampleDesc || base.sampleDesc || ''
+        };
+      } else {
+        state.user = {
+          name: document.getElementById('regName').value.trim(),
+          phone: document.getElementById('regPhone').value.trim(),
+          email,
+          photo: photoUrl || (state.user && state.user.photo) || '',
+          extraInfo,
+          sampleDesc
+        };
+        storage.set('search_reg_v8', state.user);
+      }
+      storage.set('search_user_v8', state.user);
+      renderProfileView();
+    });
+
+    document.getElementById('btnSaveProfileEdit').addEventListener('click', () => {
+      if (!state.user) return;
+      state.user.photo = document.getElementById('editPhotoUrl').value.trim();
+      state.user.extraInfo = document.getElementById('editExtraInfo').value.trim();
+      state.user.sampleDesc = document.getElementById('editSampleDesc').value.trim();
+      storage.set('search_user_v8', state.user);
+      storage.set('search_reg_v8', state.user);
+      renderProfileView();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      state.user = null;
+      storage.set('search_user_v8', null);
+      renderProfileView();
+    });
+
+    applyLanguage();
+    renderTopics();
+    syncAi(false);
+    renderProfileView();
+    updateChatCount();
+  </script>
+</body>
+</html>
