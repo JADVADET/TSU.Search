@@ -722,7 +722,7 @@
     .topic-tile.extra-topic { display: none; }
     .topic-grid.expanded .topic-tile.extra-topic { display: flex; }
 
-    /* ลูกเล่นข้อความ + แถบกระจกใสหลังตัวอักษรให้อ่านชัดทุกภาพ */
+    /* ลูกเล่นข้อความ + แคปซูลกระจกใสหลังตัวอักษรให้อ่านชัดทุกภาพ */
     .tile-label {
       position: relative;
       z-index: 3;
@@ -966,19 +966,22 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* ลูกเล่นขยับนุ่มๆ เมื่อเลื่อนมาถึง */
-    .tsu-anim-item {
+    /* ลูกเล่นค่อยๆ จางชัดและลอยขึ้นเวลาเลื่อนหน้าลงมาด้านล่าง */
+    .scroll-reveal-up {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px) scale(0.985);
+      filter: blur(4px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
     }
-    .tsu-guide-section.is-visible .tsu-anim-item {
+    .scroll-reveal-up.is-revealed {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
-    .tsu-guide-section.is-visible .tsu-anim-item:nth-child(2) { transition-delay: 0.08s; }
-    .tsu-guide-section.is-visible .tsu-anim-item:nth-child(3) { transition-delay: 0.16s; }
-    .tsu-guide-section.is-visible .tsu-anim-item:nth-child(4) { transition-delay: 0.24s; }
 
     /* โครงสร้างบน: 3 คอลัมน์บนคอม / 1 คอลัมน์บนมือถือ */
     .tsu-why-grid {
@@ -997,9 +1000,8 @@
       text-align: left;
       border-radius: 18px;
       padding: 4px 2px;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .tsu-why-item:hover {
+    .tsu-why-item.is-revealed:hover {
       transform: translateY(-4px);
     }
 
@@ -1099,9 +1101,8 @@
       align-items: flex-start;
       gap: 16px;
       text-align: left;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .tsu-step-item:hover {
+    .tsu-step-item.is-revealed:hover {
       transform: translateX(4px);
     }
     .tsu-step-content {
@@ -1176,7 +1177,7 @@
       background: var(--surface-card); color: var(--blue-primary); font-family: inherit; font-size: 0.88rem; outline: none;
     }
 
-    /* หน้าดูโปรไฟล์ผู้อื่น */
+    /* หน้าดูโปรไฟล์ผู้อื่น (จัดระยะให้ทุกคนอ่านสบาย ไม่โดนแบนเนอร์ทับข้อความ) */
     .peer-profile-shell {
       background: var(--surface-card);
       border-radius: 24px;
@@ -1228,18 +1229,19 @@
     .peer-header-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-top: -44px;
+      margin-top: -36px;
+      padding-top: 44px;
       position: relative;
       z-index: 2;
       margin-bottom: 16px;
     }
     .peer-id-group {
       display: flex;
-      align-items: flex-end;
-      gap: 14px;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .peer-avatar-lg {
@@ -1250,6 +1252,8 @@
       border: 4px solid var(--surface-card);
       background: var(--blue-soft);
       box-shadow: var(--shadow-lux);
+      margin-top: -54px;
+      flex-shrink: 0;
     }
     .peer-stats-grid {
       display: grid;
@@ -1490,7 +1494,7 @@
     }
     .lang-btn.active { background: #1565c0; color: #ffffff; }
 
-    /* ส่วนท้ายทุกหน้า: เอาพื้นหลังออก เปลี่ยนตัวอักษรเป็น RGB พาสเทลเปลี่ยนสีช้าๆ */
+    /* ส่วนท้ายทุกหน้า: เอาพื้นหลังออก เปลี่ยนตัวอักษรเป็น RGB พาสเทลเปลี่ยนสีช้าๆ + ค่อยๆ จางขึ้นมาเมื่อเลื่อนถึง */
     .site-footer {
       width: 100%;
       padding: 24px 16px 30px;
@@ -1499,6 +1503,13 @@
       justify-content: center;
       align-items: center;
       text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .site-footer.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
     .footer-rgb-pastel {
       font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
@@ -1698,19 +1709,19 @@
           <h2 class="tsu-guide-heading">หาเพื่อนช่วยงานและทำกิจกรรมในมอ คุยตรง ไม่ต้องปัดการ์ด</h2>
 
           <div class="tsu-why-grid">
-            <div class="tsu-why-item tsu-anim-item">
+            <div class="tsu-why-item">
               <div class="tsu-circle-icon" aria-hidden="true">🎯</div>
               <h3 class="tsu-item-title">รวมหัวข้อที่ใช้จริง</h3>
               <p class="tsu-item-desc">ตากล้อง ปรึกษากฎหมาย คิดโปรเจก รับงานแสดง คนขับรถ ไปจนถึงติว กีฬา และคาเฟ่ในที่เดียว</p>
             </div>
 
-            <div class="tsu-why-item tsu-anim-item">
+            <div class="tsu-why-item">
               <div class="tsu-circle-icon" aria-hidden="true">🤝</div>
               <h3 class="tsu-item-title">เห็นเงื่อนไขชัดก่อนทัก</h3>
               <p class="tsu-item-desc">ดูเวลาว่าง โซน และข้อตกลงตั้งแต่แรก เช่น เก็บพอร์ต แลกข้าว หรือหารค่าน้ำมัน</p>
             </div>
 
-            <div class="tsu-why-item tsu-anim-item">
+            <div class="tsu-why-item">
               <div class="tsu-circle-icon" aria-hidden="true">🛡️</div>
               <h3 class="tsu-item-title">กติกาชัด อุ่นใจขึ้น</h3>
               <p class="tsu-item-desc">แยกวิทยาเขตสงขลา–พัทลุง เน้นจุดนัดสาธารณะ และบอกขอบเขตหัวข้อปรึกษากฎหมายว่าไม่ใช่คำแนะนำทนาย</p>
@@ -1720,7 +1731,7 @@
           <h2 class="tsu-guide-heading">เริ่มหาเพื่อนง่าย ๆ กับ TSU.Search</h2>
 
           <div class="tsu-steps-grid">
-            <div class="tsu-step-item tsu-anim-item">
+            <div class="tsu-step-item">
               <div class="tsu-circle-icon" aria-hidden="true">🔎</div>
               <div class="tsu-step-content">
                 <h3 class="tsu-item-title">1. เลือกหัวข้อที่ต้องการ</h3>
@@ -1728,7 +1739,7 @@
               </div>
             </div>
 
-            <div class="tsu-step-item tsu-anim-item">
+            <div class="tsu-step-item">
               <div class="tsu-circle-icon" aria-hidden="true">🗓️</div>
               <div class="tsu-step-content">
                 <h3 class="tsu-item-title">2. เช็กเวลา โซน และเงื่อนไข</h3>
@@ -1736,7 +1747,7 @@
               </div>
             </div>
 
-            <div class="tsu-step-item tsu-anim-item">
+            <div class="tsu-step-item">
               <div class="tsu-circle-icon" aria-hidden="true">💬</div>
               <div class="tsu-step-content">
                 <h3 class="tsu-item-title">3. กดทักชวนเพื่อคุยรายละเอียด</h3>
@@ -1744,7 +1755,7 @@
               </div>
             </div>
 
-            <div class="tsu-step-item tsu-anim-item">
+            <div class="tsu-step-item">
               <div class="tsu-circle-icon" aria-hidden="true">✨</div>
               <div class="tsu-step-content">
                 <h3 class="tsu-item-title">4. เจอกันตามนัด</h3>
@@ -1962,7 +1973,7 @@
     </div>
   </section>
 
-  <!-- ส่วนท้ายทุกหน้า: เอาพื้นหลังออก เปลี่ยนตัวอักษรเป็น RGB พาสเทลเปลี่ยนสีช้าๆ -->
+  <!-- ส่วนท้ายทุกหน้า: เอาพื้นหลังออก เปลี่ยนตัวอักษรเป็น RGB พาสเทลเปลี่ยนสีช้าๆ + ค่อยๆ จางขึ้นมาเมื่อเลื่อนถึง -->
   <footer class="site-footer" aria-label="ส่วนท้ายเว็บไซต์">
     <span class="footer-rgb-pastel">Developed by JATVADET GROUP</span>
   </footer>
@@ -3099,22 +3110,37 @@
       renderProfileView();
     });
 
-    // ลูกเล่นเผยตัวนุ่มๆ เมื่อเลื่อนลงมาถึงส่วนแนะนำ TSU.Search
-    (function initTsuGuideMotion() {
+    // ลูกเล่นค่อยๆ จางชัดและลอยขึ้นเมื่อเลื่อนหน้าลงมาด้านล่าง
+    (function initScrollFadeUp() {
       const guideSec = document.getElementById('tsuGuideSection');
-      if (!guideSec) return;
+      const footerEl = document.querySelector('.site-footer');
+
+      const revealTargets = [];
+      if (guideSec) {
+        guideSec.querySelectorAll('.tsu-guide-kicker, .tsu-guide-heading, .tsu-why-item, .tsu-step-item').forEach((el, idx) => {
+          el.classList.add('scroll-reveal-up');
+          el.style.transitionDelay = `${(idx % 4) * 90}ms`;
+          revealTargets.push(el);
+        });
+      }
+      if (footerEl) revealTargets.push(footerEl);
+
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
-              guideSec.classList.add('is-visible');
+              entry.target.classList.add('is-revealed');
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
-        obs.observe(guideSec);
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -30px 0px'
+        });
+
+        revealTargets.forEach(el => obs.observe(el));
       } else {
-        guideSec.classList.add('is-visible');
+        revealTargets.forEach(el => el.classList.add('is-revealed'));
       }
     })();
 
