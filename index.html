@@ -100,8 +100,8 @@
     }
     .logo-only-btn:hover { transform: scale(1.04); }
     .logo-only-btn img {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       object-fit: cover;
       display: block;
@@ -281,7 +281,7 @@
       margin: 0 auto;
     }
 
-    /* ปุ่มนักศึกษา / คนทำงาน ที่น่าสนใจ */
+    /* ปุ่มนักศึกษา / คนทำงาน */
     .aud-showcase {
       display: flex;
       justify-content: center;
@@ -331,7 +331,7 @@
       color: #ffffff;
     }
 
-    /* ปุ่มค้นหาไฟวิ่งรอบๆ เหมือน Google AI */
+    /* ปุ่มค้นหาไฟวิ่งรอบๆ */
     .ai-beam-shell {
       max-width: 650px;
       margin: 0 auto;
@@ -399,60 +399,156 @@
     .ai-switch.on .switch-track { background: #1565c0; }
     .ai-switch.on .switch-thumb { transform: translateX(15px); }
 
-    /* ลูกเล่นหุ่นยนต์ AI วิ่งผ่านเมื่อกดปุ่ม AI */
-    .ai-robot-runner {
-      position: fixed;
-      top: 76px;
-      left: -80px;
-      z-index: 55;
-      pointer-events: none;
+    /* กล่องถาม AI อารมณ์แชตถาม-ตอบสไตล์ LINE */
+    .ai-chat-card {
+      display: none;
+      max-width: 650px;
+      margin: 14px auto 0;
+      background: var(--surface-card);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lux);
+      overflow: hidden;
+      text-align: left;
+    }
+    .ai-chat-card.show {
+      display: block;
+      animation: chatPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes chatPopIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ai-chat-head {
+      background: linear-gradient(135deg, #e8f3ff, #f5faff);
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    body.dark-mode .ai-chat-head {
+      background: rgba(30, 58, 95, 0.55);
+    }
+    .ai-chat-agent {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .ai-agent-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b95f6, #1565c0);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(21, 101, 192, 0.25);
+    }
+    .ai-online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 4px;
+    }
+    .ai-chat-stream {
+      padding: 12px 15px;
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--surface-card);
+    }
+    .ai-msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+    }
+    .ai-msg-row.bot { align-self: flex-start; align-items: flex-start; }
+    .ai-msg-row.user { align-self: flex-end; align-items: flex-end; }
+    .ai-msg-name {
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      padding: 0 4px;
+    }
+    .ai-msg-bubble {
+      padding: 8px 13px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      line-height: 1.48;
+    }
+    .ai-msg-row.bot .ai-msg-bubble {
+      background: var(--blue-tint);
+      color: var(--ink-body);
+      border-top-left-radius: 4px;
+    }
+    .ai-msg-row.user .ai-msg-bubble {
+      background: linear-gradient(135deg, #2b95f6, #1565c0);
+      color: #ffffff;
+      border-top-right-radius: 4px;
+    }
+    .ai-quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 0 14px 9px;
+    }
+    .ai-chip-btn {
+      border: none;
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .ai-chip-btn:hover { background: var(--blue-soft); }
+    .ai-chat-compose {
+      background: var(--blue-tint);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-chat-compose input {
+      flex: 1;
+      min-width: 120px;
+      border: none;
+      background: var(--surface-card);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      color: var(--blue-primary);
+      outline: none;
+    }
+    .ai-chat-compose input::placeholder { color: var(--muted); }
+    .btn-ai-send {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2b95f6, #1565c0);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      color: #1565c0;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      box-shadow: 0 10px 26px rgba(21, 101, 192, 0.22);
-      opacity: 0;
-    }
-    .ai-robot-runner.run {
-      opacity: 1;
-      animation: robotDash 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes robotDash {
-      0% { left: -90px; transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
-      100% { left: calc(100vw + 90px); transform: translateY(0) rotate(-2deg); }
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(21, 101, 192, 0.22);
     }
 
-    .ai-prompt-wrap { display: none; max-width: 650px; margin: 10px auto 0; }
-    .ai-prompt-wrap.show { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-    .ai-prompt-box {
-      background: var(--surface-card);
-      border-radius: 18px; padding: 8px 12px; display: flex; flex-wrap: wrap;
-      align-items: center; gap: 8px; box-shadow: var(--shadow-soft);
-    }
-    .ai-prompt-box input {
-      flex: 1; min-width: 160px; border: none; background: transparent;
-      font-family: inherit; font-size: 0.88rem; color: var(--blue-primary); outline: none;
-    }
-    .ai-prompt-box input::placeholder { color: var(--muted); }
-    .btn-try {
-      border: none; background: var(--blue-tint); color: var(--blue-primary);
-      font-family: inherit; font-size: 0.78rem; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; cursor: pointer;
-    }
-    .btn-ai-send {
-      width: 30px; height: 30px; border: none; border-radius: 50%;
-      background: #1565c0; color: #fff; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    /* แบนเนอร์โฆษณาเลื่อนซ้าย-ขวาเรื่อยๆ ไม่เร็วมาก + ปัดเลื่อนเองได้ */
+    /* แบนเนอร์โฆษณา ขนาดกะทัดรัดเท่าเดิมตอนแรก + เลื่อนซ้าย-ขวาช้าๆ + ปัดเลื่อนเองได้ */
     .ad-carousel-wrap {
       position: relative;
       border-radius: 20px;
@@ -464,17 +560,18 @@
     }
     .ad-carousel-track {
       display: flex;
-      transition: transform 0.9s cubic-bezier(0.25, 0.85, 0.3, 1);
+      transition: transform 0.95s cubic-bezier(0.25, 0.85, 0.3, 1);
       will-change: transform;
     }
     .ad-slide {
       min-width: 100%;
-      aspect-ratio: 4 / 1;
-      max-height: 230px;
-      min-height: 92px;
+      width: 100%;
+      height: 155px;
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #d7ecff, #f4faff);
+      background: #e1f0ff;
+    }
+    @media (min-width: 768px) {
+      .ad-slide { height: 205px; }
     }
     .ad-slide img {
       width: 100%;
@@ -486,14 +583,14 @@
     }
     .ad-dots {
       position: absolute;
-      bottom: 8px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(6px);
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       z-index: 3;
     }
@@ -582,7 +679,6 @@
       background: linear-gradient(110deg, rgba(15, 28, 52, 0.82) 0%, rgba(20, 38, 68, 0.5) 100%);
     }
 
-    /* ลูกเล่นข้อความบนป้ายหมวดหมู่ */
     .tile-label {
       position: relative;
       z-index: 2;
@@ -676,7 +772,7 @@
     .card-body { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .person-line { display: flex; align-items: center; gap: 9px; }
     .person-avatar {
-      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
       background: var(--blue-soft); flex-shrink: 0;
     }
     .person-name { font-size: 0.88rem; font-weight: 700; color: var(--blue-primary); }
@@ -882,18 +978,12 @@
   </style>
 </head>
 <body>
-  <!-- ลูกเล่นหุ่นยนต์วิ่งผ่านเมื่อกดปุ่ม AI -->
-  <div class="ai-robot-runner" id="aiRobotRunner" aria-hidden="true">
-    <span>🤖</span>
-    <span>AI พร้อมช่วยหา</span>
-  </div>
-
   <!-- ส่วนหัวเว็บไซต์ คงอยู่ด้านบนตลอดเวลาเมื่อเลื่อนหน้า -->
   <header class="sticky-header">
     <div class="header-inner">
       <div class="header-left">
         <button type="button" class="logo-only-btn" id="logoHomeBtn" title="กลับหน้า Home">
-          <img src="https://drive.google.com/thumbnail?id=1ZJD81Z9TiZgVGf6LwW72x_4QYKarRjwu&sz=w200" alt="Logo" />
+          <img src="https://drive.google.com/thumbnail?id=1MHLSyBAjWQCQlicXO9hnVKubTrco6fAX&sz=w200" alt="Logo" />
         </button>
 
         <!-- กรอบขาวเล็กแสดง STATUS สีแดง / สีเขียว -->
@@ -924,7 +1014,7 @@
     </div>
   </header>
 
-  <!-- หน้า 1: Home แบ่งสัดส่วนด้วยสีพื้นหลัง ไม่ใช้กรอบ -->
+  <!-- หน้า 1: Home -->
   <main id="view-explore" class="page-view active">
     <section class="band-search">
       <div class="band-inner" style="text-align:center;">
@@ -950,30 +1040,49 @@
           </div>
         </div>
 
-        <div class="ai-prompt-wrap" id="aiPromptWrap">
-          <div class="ai-prompt-box">
-            <input type="text" id="aiPromptInput" placeholder="บอก AI เช่น หาตากล้องถ่ายโปรไฟล์วันเสาร์ งบเบาๆ..." />
-            <button type="button" class="btn-try" id="btnTry">Try</button>
+        <!-- กล่องแชตถาม-ตอบสไตล์ LINE สำหรับถาม AI -->
+        <div class="ai-chat-card" id="aiChatCard">
+          <div class="ai-chat-head">
+            <div class="ai-chat-agent">
+              <div class="ai-agent-avatar">AI</div>
+              <div>
+                <strong style="font-size:0.86rem;display:block;">ผู้ช่วยค้นหาเพื่อน SEARCH ()</strong>
+                <span style="font-size:0.72rem;color:var(--muted);"><span class="ai-online-dot"></span>พร้อมช่วยคัดคนที่ใช่ให้คุณทันที</span>
+              </div>
+            </div>
             <div class="ai-switch on" id="aiToggleInline" title="ปิด/เปิด Ask AI">
-              <span class="ai-switch-label">Ask AI</span>
+              <span class="ai-switch-label">เปิดแชต AI</span>
               <div class="switch-track"><div class="switch-thumb"></div></div>
             </div>
-            <button type="button" class="btn-ai-send" id="btnAiSend" title="ค้นหาด้วย AI">➔</button>
+          </div>
+
+          <div class="ai-chat-stream" id="aiChatStream"></div>
+
+          <div class="ai-quick-chips">
+            <button type="button" class="ai-chip-btn" data-aiq="หาตากล้องถ่ายโปรไฟล์วันเสาร์ งบเบาๆ">📸 หาตากล้องงบเบาๆ</button>
+            <button type="button" class="ai-chip-btn" data-aiq="อยากได้คนช่วยดูสัญญาเช่าหอหรือฟรีแลนซ์">⚖️ ช่วยดูสัญญา/กฎหมาย</button>
+            <button type="button" class="ai-chip-btn" data-aiq="หาเพื่อนมีรถช่วยขนของไปถ่ายงาน">🚗 หาคนขับรถช่วยขนของ</button>
+            <button type="button" class="ai-chip-btn" data-aiq="อยากได้คนช่วยคิดโปรเจกทำสไลด์พรีเซนต์">💡 ช่วยคิดโปรเจก &amp; สไลด์</button>
+          </div>
+
+          <div class="ai-chat-compose">
+            <input type="text" id="aiPromptInput" placeholder="พิมพ์คุยกับ AI เช่น หาเพื่อนถ่ายคลิปสั้นเสาร์นี้..." />
+            <button type="button" class="btn-ai-send" id="btnAiSend">ส่ง</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- แบนเนอร์โฆษณาสองอันเลื่อนซ้าย-ขวาเรื่อยๆ ไม่เร็วมาก + ปัดเลื่อนเองได้ -->
+    <!-- แบนเนอร์โฆษณา ขนาดกะทัดรัดเท่าเดิมตอนแรก + เลื่อนซ้าย-ขวาช้าๆ + ปัดเลื่อนเองได้ -->
     <section class="band-banner" aria-label="พื้นที่โฆษณา">
       <div class="band-inner">
         <div class="ad-carousel-wrap" id="adCarouselWrap">
           <div class="ad-carousel-track" id="adCarouselTrack">
             <div class="ad-slide">
-              <img src="https://drive.google.com/thumbnail?id=1FxHC4kWD3smnvJgduaLoiEazwPdUfrGR&sz=w1200" alt="แบนเนอร์โฆษณา 1" />
+              <img src="https://drive.google.com/thumbnail?id=1FxHC4kWD3smnvJgduaLoiEazwPdUfrGR&sz=w1400" alt="แบนเนอร์โฆษณา 1" />
             </div>
             <div class="ad-slide">
-              <img src="https://drive.google.com/thumbnail?id=167fNYM1g8P1IP6e2QriuLBDlY_1TfYaK&sz=w1200" alt="แบนเนอร์โฆษณา 2" />
+              <img src="https://drive.google.com/thumbnail?id=167fNYM1g8P1IP6e2QriuLBDlY_1TfYaK&sz=w1400" alt="แบนเนอร์โฆษณา 2" />
             </div>
           </div>
           <div class="ad-dots" id="adDots">
@@ -1349,10 +1458,20 @@
   <script>
     const gDriveImg = (id, size = 'w1000') => `https://drive.google.com/thumbnail?id=${id}&sz=${size}`;
 
-    const LOGO_URL = gDriveImg('1ZJD81Z9TiZgVGf6LwW72x_4QYKarRjwu', 'w200');
+    const LOGO_URL = gDriveImg('1MHLSyBAjWQCQlicXO9hnVKubTrco6fAX', 'w200');
     const CHAT_GROUP_IMG = gDriveImg('148QFhr4ikgIyrpwWpgTGsG-eZme9MZJU', 'w400');
     const CHAT_SINGLE_1_IMG = gDriveImg('1Qu2gcjrseY8dB63LYggs6XZg2X_zSwoJ', 'w400');
     const CHAT_SINGLE_2_IMG = gDriveImg('1lTd0E9GOokibIg8izuBiipOc8ueY1Zn0', 'w400');
+
+    // ภาพโปรไฟล์คนเพิ่มเติมทั้ง 6 ลิงก์จาก Google Drive
+    const EXTRA_PEOPLE_AVATARS = [
+      gDriveImg('1MlgdbacIvhPOJMRVzKPs0DcvZom1d9cD', 'w400'),
+      gDriveImg('18fcxBql-wyj-d1lQdm7xEvTrzTwr6Q7R', 'w400'),
+      gDriveImg('10Lrj0recWOJhu7wnokvRp2GJhESNnnl6', 'w400'),
+      gDriveImg('1BkJ0bk_liU41S4AQTtP88AOgfkCNy7B7', 'w400'),
+      gDriveImg('1a_qGlll4DKBH3NMZ36xvD8tC5De0ckgG', 'w400'),
+      gDriveImg('1MGjY6_SWFF5-sv9qtOrWWiv4gQCPfabG', 'w400')
+    ];
 
     const storage = {
       get(k, fb) {
@@ -1392,15 +1511,15 @@
 
     const DEFAULT_FRIENDS = [
       { id: 1, aud: 'student', macro: 'media', topic: 'ตากล้อง', name: 'ฟิล์ม • นิเทศฯ', help: 'ถ่ายภาพพอร์ตเทรต งานรับปริญญา และคลิป Reels สั้น', time: 'เย็นวันธรรมดา / ส.-อา.', zone: 'สงขลา - หาดใหญ่', cond: 'เริ่ม 300.- / 1 ชม.', price: 300, rating: 4.9, done: 18, photo: gDriveImg('1otKnOSSMFvBEQHkVMSsf2yg1uDk9hHxe', 'w600'), avatar: CHAT_SINGLE_1_IMG, pkg: 'ถ่าย 1 ชม. ปรับโทนสีให้ 20 ภาพ + คลิปสั้น 1 ตัว พร้อมส่งไฟล์ผ่านไดรฟ์', reviews: ['ถ่ายไว โทนละมุนมาก ได้รูปทันส่งงาน', 'คุยง่าย ตรงเวลา ไม่กดดันคนโพส'], tags: ['กล้อง', 'ถ่ายรูป', 'วิดีโอ', 'โปรไฟล์'] },
-      { id: 2, aud: 'student', macro: 'study', topic: 'ปรึกษากฎหมาย', name: 'ต้นกล้า • นิติศาสตร์', help: 'ช่วยอ่านสัญญาเช่าหอ ลิขสิทธิ์งานสื่อ และสิทธิ์ผู้บริโภค', time: '18:00 - 21:00 น.', zone: 'ออนไลน์ / หน้ามอ', cond: 'เลี้ยงกาแฟ 1 แก้ว (~80.-)', price: 80, rating: 4.8, done: 11, photo: gDriveImg('1FsaiR0riYJdVSkNXUoI_W6UIOZfJxyrk', 'w600'), avatar: skyImg('T', ''), pkg: 'ชี้จุดสำคัญในร่างสัญญาเช่าหรือใบอนุญาต และแลกเปลี่ยนมุมมองแบบเข้าใจง่าย', reviews: ['ช่วยเตือนจุดค่าปรับในสัญญาหอได้ทันเวลา', 'อธิบายเป็นกันเอง ไม่ใช้ศัพท์ยากเกินไป'], tags: ['สัญญา', 'กฎหมาย', 'ลิขสิทธิ์', 'หอพัก'] },
-      { id: 3, aud: 'student', macro: 'study', topic: 'คิดโปรเจก', name: 'มิ้นท์ • ครีเอทีฟ & สไลด์', help: 'ช่วยระดมไอเดีย Pitching ทำสไลด์สวยๆ และวางโครงงานวิจัย', time: 'พุธ-ศุกร์ บ่าย', zone: 'หอสมุด / Google Meet', cond: 'เริ่ม 190.- / เดรฟแรก', price: 190, rating: 5.0, done: 24, photo: gDriveImg('1m2mARPcMBWXNn_UMvsgduJpm98vHlTpR', 'w600'), avatar: skyImg('M', ''), pkg: 'วางโครงเรื่อง + ออกแบบสไลด์ 10-15 หน้า พร้อมช่วยซ้อมพูดพรีเซนต์', reviews: ['สไลด์สวยสะอาด อาจารย์ชมว่าลำดับเรื่องดีมาก', 'ช่วยดึงไอเดียที่กระจัดกระจายให้เป็นรูปธรรม'], tags: ['สไลด์', 'ไอเดีย', 'วิจัย', 'พรีเซนต์', 'โปรเจก'] },
-      { id: 4, aud: 'student', macro: 'media', topic: 'รับงานแสดง', name: 'เจแปน • การแสดง', help: 'เป็นแบบถ่ายเสื้อผ้า รีวิวคาเฟ่ หรือเล่นหนังสั้นนักศึกษา', time: 'เสาร์-อาทิตย์ ทั้งวัน', zone: 'หาดใหญ่ - สงขลา', cond: 'เริ่ม 250.- / ฟรีพอร์ต', price: 250, rating: 4.9, done: 15, photo: gDriveImg('1EU_Vqj7vW78g85LhjvOtAlpPilg9AXlt', 'w600'), avatar: skyImg('J', ''), pkg: 'รับบทสมทบ ถ่ายแบบสินค้า หรือรีวิวไลฟ์สไตล์ตามบรีฟและเวลาที่ตกลง', reviews: ['แสดงสีหน้าธรรมชาติ รับบรีฟผู้กำกับไวมาก', 'ตรงต่อเวลา ทำงานด้วยสบายใจ'], tags: ['นางแบบ', 'นายแบบ', 'รีวิว', 'หนังสั้น', 'แสดง'] },
-      { id: 5, aud: 'student', macro: 'travel', topic: 'คนขับรถ', name: 'บอส • รถเก๋งส่วนตัว', help: 'รับ-ส่งสนามบิน ขนอุปกรณ์ถ่ายทำ หรือหารค่าน้ำมันออกทริป', time: 'ยืดหยุ่น นัดล่วงหน้า', zone: 'หาดใหญ่ - เมืองสงขลา', cond: 'เริ่ม 150.- + ค่าน้ำมัน', price: 150, rating: 4.9, done: 29, photo: gDriveImg('1utQFPWl3giVJdJFoshKq50glT4_84xbn', 'w600'), avatar: skyImg('B', ''), pkg: 'มีพื้นที่ท้ายรถพับเบาะขนไฟสตูดิโอ กระเป๋า หรือเดินทางร่วมกันเป็นกลุ่ม', reviews: ['ขับนิ่ม ปลอดภัย ช่วยยกของขึ้นรถด้วย', 'ตรงเวลา แจ้งเส้นทางชัดเจน'], tags: ['รถ', 'เดินทาง', 'สนามบิน', 'ขนของ', 'ทริป'] },
+      { id: 2, aud: 'student', macro: 'study', topic: 'ปรึกษากฎหมาย', name: 'ต้นกล้า • นิติศาสตร์', help: 'ช่วยอ่านสัญญาเช่าหอ ลิขสิทธิ์งานสื่อ และสิทธิ์ผู้บริโภค', time: '18:00 - 21:00 น.', zone: 'ออนไลน์ / หน้ามอ', cond: 'เลี้ยงกาแฟ 1 แก้ว (~80.-)', price: 80, rating: 4.8, done: 11, photo: gDriveImg('1FsaiR0riYJdVSkNXUoI_W6UIOZfJxyrk', 'w600'), avatar: EXTRA_PEOPLE_AVATARS[0], pkg: 'ชี้จุดสำคัญในร่างสัญญาเช่าหรือใบอนุญาต และแลกเปลี่ยนมุมมองแบบเข้าใจง่าย', reviews: ['ช่วยเตือนจุดค่าปรับในสัญญาหอได้ทันเวลา', 'อธิบายเป็นกันเอง ไม่ใช้ศัพท์ยากเกินไป'], tags: ['สัญญา', 'กฎหมาย', 'ลิขสิทธิ์', 'หอพัก'] },
+      { id: 3, aud: 'student', macro: 'study', topic: 'คิดโปรเจก', name: 'มิ้นท์ • ครีเอทีฟ & สไลด์', help: 'ช่วยระดมไอเดีย Pitching ทำสไลด์สวยๆ และวางโครงงานวิจัย', time: 'พุธ-ศุกร์ บ่าย', zone: 'หอสมุด / Google Meet', cond: 'เริ่ม 190.- / เดรฟแรก', price: 190, rating: 5.0, done: 24, photo: gDriveImg('1m2mARPcMBWXNn_UMvsgduJpm98vHlTpR', 'w600'), avatar: EXTRA_PEOPLE_AVATARS[1], pkg: 'วางโครงเรื่อง + ออกแบบสไลด์ 10-15 หน้า พร้อมช่วยซ้อมพูดพรีเซนต์', reviews: ['สไลด์สวยสะอาด อาจารย์ชมว่าลำดับเรื่องดีมาก', 'ช่วยดึงไอเดียที่กระจัดกระจายให้เป็นรูปธรรม'], tags: ['สไลด์', 'ไอเดีย', 'วิจัย', 'พรีเซนต์', 'โปรเจก'] },
+      { id: 4, aud: 'student', macro: 'media', topic: 'รับงานแสดง', name: 'เจแปน • การแสดง', help: 'เป็นแบบถ่ายเสื้อผ้า รีวิวคาเฟ่ หรือเล่นหนังสั้นนักศึกษา', time: 'เสาร์-อาทิตย์ ทั้งวัน', zone: 'หาดใหญ่ - สงขลา', cond: 'เริ่ม 250.- / ฟรีพอร์ต', price: 250, rating: 4.9, done: 15, photo: gDriveImg('1EU_Vqj7vW78g85LhjvOtAlpPilg9AXlt', 'w600'), avatar: EXTRA_PEOPLE_AVATARS[2], pkg: 'รับบทสมทบ ถ่ายแบบสินค้า หรือรีวิวไลฟ์สไตล์ตามบรีฟและเวลาที่ตกลง', reviews: ['แสดงสีหน้าธรรมชาติ รับบรีฟผู้กำกับไวมาก', 'ตรงต่อเวลา ทำงานด้วยสบายใจ'], tags: ['นางแบบ', 'นายแบบ', 'รีวิว', 'หนังสั้น', 'แสดง'] },
+      { id: 5, aud: 'student', macro: 'travel', topic: 'คนขับรถ', name: 'บอส • รถเก๋งส่วนตัว', help: 'รับ-ส่งสนามบิน ขนอุปกรณ์ถ่ายทำ หรือหารค่าน้ำมันออกทริป', time: 'ยืดหยุ่น นัดล่วงหน้า', zone: 'หาดใหญ่ - เมืองสงขลา', cond: 'เริ่ม 150.- + ค่าน้ำมัน', price: 150, rating: 4.9, done: 29, photo: gDriveImg('1utQFPWl3giVJdJFoshKq50glT4_84xbn', 'w600'), avatar: EXTRA_PEOPLE_AVATARS[3], pkg: 'มีพื้นที่ท้ายรถพับเบาะขนไฟสตูดิโอ กระเป๋า หรือเดินทางร่วมกันเป็นกลุ่ม', reviews: ['ขับนิ่ม ปลอดภัย ช่วยยกของขึ้นรถด้วย', 'ตรงเวลา แจ้งเส้นทางชัดเจน'], tags: ['รถ', 'เดินทาง', 'สนามบิน', 'ขนของ', 'ทริป'] },
       { id: 6, aud: 'student', macro: 'study', topic: 'ติว', name: 'แพรว • วิทย์คอม', help: 'ติวเขียนเว็บ HTML/CSS/JS พื้นฐาน และสรุปสอบก่อนมิดเทอม', time: 'อังคาร-พฤหัส ค่ำ', zone: 'Discord / คาเฟ่', cond: 'เริ่ม 150.- / ชม.', price: 150, rating: 4.8, done: 14, photo: skyImg('WEB & STUDY', 'ติวเว็บ HTML/CSS/JS & สรุปสอบ'), avatar: CHAT_SINGLE_2_IMG, pkg: 'ติวแบบลงมือทำจริง มีชีทสรุปและโจทย์ตัวอย่างให้ทบทวนหลังจบเซสชัน', reviews: ['เข้าใจเลย์เอาต์เว็บขึ้นเยอะเลย', 'ใจเย็น คอยแก้บั๊กให้ทีละบรรทัด'], tags: ['โค้ด', 'เว็บ', 'สอบ', 'ติว', 'เขียนโปรแกรม'] },
-      { id: 7, aud: 'worker', macro: 'media', topic: 'ตากล้อง', name: 'เอก • ช่างภาพ & วิดีโอ', help: 'ถ่ายภาพสินค้า อาหาร และวิดีโอโปรโมตร้านลง TikTok', time: 'เสาร์-อาทิตย์ / นัดคิว', zone: 'ในเมือง / นอกสถานที่', cond: 'เริ่ม 800.- / คิว', price: 800, rating: 4.9, done: 37, photo: gDriveImg('1otKnOSSMFvBEQHkVMSsf2yg1uDk9hHxe', 'w600'), avatar: skyImg('E', ''), pkg: 'จัดไฟถ่ายสินค้า/เมนูร้าน พร้อมตัดคลิปสั้นแนวตั้ง 2 คลิปพร้อมใช้งาน', reviews: ['รูปอาหารน่ากินมาก ยอดทักเพจเพิ่มขึ้นจริง', 'งานเนี๊ยบ ส่งงานตรงตามกำหนด'], tags: ['สินค้า', 'อาหาร', 'ร้านค้า', 'โฆษณา', 'กล้อง'] },
-      { id: 8, aud: 'worker', macro: 'study', topic: 'ปรึกษากฎหมาย', name: 'นัท • ที่ปรึกษาธุรกิจ', help: 'แชร์มุมมองสัญญาจ้างฟรีแลนซ์ PDPA และข้อตกลงหุ้นส่วน', time: 'หลัง 19:00 น.', zone: 'ออนไลน์ 30 นาที', cond: 'เริ่ม 500.- / เซสชัน', price: 500, rating: 5.0, done: 19, photo: gDriveImg('1FsaiR0riYJdVSkNXUoI_W6UIOZfJxyrk', 'w600'), avatar: skyImg('N', ''), pkg: 'รีวิวร่างข้อตกลงเบื้องต้นและแนะนำจุดที่ควรระวังก่อนเซ็นร่วมงาน', reviews: ['ช่วยให้เห็นความเสี่ยงเรื่องขอบเขตงานชัดเจน', 'ให้คำแนะนำตรงไปตรงมา เป็นประโยชน์มาก'], tags: ['ฟรีแลนซ์', 'สัญญา', 'บริษัท', 'กฎหมาย', 'หุ้นส่วน'] },
-      { id: 9, aud: 'worker', macro: 'travel', topic: 'หลังเลิกงาน', name: 'กอล์ฟ • ทีมแบดมินตัน', help: 'ชวนตีแบดมินตันและวิ่งออกกำลังกายคลายเครียดหลังเลิกงาน', time: '18:30 - 20:30 น.', zone: 'คอร์ทแบดกลางเมือง', cond: 'เริ่ม 120.- / หารคอร์ท', price: 120, rating: 4.8, done: 22, photo: skyImg('AFTER WORK', 'ตีแบด & วิ่งออกกำลังกายหลังเลิกงาน'), avatar: skyImg('G', ''), pkg: 'รวมค่าคอร์ทและลูกแบดเฉลี่ยตามผู้เข้าร่วม บรรยากาศเป็นกันเองไม่ซีเรียส', reviews: ['คนเดียวก็จอยได้ เพื่อนร่วมก๊วนเฟรนด์ลี่', 'ได้เหงื่อหายเครียดจากงานประจำสุดๆ'], tags: ['แบด', 'วิ่ง', 'ออกกำลังกาย', 'เพื่อน', 'เย็น'] },
-      { id: 10, aud: 'worker', macro: 'popular', topic: 'เสาร์-อาทิตย์', name: 'มายด์ • คาเฟ่ & ตัดต่อ', help: 'นัดนั่งทำงาน Co-working ตัดต่อคลิป และแชร์ไอเดียทำเพจ', time: 'เสาร์ 13:00 - 17:00 น.', zone: 'คาเฟ่โซนสงบ', cond: 'เริ่ม 0.- (ต่างคนต่างจ่าย)', price: 0, rating: 4.9, done: 16, photo: skyImg('WEEKEND SPRINT', 'นั่งทำคอนเทนต์ & ตัดต่อวันหยุด'), avatar: skyImg('M', ''), pkg: 'นั่งทำงานเป็นเพื่อน แลกเปลี่ยนทริคตัดต่อและวางแผนคอนเทนต์รายสัปดาห์', reviews: ['มีเพื่อนช่วยดูจังหวะตัดต่อทำให้ทำงานไวขึ้น', 'บรรยากาศชิล เหมาะกับสายทำคอนเทนต์'], tags: ['คาเฟ่', 'ตัดต่อ', 'เพจ', 'ทำงาน', 'วันหยุด'] }
+      { id: 7, aud: 'worker', macro: 'media', topic: 'ตากล้อง', name: 'เอก • ช่างภาพ & วิดีโอ', help: 'ถ่ายภาพสินค้า อาหาร และวิดีโอโปรโมตร้านลง TikTok', time: 'เสาร์-อาทิตย์ / นัดคิว', zone: 'ในเมือง / นอกสถานที่', cond: 'เริ่ม 800.- / คิว', price: 800, rating: 4.9, done: 37, photo: gDriveImg('1otKnOSSMFvBEQHkVMSsf2yg1uDk9hHxe', 'w600'), avatar: EXTRA_PEOPLE_AVATARS[4], pkg: 'จัดไฟถ่ายสินค้า/เมนูร้าน พร้อมตัดคลิปสั้นแนวตั้ง 2 คลิปพร้อมใช้งาน', reviews: ['รูปอาหารน่ากินมาก ยอดทักเพจเพิ่มขึ้นจริง', 'งานเนี๊ยบ ส่งงานตรงตามกำหนด'], tags: ['สินค้า', 'อาหาร', 'ร้านค้า', 'โฆษณา', 'กล้อง'] },
+      { id: 8, aud: 'worker', macro: 'study', topic: 'ปรึกษากฎหมาย', name: 'นัท • ที่ปรึกษาธุรกิจ', help: 'แชร์มุมมองสัญญาจ้างฟรีแลนซ์ PDPA และข้อตกลงหุ้นส่วน', time: 'หลัง 19:00 น.', zone: 'ออนไลน์ 30 นาที', cond: 'เริ่ม 500.- / เซสชัน', price: 500, rating: 5.0, done: 19, photo: gDriveImg('1FsaiR0riYJdVSkNXUoI_W6UIOZfJxyrk', 'w600'), avatar: EXTRA_PEOPLE_AVATARS[5], pkg: 'รีวิวร่างข้อตกลงเบื้องต้นและแนะนำจุดที่ควรระวังก่อนเซ็นร่วมงาน', reviews: ['ช่วยให้เห็นความเสี่ยงเรื่องขอบเขตงานชัดเจน', 'ให้คำแนะนำตรงไปตรงมา เป็นประโยชน์มาก'], tags: ['ฟรีแลนซ์', 'สัญญา', 'บริษัท', 'กฎหมาย', 'หุ้นส่วน'] },
+      { id: 9, aud: 'worker', macro: 'travel', topic: 'หลังเลิกงาน', name: 'กอล์ฟ • ทีมแบดมินตัน', help: 'ชวนตีแบดมินตันและวิ่งออกกำลังกายคลายเครียดหลังเลิกงาน', time: '18:30 - 20:30 น.', zone: 'คอร์ทแบดกลางเมือง', cond: 'เริ่ม 120.- / หารคอร์ท', price: 120, rating: 4.8, done: 22, photo: skyImg('AFTER WORK', 'ตีแบด & วิ่งออกกำลังกายหลังเลิกงาน'), avatar: EXTRA_PEOPLE_AVATARS[0], pkg: 'รวมค่าคอร์ทและลูกแบดเฉลี่ยตามผู้เข้าร่วม บรรยากาศเป็นกันเองไม่ซีเรียส', reviews: ['คนเดียวก็จอยได้ เพื่อนร่วมก๊วนเฟรนด์ลี่', 'ได้เหงื่อหายเครียดจากงานประจำสุดๆ'], tags: ['แบด', 'วิ่ง', 'ออกกำลังกาย', 'เพื่อน', 'เย็น'] },
+      { id: 10, aud: 'worker', macro: 'popular', topic: 'เสาร์-อาทิตย์', name: 'มายด์ • คาเฟ่ & ตัดต่อ', help: 'นัดนั่งทำงาน Co-working ตัดต่อคลิป และแชร์ไอเดียทำเพจ', time: 'เสาร์ 13:00 - 17:00 น.', zone: 'คาเฟ่โซนสงบ', cond: 'เริ่ม 0.- (ต่างคนต่างจ่าย)', price: 0, rating: 4.9, done: 16, photo: skyImg('WEEKEND SPRINT', 'นั่งทำคอนเทนต์ & ตัดต่อวันหยุด'), avatar: EXTRA_PEOPLE_AVATARS[1], pkg: 'นั่งทำงานเป็นเพื่อน แลกเปลี่ยนทริคตัดต่อและวางแผนคอนเทนต์รายสัปดาห์', reviews: ['มีเพื่อนช่วยดูจังหวะตัดต่อทำให้ทำงานไวขึ้น', 'บรรยากาศชิล เหมาะกับสายทำคอนเทนต์'], tags: ['คาเฟ่', 'ตัดต่อ', 'เพจ', 'ทำงาน', 'วันหยุด'] }
     ];
 
     const DEFAULT_THREADS = {
@@ -1432,7 +1551,6 @@
     };
 
     const VIBES = ['พร้อมรับงาน & หาเพื่อนจอยๆ', 'โหมดลุยโปรเจกสุดสัปดาห์', 'สายคาเฟ่ ตัดต่อ ถ่ายคลิป', 'ว่างคุยบรีฟ / นัดเจอ'];
-    const PROMPTS = ['หาตากล้องถ่ายโปรไฟล์วันเสาร์ งบไม่แรง', 'อยากได้คนช่วยดูสัญญาเช่าหอหรือฟรีแลนซ์', 'หาเพื่อนมีรถช่วยขนของไปถ่ายงาน', 'อยากได้คนช่วยคิดโปรเจกทำสไลด์พรีเซนต์', 'หาเพื่อนเล่นกีฬาหรือตีแบดหลังเลิกงาน'];
 
     let state = {
       aud: 'student', macro: 'popular', topic: '', sort: 'recommended', expanded: false,
@@ -1444,9 +1562,13 @@
       readyWork: storage.get('search_ready_work', true),
       notifWork: storage.get('search_notif_work', true),
       aiOn: storage.get('search_ai_on', false),
-      friends: storage.get('search_friends_v9', DEFAULT_FRIENDS),
-      user: storage.get('search_user_v9', null),
-      threads: storage.get('search_threads_v9', DEFAULT_THREADS),
+      aiQueryText: '',
+      aiMessages: [
+        { who: 'bot', sender: 'AI Assistant', text: 'สวัสดีครับ! อยากให้ช่วยหาเพื่อนสายไหน (เช่น ตากล้อง, ปรึกษากฎหมาย, คิดโปรเจก, คนขับรถ) บอกงบหรือวันว่างได้เลยครับ' }
+      ],
+      friends: storage.get('search_friends_v11', DEFAULT_FRIENDS),
+      user: storage.get('search_user_v11', null),
+      threads: storage.get('search_threads_v11', DEFAULT_THREADS),
       activeThreadId: 101, chatFilter: 'all',
       vibeIdx: storage.get('search_vibe_idx', 0),
       modalId: null, loginMode: false
@@ -1470,7 +1592,7 @@
       stopAdAutoPlay();
       adTimer = setInterval(() => {
         goToAdSlide(adSlideIdx + 1);
-      }, 5200);
+      }, 5400);
     }
 
     function stopAdAutoPlay() {
@@ -1484,7 +1606,6 @@
       });
     });
 
-    // รองรับการปัดซ้าย-ขวา (Touch & Mouse Drag)
     let dragStartX = 0;
     let isDraggingAd = false;
 
@@ -1645,51 +1766,67 @@
       location.reload();
     });
 
-    // Ask AI + หุ่นยนต์วิ่งผ่าน + เริ่มพิมพ์ได้ทันที
+    // Ask AI แชตถาม-ตอบสไตล์ LINE
     const aiToggleMain = document.getElementById('aiToggleMain');
     const aiToggleInline = document.getElementById('aiToggleInline');
-    const aiPromptWrap = document.getElementById('aiPromptWrap');
+    const aiChatCard = document.getElementById('aiChatCard');
+    const aiChatStream = document.getElementById('aiChatStream');
     const aiPromptInput = document.getElementById('aiPromptInput');
     const searchInput = document.getElementById('searchInput');
-    const aiRobotRunner = document.getElementById('aiRobotRunner');
 
-    function triggerRobotRun() {
-      aiRobotRunner.classList.remove('run');
-      void aiRobotRunner.offsetWidth;
-      aiRobotRunner.classList.add('run');
+    function renderAiChatStream() {
+      aiChatStream.innerHTML = state.aiMessages.map(m => `
+        <div class="ai-msg-row ${m.who}">
+          <span class="ai-msg-name">${m.sender}</span>
+          <div class="ai-msg-bubble">${m.text}</div>
+        </div>
+      `).join('');
+      aiChatStream.scrollTop = aiChatStream.scrollHeight;
+    }
+
+    function sendAiQuestion(rawText) {
+      const q = (typeof rawText === 'string' ? rawText : aiPromptInput.value).trim();
+      if (!q) return;
+      state.aiQueryText = q;
+      state.aiMessages.push({ who: 'user', sender: state.user ? state.user.name : 'คุณ', text: q });
+
+      const pool = state.friends.filter(f => f.aud === state.aud);
+      const ranked = pool.map(f => ({ ...f, ai: matchAi(f, q) })).sort((a, b) => b.ai.score - a.ai.score);
+      const top = ranked[0];
+      const reply = top && top.ai.score > 0
+        ? `คัดคนที่ตรงที่สุดให้แล้วครับ! แนะนำ <strong>${top.name}</strong> (${top.topic} • ${top.cond}) เลื่อนดูการ์ดที่จัดอันดับไว้ด้านล่างได้เลย`
+        : `จัดอันดับเพื่อนที่พร้อมรับงานในโซน ${state.gpsZone} มาให้ด้านล่างแล้วครับ ลองเลือกดูหรือบอกรายละเอียดเพิ่มได้เลย`;
+
+      state.aiMessages.push({ who: 'bot', sender: 'AI Assistant', text: reply });
+      if (typeof rawText !== 'string') aiPromptInput.value = '';
+      renderAiChatStream();
+      renderFeed();
     }
 
     function syncAi(shouldFocus = false) {
       aiToggleMain.classList.toggle('on', state.aiOn);
       aiToggleMain.setAttribute('aria-checked', String(state.aiOn));
       aiToggleInline.classList.toggle('on', state.aiOn);
-      aiPromptWrap.classList.toggle('show', state.aiOn);
+      aiChatCard.classList.toggle('show', state.aiOn);
       storage.set('search_ai_on', state.aiOn);
-      if (state.aiOn && shouldFocus) {
-        triggerRobotRun();
-        setTimeout(() => aiPromptInput.focus(), 60);
+      if (state.aiOn) {
+        renderAiChatStream();
+        if (shouldFocus) setTimeout(() => aiPromptInput.focus(), 60);
       }
       renderFeed();
     }
     function toggleAi() {
       state.aiOn = !state.aiOn;
-      if (state.aiOn && !aiPromptInput.value && searchInput.value) aiPromptInput.value = searchInput.value;
       syncAi(state.aiOn);
     }
     aiToggleMain.addEventListener('click', toggleAi);
     aiToggleInline.addEventListener('click', toggleAi);
 
-    document.getElementById('btnTry').addEventListener('click', () => {
-      aiPromptInput.value = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
-      triggerRobotRun();
-      aiPromptInput.focus();
-      renderFeed();
+    document.querySelectorAll('.ai-chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => sendAiQuestion(btn.dataset.aiq));
     });
-    document.getElementById('btnAiSend').addEventListener('click', () => {
-      triggerRobotRun();
-      renderFeed();
-    });
-    aiPromptInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderFeed(); });
+    document.getElementById('btnAiSend').addEventListener('click', () => sendAiQuestion());
+    aiPromptInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendAiQuestion(); });
     searchInput.addEventListener('input', renderFeed);
     document.getElementById('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderFeed(); });
 
@@ -1760,7 +1897,7 @@
     });
 
     function matchAi(f, qText) {
-      const q = (qText || searchInput.value || '').toLowerCase();
+      const q = (qText || state.aiQueryText || searchInput.value || '').toLowerCase();
       if (!q) return { score: 1, reason: `AI แนะนำ: คะแนน ${f.rating} ★ • พร้อมนัดช่วง ${f.time}` };
       let score = 0;
       const hits = [];
@@ -1790,7 +1927,7 @@
       else if (state.macro !== 'popular') list = list.filter(f => f.macro === state.macro);
 
       if (state.aiOn) {
-        const q = aiPromptInput.value.trim() || kw;
+        const q = state.aiQueryText || aiPromptInput.value.trim() || kw;
         const scored = list.map(f => ({ ...f, ai: matchAi(f, q) }));
         const matched = q ? scored.filter(x => x.ai.score > 0) : scored;
         list = (matched.length ? matched : scored).sort((a, b) => b.ai.score - a.ai.score);
@@ -1809,6 +1946,7 @@
 
       grid.innerHTML = list.map(f => {
         const fb = skyImg(f.topic, f.zone);
+        const avFb = skyImg(f.name.charAt(0), '');
         return `
           <article class="friend-card" data-detail="${f.id}">
             <div class="card-cover">
@@ -1823,7 +1961,7 @@
             </div>
             <div class="card-body">
               <div class="person-line">
-                <img class="person-avatar" src="${f.avatar || skyImg(f.name.charAt(0), '')}" alt="${f.name}" onerror="this.src='${skyImg(f.name.charAt(0), '')}'" />
+                <img class="person-avatar" src="${f.avatar || avFb}" alt="${f.name}" onerror="this.src='${avFb}'" />
                 <div>
                   <div class="person-name">${f.name}</div>
                   <div class="person-sub">ช่วยแล้ว ${f.done} ครั้ง</div>
@@ -1911,11 +2049,12 @@
         help: document.getElementById('pHelp').value.trim(),
         time: document.getElementById('pTime').value.trim(), zone,
         cond: price > 0 ? `เริ่ม ${price}.-` : 'ฟรี / แลกเปลี่ยน', price, rating: 5.0, done: 1,
-        photo: photo || (tObj && tObj.img) || skyImg(topic, zone), avatar: skyImg(name.charAt(0), ''),
+        photo: photo || (tObj && tObj.img) || skyImg(topic, zone),
+        avatar: (state.user && state.user.photo) || EXTRA_PEOPLE_AVATARS[0],
         pkg: 'ประกาศใหม่จากสมาชิก พร้อมรับบรีฟและนัดเวลาพูดคุย',
         reviews: ['โพสต์ใหม่ล่าสุด พร้อมร่วมงาน'], tags: [topic]
       });
-      storage.set('search_friends_v9', state.friends);
+      storage.set('search_friends_v11', state.friends);
       state.aud = aud;
       document.querySelectorAll('.aud-pill-card').forEach(b => b.classList.toggle('active', b.dataset.aud === aud));
       postModal.classList.remove('open');
@@ -1938,7 +2077,7 @@
             { who: 'me', sender: state.user ? state.user.name : 'เรา', text: `สวัสดีครับ สนใจทักชวนเรื่อง "${f.topic}" สะดวกช่วงไหนครับ` }
           ]
         };
-        storage.set('search_threads_v9', state.threads);
+        storage.set('search_threads_v11', state.threads);
       }
       state.activeThreadId = tid;
       updateChatCount();
@@ -1966,7 +2105,7 @@
         const lastMsg = th.messages[th.messages.length - 1]?.text || '';
         return `
           <button type="button" class="thread-card ${String(th.id) === String(state.activeThreadId) ? 'selected' : ''}" data-tid="${th.id}">
-            <img class="thread-avatar" src="${th.avatar || skyImg(th.name.charAt(0), '')}" alt="${th.name}" />
+            <img class="thread-avatar" src="${th.avatar || LOGO_URL}" alt="${th.name}" onerror="this.src='${LOGO_URL}'" />
             <div style="flex:1;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <strong style="font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${th.name}</strong>
@@ -1984,7 +2123,9 @@
       const current = state.threads[state.activeThreadId] || filtered[0];
       if (!current) return;
       state.activeThreadId = current.id;
-      document.getElementById('lineRoomAvatar').src = current.avatar || LOGO_URL;
+      const roomAv = document.getElementById('lineRoomAvatar');
+      roomAv.src = current.avatar || LOGO_URL;
+      roomAv.onerror = () => { roomAv.src = LOGO_URL; };
       document.getElementById('lineRoomName').textContent = current.name;
       document.getElementById('lineRoomStatus').textContent = current.status;
       document.getElementById('lineRoomBadge').textContent = current.typeLabel;
@@ -2005,7 +2146,7 @@
       if (!txt || !th) return;
       th.messages.push({ who: 'me', sender: state.user ? state.user.name : 'เรา', text: txt });
       th.messages.push({ who: 'them', sender: th.name.split(' ')[0], text: 'รับทราบข้อความแล้ว เดี๋ยวประสานรายละเอียดต่อให้เลยนะ' });
-      storage.set('search_threads_v9', state.threads);
+      storage.set('search_threads_v11', state.threads);
       if (typeof customText !== 'string') inp.value = '';
       renderChatView();
     }
@@ -2088,7 +2229,7 @@
         } else {
           state.user.photo = dataUrl;
         }
-        storage.set('search_user_v9', state.user);
+        storage.set('search_user_v11', state.user);
         renderProfileView();
       };
       reader.readAsDataURL(file);
@@ -2110,7 +2251,7 @@
       const email = document.getElementById('regEmail').value.trim();
       const pass = document.getElementById('regPass').value.trim();
       if (!email || !pass) return;
-      const saved = storage.get('search_reg_v9', null);
+      const saved = storage.get('search_reg_v11', null);
       const photoUrl = document.getElementById('regPhotoUrl').value.trim();
       const extraInfo = document.getElementById('regExtraInfo').value.trim();
       const sampleDesc = document.getElementById('regSampleDesc').value.trim();
@@ -2132,9 +2273,9 @@
           extraInfo,
           sampleDesc
         };
-        storage.set('search_reg_v9', state.user);
+        storage.set('search_reg_v11', state.user);
       }
-      storage.set('search_user_v9', state.user);
+      storage.set('search_user_v11', state.user);
       renderProfileView();
     });
 
@@ -2143,14 +2284,14 @@
       state.user.photo = document.getElementById('editPhotoUrl').value.trim();
       state.user.extraInfo = document.getElementById('editExtraInfo').value.trim();
       state.user.sampleDesc = document.getElementById('editSampleDesc').value.trim();
-      storage.set('search_user_v9', state.user);
-      storage.set('search_reg_v9', state.user);
+      storage.set('search_user_v11', state.user);
+      storage.set('search_reg_v11', state.user);
       renderProfileView();
     });
 
     document.getElementById('btnLogout').addEventListener('click', () => {
       state.user = null;
-      storage.set('search_user_v9', null);
+      storage.set('search_user_v11', null);
       renderProfileView();
     });
 
