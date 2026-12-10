@@ -56,6 +56,8 @@
       line-height: 1.55;
       color: var(--ink);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background: var(--sec-feed);
       overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
@@ -257,7 +259,7 @@
       background: var(--blue-soft);
     }
 
-    /* สัดส่วนสีพื้นหลังแยกโซน ไม่ใช้กรอบเส้นทึบ */
+    /* สัดส่วนสีพื้นหลังแยกโซน */
     .band-search {
       background: var(--sec-search);
       padding: 24px 16px 22px;
@@ -274,7 +276,8 @@
     }
     .band-feed {
       background: var(--sec-feed);
-      padding: 24px 16px 64px;
+      padding: 24px 16px 36px;
+      flex: 1;
     }
     .band-inner {
       max-width: 1020px;
@@ -548,7 +551,7 @@
       box-shadow: 0 4px 12px rgba(21, 101, 192, 0.22);
     }
 
-    /* แบนเนอร์โฆษณา ขนาดกะทัดรัดเท่าเดิมตอนแรก + เลื่อนซ้าย-ขวาช้าๆ + ปัดเลื่อนเองได้ */
+    /* แบนเนอร์โฆษณา */
     .ad-carousel-wrap {
       position: relative;
       border-radius: 20px;
@@ -608,7 +611,7 @@
       background: #1565c0;
     }
 
-    /* หมวดหมู่ แบ่งด้วยสีพื้นหลัง ไม่ตีกรอบหนา */
+    /* หมวดหมู่หลัก */
     .macro-bar {
       display: flex; justify-content: space-between; gap: 10px; overflow-x: auto;
       padding-bottom: 14px; margin-bottom: 16px; scrollbar-width: none;
@@ -629,93 +632,168 @@
     .macro-label { font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
     .macro-btn.active { background: var(--blue-soft); color: var(--blue-primary); }
 
-    /* การ์ดหมวดหมู่ย่อยพร้อมภาพพื้นหลังจางๆ + ลูกเล่นข้อความ */
+    /* ปุ่มหมวดหมู่ต่างๆ พร้อมภาพแบนเนอร์เด่นชัด + แคปซูลรองหลังตัวอักษรให้อ่านง่าย */
     .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 768px) { .topic-grid { grid-template-columns: repeat(4, 1fr); } }
+
     .topic-tile {
       position: relative;
-      height: 84px;
-      border-radius: 16px;
-      border: none;
-      padding: 12px;
+      min-height: 82px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(21, 101, 192, 0.18);
+      background: var(--surface-card);
       cursor: pointer;
-      text-align: left;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       overflow: hidden;
       font-family: inherit;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease, border-color 0.24s ease;
     }
-    .topic-tile:hover { transform: translateY(-3px) scale(1.015); box-shadow: var(--shadow-lux); }
-    .topic-tile.selected { box-shadow: 0 0 0 3px #1565c0, var(--shadow-lux); }
-    .topic-tile.extra-topic { display: none; }
-    .topic-grid.expanded .topic-tile.extra-topic { display: flex; }
 
+    /* ภาพพื้นหลังแบนเนอร์หมวดหมู่แบบเด่นชัดขึ้น */
     .topic-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      opacity: 0.34;
-      filter: saturate(0.95) contrast(0.96);
-      transition: transform 0.55s ease, opacity 0.3s ease;
+      opacity: 0.68;
+      filter: saturate(1.18) contrast(1.04);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       pointer-events: none;
+      z-index: 0;
     }
-    body.dark-mode .topic-bg-img { opacity: 0.26; }
-    .topic-tile:hover .topic-bg-img {
-      transform: scale(1.09);
-      opacity: 0.46;
-    }
-    .topic-fade-wash {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, rgba(255, 255, 255, 0.72) 0%, rgba(230, 244, 255, 0.38) 65%, rgba(210, 234, 255, 0.2) 100%);
-      pointer-events: none;
-    }
-    body.dark-mode .topic-fade-wash {
-      background: linear-gradient(110deg, rgba(15, 28, 52, 0.82) 0%, rgba(20, 38, 68, 0.5) 100%);
+    body.dark-mode .topic-bg-img {
+      opacity: 0.58;
     }
 
+    /* แผ่นไล่สีโปร่งแสงบางๆ ให้ภาพยังเด่นแต่ตัวหนังสือไม่กลืน */
+    .topic-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(235, 246, 255, 0.26) 55%,
+        rgba(255, 255, 255, 0.44) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.28s ease;
+    }
+    body.dark-mode .topic-tile::before {
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.52) 0%,
+        rgba(19, 33, 56, 0.40) 55%,
+        rgba(15, 23, 42, 0.56) 100%
+      );
+    }
+
+    /* แถบแสงประกายวิ่งผ่านตอนเอาเมาส์ชี้ */
+    .topic-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.68) 50%, transparent 78%);
+      transform: translateX(-115%);
+      transition: transform 0.65s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .topic-tile:hover::after {
+      transform: translateX(115%);
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: var(--shadow-lux);
+      border-color: rgba(43, 149, 246, 0.48);
+    }
+    .topic-tile:hover .topic-bg-img {
+      transform: scale(1.09);
+      opacity: 0.84;
+    }
+    .topic-tile.extra-topic { display: none; }
+    .topic-grid.expanded .topic-tile.extra-topic { display: flex; }
+
+    /* ลูกเล่นข้อความ + แถบกระจกใสหลังตัวอักษรให้อ่านชัดทุกภาพ */
     .tile-label {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #1565c0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #0d47a1;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 999px;
+      padding: 5px 15px;
+      box-shadow: 0 4px 14px rgba(13, 71, 161, 0.14);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), letter-spacing 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    body.dark-mode .tile-label {
+      color: #e0f2fe;
+      background: rgba(15, 23, 42, 0.82);
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.45);
+    }
+    .topic-tile:hover .tile-label {
+      transform: scale(1.06);
+      letter-spacing: 0.45px;
       background: rgba(255, 255, 255, 0.94);
-      padding: 4px 12px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(21, 101, 192, 0.12);
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease;
-      animation: labelFloat 4.2s ease-in-out infinite;
+      box-shadow: 0 6px 18px rgba(21, 101, 192, 0.22);
     }
-    .tile-label::before {
+    body.dark-mode .topic-tile:hover .tile-label {
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    /* ดาวประกายซ้าย-ขวาของข้อความ */
+    .tile-label::before,
+    .tile-label::after {
       content: '✦';
-      font-size: 0.72rem;
+      font-size: 0.74rem;
+      opacity: 0;
+      transform: scale(0.4) rotate(-35deg);
       color: #2b95f6;
-      transition: transform 0.3s ease, color 0.25s ease;
-    }
-    .topic-tile:nth-child(even) .tile-label { animation-delay: 1.4s; }
-    .topic-tile:hover .tile-label,
-    .topic-tile.selected .tile-label {
-      transform: translateX(4px) scale(1.03);
-      background: linear-gradient(135deg, #2b95f6, #1565c0);
-      color: #ffffff;
+      transition: opacity 0.24s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .topic-tile:hover .tile-label::before,
-    .topic-tile.selected .tile-label::before {
-      color: #ffffff;
-      transform: rotate(90deg);
+    .topic-tile:hover .tile-label::after,
+    .topic-tile.selected .tile-label::before,
+    .topic-tile.selected .tile-label::after {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
     }
-    @keyframes labelFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
+
+    /* สถานะเมื่อกดเลือกหมวดหมู่ */
+    .topic-tile.selected {
+      border-color: #2b95f6;
+      box-shadow: 0 10px 24px rgba(21, 101, 192, 0.28);
+    }
+    .topic-tile.selected::before {
+      background: linear-gradient(135deg, rgba(43, 149, 246, 0.36), rgba(21, 101, 192, 0.46));
+    }
+    .topic-tile.selected .topic-bg-img {
+      opacity: 0.78;
+    }
+    .topic-tile.selected .tile-label {
+      background: linear-gradient(135deg, #2b95f6, #1565c0);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(13, 71, 161, 0.36);
+    }
+    .topic-tile.selected .tile-label::before,
+    .topic-tile.selected .tile-label::after {
+      color: #ffffff;
     }
 
     .hub-bottom { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -794,8 +872,245 @@
     .cond-cap { font-size: 0.68rem; color: var(--muted); display: block; }
     .cond-price { font-size: 0.84rem; font-weight: 700; color: var(--blue-primary); }
 
-    /* Views, Chat, Profile */
-    .page-view { display: none; }
+    /* ส่วนแนะนำ TSU.Search (ใต้ฟีดรายการเพื่อน และอยู่เหนือ footer) */
+    .tsu-guide-section {
+      background: var(--sec-feed);
+      padding: 36px 16px 56px;
+    }
+    .tsu-guide-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .tsu-guide-block {
+      padding-top: 28px;
+      border-top: 1px solid rgba(21, 101, 192, 0.08);
+    }
+    body.dark-mode .tsu-guide-block {
+      border-top-color: rgba(147, 197, 253, 0.12);
+    }
+
+    /* คำว่า "ทำไมต้องใช้ TSU.Search?" ใหญ่ขึ้น + เล่นสี เทาเข้ม -> ฟ้า -> ดำ */
+    .tsu-guide-kicker {
+      display: inline-block;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+      background: linear-gradient(
+        90deg,
+        #334155 0%,
+        #2b95f6 35%,
+        #0f172a 68%,
+        #334155 100%
+      );
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: tsuKickerShift 7.5s ease-in-out infinite;
+    }
+    body.dark-mode .tsu-guide-kicker {
+      background: linear-gradient(
+        90deg,
+        #94a3b8 0%,
+        #38bdf8 35%,
+        #f8fafc 68%,
+        #94a3b8 100%
+      );
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @keyframes tsuKickerShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tsu-guide-heading {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.38;
+      max-width: 680px;
+      margin-bottom: 28px;
+      background: linear-gradient(
+        110deg,
+        #0f172a 0%,
+        #334155 38%,
+        #1565c0 70%,
+        #0f172a 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: tsuHeadingWave 9s ease-in-out infinite;
+    }
+    body.dark-mode .tsu-guide-heading {
+      background: linear-gradient(
+        110deg,
+        #f8fafc 0%,
+        #94a3b8 38%,
+        #60a5fa 70%,
+        #f8fafc 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @keyframes tsuHeadingWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ลูกเล่นขยับนุ่มๆ เมื่อเลื่อนมาถึง */
+    .tsu-anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tsu-guide-section.is-visible .tsu-anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tsu-guide-section.is-visible .tsu-anim-item:nth-child(2) { transition-delay: 0.08s; }
+    .tsu-guide-section.is-visible .tsu-anim-item:nth-child(3) { transition-delay: 0.16s; }
+    .tsu-guide-section.is-visible .tsu-anim-item:nth-child(4) { transition-delay: 0.24s; }
+
+    /* โครงสร้างบน: 3 คอลัมน์บนคอม / 1 คอลัมน์บนมือถือ */
+    .tsu-why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 46px;
+    }
+    @media (min-width: 768px) {
+      .tsu-why-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+    }
+    .tsu-why-item {
+      text-align: left;
+      border-radius: 18px;
+      padding: 4px 2px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tsu-why-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .tsu-circle-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      animation: tsuIconFloat 4.4s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+    .tsu-why-item:nth-child(2) .tsu-circle-icon,
+    .tsu-step-item:nth-child(2) .tsu-circle-icon { animation-delay: 0.9s; }
+    .tsu-why-item:nth-child(3) .tsu-circle-icon,
+    .tsu-step-item:nth-child(3) .tsu-circle-icon { animation-delay: 1.8s; }
+    .tsu-step-item:nth-child(4) .tsu-circle-icon { animation-delay: 2.7s; }
+
+    .tsu-why-item:hover .tsu-circle-icon,
+    .tsu-step-item:hover .tsu-circle-icon {
+      transform: scale(1.1) rotate(-6deg);
+      background: #d8ecff;
+    }
+    body.dark-mode .tsu-why-item:hover .tsu-circle-icon,
+    body.dark-mode .tsu-step-item:hover .tsu-circle-icon {
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    @keyframes tsuIconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .tsu-why-item .tsu-circle-icon {
+      margin-bottom: 14px;
+    }
+
+    /* หัวข้อเล่นสี เทาเข้ม / ฟ้า / ดำ */
+    .tsu-item-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.45;
+      color: #0f172a;
+      transition: color 0.28s ease;
+    }
+    .tsu-why-item:hover .tsu-item-title,
+    .tsu-step-item:hover .tsu-item-title {
+      color: #2b95f6;
+    }
+    body.dark-mode .tsu-item-title {
+      color: #f1f5f9;
+    }
+    body.dark-mode .tsu-why-item:hover .tsu-item-title,
+    body.dark-mode .tsu-step-item:hover .tsu-item-title {
+      color: #38bdf8;
+    }
+
+    /* คำอธิบายเล่นโทนสีเทาเข้มและฟ้าอ่อนแบบละมุน */
+    .tsu-item-desc {
+      font-size: 0.91rem;
+      color: #475569;
+      line-height: 1.7;
+      max-width: 46ch;
+      transition: color 0.28s ease;
+    }
+    .tsu-why-item:hover .tsu-item-desc,
+    .tsu-step-item:hover .tsu-item-desc {
+      color: #1e4b82;
+    }
+    body.dark-mode .tsu-item-desc {
+      color: #94a3b8;
+    }
+    body.dark-mode .tsu-why-item:hover .tsu-item-desc,
+    body.dark-mode .tsu-step-item:hover .tsu-item-desc {
+      color: #bae6fd;
+    }
+
+    /* โครงสร้างล่าง: 2 คอลัมน์ × 2 แถวบนคอม / 1 คอลัมน์บนมือถือ */
+    .tsu-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    @media (min-width: 768px) {
+      .tsu-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 42px;
+      }
+    }
+    .tsu-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tsu-step-item:hover {
+      transform: translateX(4px);
+    }
+    .tsu-step-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Views, Chat, Peer Profile, Profile */
+    .page-view { display: none; flex: 1; }
     .page-view.active { display: block; }
     .panel-glass {
       background: var(--blue-tint);
@@ -838,7 +1153,7 @@
     }
     .line-messages {
       flex: 1; padding: 14px 16px; overflow-y: auto; display: flex;
-      flex-direction: column; gap: 10px; max-height: 310px;
+      flex-direction: column; gap: 10px; max-height: 330px;
     }
     .line-row { display: flex; flex-direction: column; max-width: 80%; }
     .line-row.me { align-self: flex-end; align-items: flex-end; }
@@ -861,6 +1176,117 @@
       background: var(--surface-card); color: var(--blue-primary); font-family: inherit; font-size: 0.88rem; outline: none;
     }
 
+    /* หน้าดูโปรไฟล์ผู้อื่น */
+    .peer-profile-shell {
+      background: var(--surface-card);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lux);
+    }
+    .peer-cover-banner {
+      position: relative;
+      height: 185px;
+      background: var(--blue-soft);
+    }
+    .peer-cover-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .peer-cover-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 71, 161, 0.14) 0%, rgba(13, 71, 161, 0.55) 100%);
+    }
+    .peer-back-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+    .btn-glass-white {
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1565c0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+    .peer-body {
+      padding: 0 22px 24px;
+      position: relative;
+    }
+    .peer-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: -44px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 16px;
+    }
+    .peer-id-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .peer-avatar-lg {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--surface-card);
+      background: var(--blue-soft);
+      box-shadow: var(--shadow-lux);
+    }
+    .peer-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .peer-stat-box {
+      background: var(--blue-tint);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .peer-stat-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--blue-primary);
+      display: block;
+    }
+    .peer-stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .peer-section-card {
+      background: var(--blue-tint);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+    .peer-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    /* โปรไฟล์ตัวเอง */
     .profile-hero {
       display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px;
       border-radius: 20px; background: var(--surface-card); box-shadow: var(--shadow-soft);
@@ -905,6 +1331,94 @@
       animation: modalPop 0.22s ease;
     }
     @keyframes modalPop { from { transform: scale(0.96); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+
+    /* หน้าต่างแจ้งปัญหา Report โทนสีแดง */
+    .report-modal-box {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, #b91c1c 0%, #dc2626 52%, #ef4444 100%);
+      border-radius: 24px;
+      padding: 22px;
+      color: #ffffff;
+      box-shadow: 0 24px 60px rgba(185, 28, 28, 0.42);
+      animation: modalPop 0.22s ease;
+    }
+    .report-modal-box .report-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .report-modal-box label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fee2e2;
+    }
+    .report-modal-box select,
+    .report-modal-box input,
+    .report-modal-box textarea {
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .report-modal-box select option {
+      color: #991b1b;
+      background: #ffffff;
+    }
+    .report-modal-box input::placeholder,
+    .report-modal-box textarea::placeholder {
+      color: rgba(254, 226, 226, 0.78);
+    }
+    .btn-report-trigger {
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn-report-trigger:hover {
+      background: #fecaca;
+      transform: scale(1.03);
+    }
+    .btn-report-submit {
+      border: none;
+      background: #ffffff;
+      color: #b91c1c;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(127, 29, 29, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .btn-report-submit:hover {
+      transform: translateY(-1px);
+    }
+    .btn-report-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .setting-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -975,6 +1489,44 @@
       font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
     }
     .lang-btn.active { background: #1565c0; color: #ffffff; }
+
+    /* ส่วนท้ายทุกหน้า: เอาพื้นหลังออก เปลี่ยนตัวอักษรเป็น RGB พาสเทลเปลี่ยนสีช้าๆ */
+    .site-footer {
+      width: 100%;
+      padding: 24px 16px 30px;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-rgb-pastel {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(
+        90deg,
+        #ff8fab,
+        #ffb38a,
+        #ffe082,
+        #8ce99a,
+        #74c0fc,
+        #b197fc,
+        #ff8fab
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: pastelRgbFlow 12s ease-in-out infinite;
+      user-select: none;
+    }
+    @keyframes pastelRgbFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
   </style>
 </head>
 <body>
@@ -1034,24 +1586,24 @@
             <span style="color:var(--muted);font-size:0.9rem;">🔍</span>
             <input type="text" id="searchInput" placeholder="ค้นหาบริการหรือเพื่อนช่วยงานที่คุณต้องการ..." />
             <div class="ai-switch" id="aiToggleMain" role="switch" aria-checked="false" tabindex="0">
-              <span class="ai-switch-label">Ask AI</span>
+              <span class="ai-switch-label">Jadvadet AI</span>
               <div class="switch-track"><div class="switch-thumb"></div></div>
             </div>
           </div>
         </div>
 
-        <!-- กล่องแชตถาม-ตอบสไตล์ LINE สำหรับถาม AI -->
+        <!-- กล่องแชตถาม-ตอบสไตล์ LINE สำหรับถาม Jadvadet AI -->
         <div class="ai-chat-card" id="aiChatCard">
           <div class="ai-chat-head">
             <div class="ai-chat-agent">
               <div class="ai-agent-avatar">AI</div>
               <div>
-                <strong style="font-size:0.86rem;display:block;">ผู้ช่วยค้นหาเพื่อน SEARCH ()</strong>
+                <strong style="font-size:0.86rem;display:block;">Jadvadet AI — ผู้ช่วยค้นหาเพื่อน</strong>
                 <span style="font-size:0.72rem;color:var(--muted);"><span class="ai-online-dot"></span>พร้อมช่วยคัดคนที่ใช่ให้คุณทันที</span>
               </div>
             </div>
-            <div class="ai-switch on" id="aiToggleInline" title="ปิด/เปิด Ask AI">
-              <span class="ai-switch-label">เปิดแชต AI</span>
+            <div class="ai-switch on" id="aiToggleInline" title="ปิด/เปิด Jadvadet AI">
+              <span class="ai-switch-label">Jadvadet AI</span>
               <div class="switch-track"><div class="switch-thumb"></div></div>
             </div>
           </div>
@@ -1066,14 +1618,14 @@
           </div>
 
           <div class="ai-chat-compose">
-            <input type="text" id="aiPromptInput" placeholder="พิมพ์คุยกับ AI เช่น หาเพื่อนถ่ายคลิปสั้นเสาร์นี้..." />
+            <input type="text" id="aiPromptInput" placeholder="พิมพ์คุยกับ Jadvadet AI เช่น หาเพื่อนถ่ายคลิปสั้นเสาร์นี้..." />
             <button type="button" class="btn-ai-send" id="btnAiSend">ส่ง</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- แบนเนอร์โฆษณา ขนาดกะทัดรัดเท่าเดิมตอนแรก + เลื่อนซ้าย-ขวาช้าๆ + ปัดเลื่อนเองได้ -->
+    <!-- แบนเนอร์โฆษณา -->
     <section class="band-banner" aria-label="พื้นที่โฆษณา">
       <div class="band-inner">
         <div class="ad-carousel-wrap" id="adCarouselWrap">
@@ -1137,7 +1689,136 @@
         <div class="feed-grid" id="feedGrid"></div>
       </div>
     </section>
+
+    <!-- ส่วนแนะนำ TSU.Search (ใต้ฟีดรายการเพื่อน และอยู่เหนือ footer) -->
+    <section class="tsu-guide-section" id="tsuGuideSection" aria-label="แนะนำ TSU.Search">
+      <div class="tsu-guide-inner">
+        <div class="tsu-guide-block">
+          <p class="tsu-guide-kicker">ทำไมต้องใช้ TSU.Search?</p>
+          <h2 class="tsu-guide-heading">หาเพื่อนช่วยงานและทำกิจกรรมในมอ คุยตรง ไม่ต้องปัดการ์ด</h2>
+
+          <div class="tsu-why-grid">
+            <div class="tsu-why-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">🎯</div>
+              <h3 class="tsu-item-title">รวมหัวข้อที่ใช้จริง</h3>
+              <p class="tsu-item-desc">ตากล้อง ปรึกษากฎหมาย คิดโปรเจก รับงานแสดง คนขับรถ ไปจนถึงติว กีฬา และคาเฟ่ในที่เดียว</p>
+            </div>
+
+            <div class="tsu-why-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">🤝</div>
+              <h3 class="tsu-item-title">เห็นเงื่อนไขชัดก่อนทัก</h3>
+              <p class="tsu-item-desc">ดูเวลาว่าง โซน และข้อตกลงตั้งแต่แรก เช่น เก็บพอร์ต แลกข้าว หรือหารค่าน้ำมัน</p>
+            </div>
+
+            <div class="tsu-why-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">🛡️</div>
+              <h3 class="tsu-item-title">กติกาชัด อุ่นใจขึ้น</h3>
+              <p class="tsu-item-desc">แยกวิทยาเขตสงขลา–พัทลุง เน้นจุดนัดสาธารณะ และบอกขอบเขตหัวข้อปรึกษากฎหมายว่าไม่ใช่คำแนะนำทนาย</p>
+            </div>
+          </div>
+
+          <h2 class="tsu-guide-heading">เริ่มหาเพื่อนง่าย ๆ กับ TSU.Search</h2>
+
+          <div class="tsu-steps-grid">
+            <div class="tsu-step-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">🔎</div>
+              <div class="tsu-step-content">
+                <h3 class="tsu-item-title">1. เลือกหัวข้อที่ต้องการ</h3>
+                <p class="tsu-item-desc">กดกรองหัวข้อหลักหรือกดดูเพิ่มเติม เพื่อเทียบหลายคนพร้อมกัน</p>
+              </div>
+            </div>
+
+            <div class="tsu-step-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">🗓️</div>
+              <div class="tsu-step-content">
+                <h3 class="tsu-item-title">2. เช็กเวลา โซน และเงื่อนไข</h3>
+                <p class="tsu-item-desc">ดูว่าตรงจังหวะกันไหม โดยไม่ต้องปัดซ้าย-ขวา</p>
+              </div>
+            </div>
+
+            <div class="tsu-step-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">💬</div>
+              <div class="tsu-step-content">
+                <h3 class="tsu-item-title">3. กดทักชวนเพื่อคุยรายละเอียด</h3>
+                <p class="tsu-item-desc">ตกลงวิธีช่วยกัน เวลา และจุดนัดสาธารณะให้ชัด</p>
+              </div>
+            </div>
+
+            <div class="tsu-step-item tsu-anim-item">
+              <div class="tsu-circle-icon" aria-hidden="true">✨</div>
+              <div class="tsu-step-content">
+                <h3 class="tsu-item-title">4. เจอกันตามนัด</h3>
+                <p class="tsu-item-desc">จบงานหรือกิจกรรมแล้วจำคนที่คุยรู้เรื่องไว้ชวนต่อรอบหน้า</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- หน้าดูโปรไฟล์ผู้อื่น (เปิดเมื่อกดเพื่อนพร้อมร่วมงาน) -->
+  <section id="view-peer-profile" class="page-view band-feed">
+    <div class="band-inner" style="max-width:780px;">
+      <div class="peer-profile-shell">
+        <div class="peer-cover-banner">
+          <img id="peerCoverImg" src="" alt="ภาพตัวอย่างผลงาน" />
+          <div class="peer-cover-grad"></div>
+          <div class="peer-back-bar">
+            <button type="button" class="btn-glass-white" id="btnBackFromPeer">← กลับหน้าเพื่อนพร้อมร่วมงาน</button>
+            <span class="pill-topic" id="peerTopicBadge">หมวดหมู่</span>
+          </div>
+        </div>
+
+        <div class="peer-body">
+          <div class="peer-header-row">
+            <div class="peer-id-group">
+              <img id="peerAvatarImg" class="peer-avatar-lg" src="" alt="รูปโปรไฟล์" />
+              <div style="padding-bottom:4px;">
+                <h2 id="peerNameHeading" style="font-size:1.25rem;line-height:1.25;">ชื่อเพื่อน</h2>
+                <p id="peerSubMeta" style="font-size:0.82rem;color:var(--muted);margin-top:3px;">โซนพื้นที่ • สถานะพร้อมรับงาน</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary-lux" id="btnPeerInviteChat">💬 ทักชวนคุยแชต</button>
+            </div>
+          </div>
+
+          <div class="peer-stats-grid">
+            <div class="peer-stat-box">
+              <span class="peer-stat-num" id="peerStatRating">★ 4.9</span>
+              <span class="peer-stat-lbl">คะแนนรีวิว</span>
+            </div>
+            <div class="peer-stat-box">
+              <span class="peer-stat-num" id="peerStatDone">18 ครั้ง</span>
+              <span class="peer-stat-lbl">ช่วยงานสำเร็จ</span>
+            </div>
+            <div class="peer-stat-box">
+              <span class="peer-stat-num" id="peerStatCond">เริ่ม 300.-</span>
+              <span class="peer-stat-lbl">งบเริ่มต้น / เงื่อนไข</span>
+            </div>
+          </div>
+
+          <div class="peer-section-card">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:4px;">สิ่งที่ช่วยได้ &amp; ขอบเขตงาน</strong>
+            <p id="peerHelpTitle" style="font-size:0.92rem;font-weight:700;color:var(--blue-deep);margin-bottom:4px;">-</p>
+            <p id="peerPkgDesc" style="font-size:0.86rem;color:var(--ink-body);">-</p>
+            <div class="meta-row" style="margin-top:10px;">
+              <span class="meta-chip" id="peerTimeChip">⏰ เวลาสะดวก</span>
+              <span class="meta-chip" id="peerZoneChip">📍 โซนรับงาน</span>
+              <span class="meta-chip">✦ ยืนยันตัวตนแล้ว</span>
+            </div>
+            <div class="peer-tags-wrap" id="peerTagsWrap"></div>
+          </div>
+
+          <div class="peer-section-card" style="margin-bottom:0;">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:6px;">รีวิวจากเพื่อนที่เคยร่วมงาน</strong>
+            <div id="peerReviewsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- หน้า 2: Chat -->
   <section id="view-chat" class="page-view band-feed">
@@ -1189,7 +1870,7 @@
     </div>
   </section>
 
-  <!-- หน้า 3: โปรไฟล์ -->
+  <!-- หน้า 3: โปรไฟล์ตัวเอง -->
   <section id="view-profile" class="page-view band-feed">
     <div class="band-inner">
       <div class="panel-glass">
@@ -1281,6 +1962,11 @@
     </div>
   </section>
 
+  <!-- ส่วนท้ายทุกหน้า: เอาพื้นหลังออก เปลี่ยนตัวอักษรเป็น RGB พาสเทลเปลี่ยนสีช้าๆ -->
+  <footer class="site-footer" aria-label="ส่วนท้ายเว็บไซต์">
+    <span class="footer-rgb-pastel">Developed by JATVADET GROUP</span>
+  </footer>
+
   <!-- Modal การตั้งค่า (เด้งตรงกลาง ด้านหลังเบลอ) -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal-box" style="max-width:490px;">
@@ -1356,6 +2042,15 @@
         <input type="checkbox" id="chkNotifWork" checked style="width:18px;height:18px;accent-color:#1565c0;cursor:pointer;" />
       </div>
 
+      <!-- ปุ่ม Report ในหน้าตั้งค่า -->
+      <div class="setting-row">
+        <div>
+          <strong style="font-size:0.88rem;display:block;color:var(--red-action);" id="setReportTitle">แจ้งปัญหาการใช้งาน</strong>
+          <span style="font-size:0.76rem;color:var(--muted);" id="setReportDesc">พบข้อผิดพลาด พฤติกรรมไม่เหมาะสม หรือบั๊ก</span>
+        </div>
+        <button type="button" class="btn-report-trigger" id="btnOpenReport">🚩 Report</button>
+      </div>
+
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;">
         <button type="button" class="btn-ghost-lux" style="color:var(--red-action);font-size:0.78rem;" id="btnResetDemo">รีเซ็ตข้อมูลเริ่มต้น</button>
         <button type="button" class="btn-primary-lux" id="btnSaveSettings">บันทึกการตั้งค่า</button>
@@ -1363,34 +2058,47 @@
     </div>
   </div>
 
-  <!-- Modal รายละเอียดเพื่อน -->
-  <div class="modal-bg" id="detailModal">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+  <!-- Modal แจ้งปัญหา Report (หน้าต่างสีแดง) -->
+  <div class="modal-bg" id="reportModal" style="z-index:75;">
+    <div class="report-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <span class="pill-topic" style="background:var(--blue-soft);" id="mTopic">หมวด</span>
-          <h3 style="font-size:1.1rem;margin-top:6px;" id="mHelp">-</h3>
-          <div style="font-size:0.8rem;color:var(--muted);" id="mPerson">-</div>
+          <h3 style="font-size:1.12rem;color:#ffffff;">🚩 แจ้งปัญหาการใช้งาน (Report)</h3>
+          <p style="font-size:0.78rem;color:#fee2e2;">ทีมงานจะตรวจสอบและดำเนินการแก้ไขให้เร็วที่สุด</p>
         </div>
-        <button type="button" class="btn-ghost-lux" id="btnCloseDetail">✕</button>
+        <button type="button" class="btn-report-close" id="btnCloseReport">✕</button>
       </div>
-      <img id="mImg" src="" alt="ตัวอย่างงาน" style="width:100%;height:150px;object-fit:cover;border-radius:14px;margin-top:10px;" />
-      <div style="background:var(--blue-tint);padding:12px;border-radius:14px;margin-top:10px;">
-        <strong style="font-size:0.86rem;color:var(--blue-primary);">ขอบเขตงาน &amp; สิ่งที่จะได้รับ</strong>
-        <p style="font-size:0.84rem;margin-top:4px;color:var(--ink-body);" id="mPkg">-</p>
-        <p style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="mMeta">-</p>
-      </div>
-      <div style="margin-top:12px;">
-        <strong style="font-size:0.86rem;">รีวิวจากเพื่อนที่เคยร่วมงาน</strong>
-        <div id="mReviews"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;">
-        <div>
-          <span class="cond-cap">เงื่อนไข / งบ</span>
-          <span class="cond-price" id="mCond">-</span>
+
+      <form id="reportForm">
+        <div class="report-field">
+          <label for="reportCategory">ประเภทปัญหาที่พบ *</label>
+          <select id="reportCategory" required>
+            <option value="bug">ระบบขัดข้อง / หน้าเว็บแสดงผลผิดพลาด</option>
+            <option value="user">บัญชีผู้ใช้หรือโพสต์ไม่เหมาะสม / หลอกลวง</option>
+            <option value="chat">ปัญหาการสนทนาหรือการนัดหมาย</option>
+            <option value="other">ข้อเสนอแนะและปัญหาอื่นๆ</option>
+          </select>
         </div>
-        <button type="button" class="btn-primary-lux" id="mBtnInvite">ทักชวนเลย</button>
-      </div>
+
+        <div class="report-field">
+          <label for="reportDetail">รายละเอียดปัญหา *</label>
+          <textarea id="reportDetail" rows="4" placeholder="อธิบายสิ่งที่เกิดขึ้น หน้าไหน หรือชื่อผู้ใช้ที่เกี่ยวข้อง..." required></textarea>
+        </div>
+
+        <div class="report-field">
+          <label for="reportContact">ช่องทางติดต่อกลับ (ไม่บังคับ)</label>
+          <input type="text" id="reportContact" placeholder="อีเมล หรือ LINE ID สำหรับแจ้งผล" />
+        </div>
+
+        <div id="reportFeedbackMsg" style="display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.2);font-size:0.84rem;font-weight:600;">
+          ✓ ส่งรายงานปัญหาเรียบร้อยแล้ว ขอบคุณที่ช่วยแจ้งให้เราทราบ!
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-report-close" id="btnCancelReport">ยกเลิก</button>
+          <button type="submit" class="btn-report-submit">ส่งรายงานปัญหา</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1463,7 +2171,6 @@
     const CHAT_SINGLE_1_IMG = gDriveImg('1Qu2gcjrseY8dB63LYggs6XZg2X_zSwoJ', 'w400');
     const CHAT_SINGLE_2_IMG = gDriveImg('1lTd0E9GOokibIg8izuBiipOc8ueY1Zn0', 'w400');
 
-    // ภาพโปรไฟล์คนเพิ่มเติมทั้ง 6 ลิงก์จาก Google Drive
     const EXTRA_PEOPLE_AVATARS = [
       gDriveImg('1MlgdbacIvhPOJMRVzKPs0DcvZom1d9cD', 'w400'),
       gDriveImg('18fcxBql-wyj-d1lQdm7xEvTrzTwr6Q7R', 'w400'),
@@ -1497,16 +2204,16 @@
     }
 
     const TOPICS = [
-      { id: 'ตากล้อง', label: 'ตากล้อง', macro: 'media', grad: 'linear-gradient(135deg,#d4ecff,#f7fbff)', img: gDriveImg('1otKnOSSMFvBEQHkVMSsf2yg1uDk9hHxe', 'w600'), extra: false },
-      { id: 'ปรึกษากฎหมาย', label: 'ปรึกษากฎหมาย', macro: 'study', grad: 'linear-gradient(135deg,#dff0ff,#ffffff)', img: gDriveImg('1FsaiR0riYJdVSkNXUoI_W6UIOZfJxyrk', 'w600'), extra: false },
-      { id: 'คิดโปรเจก', label: 'คิดโปรเจก', macro: 'study', grad: 'linear-gradient(135deg,#c9e6ff,#f2f8ff)', img: gDriveImg('1m2mARPcMBWXNn_UMvsgduJpm98vHlTpR', 'w600'), extra: false },
-      { id: 'รับงานแสดง', label: 'รับงานแสดง', macro: 'media', grad: 'linear-gradient(135deg,#d8eeff,#f8fcff)', img: gDriveImg('1EU_Vqj7vW78g85LhjvOtAlpPilg9AXlt', 'w600'), extra: false },
-      { id: 'คนขับรถ', label: 'คนขับรถ', macro: 'travel', grad: 'linear-gradient(135deg,#cce8ff,#f3f9ff)', img: gDriveImg('1utQFPWl3giVJdJFoshKq50glT4_84xbn', 'w600'), extra: false },
-      { id: 'ติว', label: 'ติวหนังสือ', macro: 'study', grad: 'linear-gradient(135deg,#d5edff,#f7fbff)', extra: true, aud: 'student' },
-      { id: 'กีฬา', label: 'เพื่อนเล่นกีฬา', macro: 'travel', grad: 'linear-gradient(135deg,#e0f2ff,#ffffff)', extra: true, aud: 'student' },
-      { id: 'คาเฟ่', label: 'นั่งทำงานคาเฟ่', macro: 'popular', grad: 'linear-gradient(135deg,#cfe9ff,#f4faff)', extra: true, aud: 'student' },
-      { id: 'หลังเลิกงาน', label: 'ตี้หลังเลิกงาน', macro: 'travel', grad: 'linear-gradient(135deg,#d9efff,#f8fcff)', extra: true, aud: 'worker' },
-      { id: 'เสาร์-อาทิตย์', label: 'โปรเจกเสาร์-อาทิตย์', macro: 'popular', grad: 'linear-gradient(135deg,#c8e6ff,#f2f8ff)', extra: true, aud: 'worker' }
+      { id: 'ตากล้อง', label: 'ตากล้อง', macro: 'media', extra: false, img: gDriveImg('1otKnOSSMFvBEQHkVMSsf2yg1uDk9hHxe', 'w600') },
+      { id: 'ปรึกษากฎหมาย', label: 'ปรึกษากฎหมาย', macro: 'study', extra: false, img: gDriveImg('1FsaiR0riYJdVSkNXUoI_W6UIOZfJxyrk', 'w600') },
+      { id: 'คิดโปรเจก', label: 'คิดโปรเจก', macro: 'study', extra: false, img: gDriveImg('1m2mARPcMBWXNn_UMvsgduJpm98vHlTpR', 'w600') },
+      { id: 'รับงานแสดง', label: 'รับงานแสดง', macro: 'media', extra: false, img: gDriveImg('1EU_Vqj7vW78g85LhjvOtAlpPilg9AXlt', 'w600') },
+      { id: 'คนขับรถ', label: 'คนขับรถ', macro: 'travel', extra: false, img: gDriveImg('1utQFPWl3giVJdJFoshKq50glT4_84xbn', 'w600') },
+      { id: 'ติว', label: 'ติวหนังสือ', macro: 'study', extra: true, aud: 'student', img: skyImg('STUDY', 'ติวหนังสือ') },
+      { id: 'กีฬา', label: 'เพื่อนเล่นกีฬา', macro: 'travel', extra: true, aud: 'student', img: skyImg('SPORT', 'เพื่อนเล่นกีฬา') },
+      { id: 'คาเฟ่', label: 'นั่งทำงานคาเฟ่', macro: 'popular', extra: true, aud: 'student', img: skyImg('CAFE', 'นั่งทำงานคาเฟ่') },
+      { id: 'หลังเลิกงาน', label: 'ตี้หลังเลิกงาน', macro: 'travel', extra: true, aud: 'worker', img: skyImg('AFTER WORK', 'ตี้หลังเลิกงาน') },
+      { id: 'เสาร์-อาทิตย์', label: 'โปรเจกเสาร์-อาทิตย์', macro: 'popular', extra: true, aud: 'worker', img: skyImg('WEEKEND', 'โปรเจกเสาร์-อาทิตย์') }
     ];
 
     const DEFAULT_FRIENDS = [
@@ -1524,7 +2231,7 @@
 
     const DEFAULT_THREADS = {
       101: {
-        id: 101, type: 'group', typeLabel: 'แชตกลุ่ม', name: 'ก๊วนถ่ายโปรเจก & คาเฟ่',
+        id: 101, type: 'group', typeLabel: 'แชตกลุ่ม', name: 'ก๊วนถ่ายโปรเจก & คาเฟ่ (6)',
         status: 'สมาชิก 6 คน • ออนไลน์', avatar: CHAT_GROUP_IMG,
         messages: [
           { who: 'them', sender: 'ฟิล์ม', text: 'เสาร์นี้ใครว่างเข้าคาเฟ่ถ่ายคลิปสั้นโทนขาว-ฟ้าด้วยกันไหม?' },
@@ -1545,7 +2252,45 @@
         status: 'เพื่อนร่วมติว & แชร์ทริค', avatar: CHAT_SINGLE_2_IMG,
         messages: [
           { who: 'them', sender: 'แพรว', text: 'วันนี้ทำเว็บถึงไหนแล้ว มีติดตรง CSS หรือ JS ตรงไหนไหม?' },
-          { who: 'me', sender: 'เรา', text: 'กำลังเกลาหน้าแบนเนอร์กับห้องแชตอยู่เลย' }
+          { who: 'me', sender: 'เรา', text: 'กำลังเกลาปุ่มหมวดหมู่กับหน้าโปรไฟล์เพื่อนอยู่เลย' }
+        ]
+      },
+      104: {
+        id: 104, type: 'client', typeLabel: 'คนจ้างงาน', name: 'พี่เมย์ • Studio โปรดักชัน',
+        status: 'จ้างตัดต่อคลิป Reels 5 คลิป', avatar: EXTRA_PEOPLE_AVATARS[4],
+        messages: [
+          { who: 'them', sender: 'พี่เมย์', text: 'ส่งฟุตเทจชุดแรกให้ใน Google Drive แล้วนะ อยากได้จังหวะตัดกระชับๆ ใส่ซับอ่านง่าย' },
+          { who: 'me', sender: 'เรา', text: 'รับทราบครับพี่เมย์ เดี๋ยวส่งดราฟต์แรกให้เช็กพรุ่งนี้ช่วงบ่ายครับ' }
+        ]
+      },
+      105: {
+        id: 105, type: 'group', typeLabel: 'แชตกลุ่ม', name: 'ทีมโปรเจกนิเทศฯ & หนังสั้น (4)',
+        status: 'สมาชิก 4 คน • นัดถ่ายวันอาทิตย์', avatar: EXTRA_PEOPLE_AVATARS[2],
+        messages: [
+          { who: 'them', sender: 'เจแปน', text: 'ชุดนักแสดงกับคิวโลเคชันหน้ามอคอนเฟิร์มครบแล้วนะทุกคน' },
+          { who: 'them', sender: 'บอส', text: 'โอเค เดี๋ยวเราเอารถไปรับอุปกรณ์ที่คณะตอน 7 โมงเช้า' }
+        ]
+      },
+      106: {
+        id: 106, type: 'friend', typeLabel: 'เพื่อน', name: 'ต้นกล้า • นิติศาสตร์',
+        status: 'แลกเปลี่ยนมุมมองสัญญาฟรีแลนซ์', avatar: EXTRA_PEOPLE_AVATARS[0],
+        messages: [
+          { who: 'them', sender: 'ต้นกล้า', text: 'ใบเสนอราคาที่ส่งมาดูโอเคเลย แนะนำให้ระบุจำนวนครั้งที่แก้ฟรีเพิ่มอีกนิดจะเซฟขึ้น' },
+          { who: 'me', sender: 'เรา', text: 'ขอบคุณมากเลยต้นกล้า เดี๋ยวเพิ่มเงื่อนไขตรงนี้เข้าไปทันที' }
+        ]
+      },
+      107: {
+        id: 107, type: 'client', typeLabel: 'คนจ้างงาน', name: 'คุณภูมิ (คาเฟ่เปิดใหม่หาดใหญ่)',
+        status: 'นัดถ่ายภาพบรรยากาศร้าน & เมนูน้ำ', avatar: EXTRA_PEOPLE_AVATARS[5],
+        messages: [
+          { who: 'them', sender: 'คุณภูมิ', text: 'วันศุกร์นี้ร้านปิดปรับแสงช่วง 10 โมง สะดวกเข้ามาเก็บภาพเมนูซิกเนเจอร์ไหมครับ' }
+        ]
+      },
+      108: {
+        id: 108, type: 'friend', typeLabel: 'เพื่อน', name: 'มิ้นท์ • ครีเอทีฟ & สไลด์',
+        status: 'ช่วยวางโครง Pitching', avatar: EXTRA_PEOPLE_AVATARS[1],
+        messages: [
+          { who: 'them', sender: 'มิ้นท์', text: 'ส่งไฟล์โครงสไลด์ 12 หน้าให้แล้วนะ ลองเช็กโทนสีขาว-ฟ้าดูว่าชอบไหม' }
         ]
       }
     };
@@ -1564,17 +2309,18 @@
       aiOn: storage.get('search_ai_on', false),
       aiQueryText: '',
       aiMessages: [
-        { who: 'bot', sender: 'AI Assistant', text: 'สวัสดีครับ! อยากให้ช่วยหาเพื่อนสายไหน (เช่น ตากล้อง, ปรึกษากฎหมาย, คิดโปรเจก, คนขับรถ) บอกงบหรือวันว่างได้เลยครับ' }
+        { who: 'bot', sender: 'Jadvadet AI', text: 'สวัสดีครับ! ผมคือ Jadvadet AI อยากให้ช่วยหาเพื่อนสายไหน (เช่น ตากล้อง, ปรึกษากฎหมาย, คิดโปรเจก, คนขับรถ) บอกงบหรือวันว่างได้เลยครับ' }
       ],
-      friends: storage.get('search_friends_v11', DEFAULT_FRIENDS),
-      user: storage.get('search_user_v11', null),
-      threads: storage.get('search_threads_v11', DEFAULT_THREADS),
+      friends: storage.get('search_friends_v13', DEFAULT_FRIENDS),
+      user: storage.get('search_user_v13', null),
+      threads: storage.get('search_threads_v13', DEFAULT_THREADS),
       activeThreadId: 101, chatFilter: 'all',
       vibeIdx: storage.get('search_vibe_idx', 0),
-      modalId: null, loginMode: false
+      selectedPeerId: null,
+      loginMode: false
     };
 
-    // ระบบเลื่อนแบนเนอร์โฆษณาซ้าย-ขวาอัตโนมัติ (ช้าๆ นุ่มนวล) + ปัดเลื่อนเองได้
+    // ระบบเลื่อนแบนเนอร์โฆษณาซ้าย-ขวาอัตโนมัติ + ปัดเลื่อนเองได้
     const adCarouselWrap = document.getElementById('adCarouselWrap');
     const adCarouselTrack = document.getElementById('adCarouselTrack');
     const adDots = document.querySelectorAll('#adDots .ad-dot');
@@ -1676,6 +2422,8 @@
       document.getElementById('setReadyDesc').textContent = en ? 'Show badge that you are ready now' : 'แสดงป้ายว่าพร้อมรับคิวทันที';
       document.getElementById('setNotifTitle').textContent = en ? 'Chat & Job Alerts' : 'แจ้งเตือนแชตและงานใหม่';
       document.getElementById('setNotifDesc').textContent = en ? 'Notify when someone invites you' : 'รับการแจ้งเตือนเมื่อเพื่อนทักชวน';
+      document.getElementById('setReportTitle').textContent = en ? 'Report an Issue' : 'แจ้งปัญหาการใช้งาน';
+      document.getElementById('setReportDesc').textContent = en ? 'Report bugs, inappropriate content, or issues' : 'พบข้อผิดพลาด พฤติกรรมไม่เหมาะสม หรือบั๊ก';
       document.getElementById('btnSaveSettings').textContent = en ? 'Save Settings' : 'บันทึกการตั้งค่า';
 
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
@@ -1766,7 +2514,38 @@
       location.reload();
     });
 
-    // Ask AI แชตถาม-ตอบสไตล์ LINE
+    // Modal แจ้งปัญหา Report สีแดง
+    const reportModal = document.getElementById('reportModal');
+    const reportFeedbackMsg = document.getElementById('reportFeedbackMsg');
+    document.getElementById('btnOpenReport').addEventListener('click', () => {
+      reportFeedbackMsg.style.display = 'none';
+      reportModal.classList.add('open');
+    });
+    const closeReportModal = () => reportModal.classList.remove('open');
+    document.getElementById('btnCloseReport').addEventListener('click', closeReportModal);
+    document.getElementById('btnCancelReport').addEventListener('click', closeReportModal);
+    reportModal.addEventListener('click', (e) => { if (e.target === reportModal) closeReportModal(); });
+
+    document.getElementById('reportForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const reports = storage.get('search_reports_v1', []);
+      reports.push({
+        id: Date.now(),
+        category: document.getElementById('reportCategory').value,
+        detail: document.getElementById('reportDetail').value.trim(),
+        contact: document.getElementById('reportContact').value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      storage.set('search_reports_v1', reports);
+      reportFeedbackMsg.style.display = 'block';
+      e.target.reset();
+      setTimeout(() => {
+        closeReportModal();
+        reportFeedbackMsg.style.display = 'none';
+      }, 1400);
+    });
+
+    // Jadvadet AI แชตถาม-ตอบสไตล์ LINE
     const aiToggleMain = document.getElementById('aiToggleMain');
     const aiToggleInline = document.getElementById('aiToggleInline');
     const aiChatCard = document.getElementById('aiChatCard');
@@ -1794,10 +2573,10 @@
       const ranked = pool.map(f => ({ ...f, ai: matchAi(f, q) })).sort((a, b) => b.ai.score - a.ai.score);
       const top = ranked[0];
       const reply = top && top.ai.score > 0
-        ? `คัดคนที่ตรงที่สุดให้แล้วครับ! แนะนำ <strong>${top.name}</strong> (${top.topic} • ${top.cond}) เลื่อนดูการ์ดที่จัดอันดับไว้ด้านล่างได้เลย`
-        : `จัดอันดับเพื่อนที่พร้อมรับงานในโซน ${state.gpsZone} มาให้ด้านล่างแล้วครับ ลองเลือกดูหรือบอกรายละเอียดเพิ่มได้เลย`;
+        ? `Jadvadet AI คัดคนที่ตรงที่สุดให้แล้วครับ! แนะนำ <strong>${top.name}</strong> (${top.topic} • ${top.cond}) กดดูโปรไฟล์เต็มหรือทักชวนด้านล่างได้เลย`
+        : `Jadvadet AI จัดอันดับเพื่อนที่พร้อมรับงานในโซน ${state.gpsZone} มาให้ด้านล่างแล้วครับ ลองกดดูโปรไฟล์หรือบอกรายละเอียดเพิ่มได้เลย`;
 
-      state.aiMessages.push({ who: 'bot', sender: 'AI Assistant', text: reply });
+      state.aiMessages.push({ who: 'bot', sender: 'Jadvadet AI', text: reply });
       if (typeof rawText !== 'string') aiPromptInput.value = '';
       renderAiChatStream();
       renderFeed();
@@ -1835,6 +2614,7 @@
       document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === 'view-' + t));
       if (t === 'chat') renderChatView();
       if (t === 'profile') renderProfileView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.getElementById('logoHomeBtn').addEventListener('click', () => switchTab('explore'));
@@ -1868,13 +2648,15 @@
         if (state.macro === 'popular') return true;
         return t.macro === state.macro || !t.extra;
       });
-      grid.innerHTML = list.map(t => `
-        <button type="button" class="topic-tile ${t.extra ? 'extra-topic' : ''} ${state.topic === t.id ? 'selected' : ''}"
-          style="background:${t.grad}" data-topic="${t.id}">
-          ${t.img ? `<img class="topic-bg-img" src="${t.img}" alt="${t.label}" loading="lazy" /><div class="topic-fade-wash"></div>` : ''}
-          <span class="tile-label">${t.label}</span>
-        </button>
-      `).join('');
+      grid.innerHTML = list.map(t => {
+        const fb = skyImg(t.label, '');
+        return `
+          <button type="button" class="topic-tile ${t.extra ? 'extra-topic' : ''} ${state.topic === t.id ? 'selected' : ''}" data-topic="${t.id}">
+            <img class="topic-bg-img" src="${t.img || fb}" alt="" aria-hidden="true" onerror="this.src='${fb}'" />
+            <span class="tile-label">${t.label}</span>
+          </button>
+        `;
+      }).join('');
 
       grid.querySelectorAll('.topic-tile').forEach(tile => {
         tile.addEventListener('click', () => {
@@ -1898,7 +2680,7 @@
 
     function matchAi(f, qText) {
       const q = (qText || state.aiQueryText || searchInput.value || '').toLowerCase();
-      if (!q) return { score: 1, reason: `AI แนะนำ: คะแนน ${f.rating} ★ • พร้อมนัดช่วง ${f.time}` };
+      if (!q) return { score: 1, reason: `Jadvadet AI แนะนำ: คะแนน ${f.rating} ★ • พร้อมนัดช่วง ${f.time}` };
       let score = 0;
       const hits = [];
       const rules = [
@@ -1916,7 +2698,7 @@
       q.split(/\s+/).forEach(w => { if (w.length > 1 && blob.includes(w)) score += 1; });
       return {
         score,
-        reason: hits.length ? `AI คัดให้: ${hits[0]} (${f.cond})` : `AI แนะนำ: ตรงโซน ${f.zone} • ${f.cond}`
+        reason: hits.length ? `Jadvadet AI คัดให้: ${hits[0]} (${f.cond})` : `Jadvadet AI แนะนำ: ตรงโซน ${f.zone} • ${f.cond}`
       };
     }
 
@@ -1940,7 +2722,7 @@
       document.getElementById('feedCount').textContent = list.length;
       const grid = document.getElementById('feedGrid');
       if (!list.length) {
-        grid.innerHTML = `<div class="panel-glass" style="grid-column:1/-1;text-align:center;color:var(--muted);">ไม่พบเพื่อนที่ตรงเงื่อนไข ลองกดยกเลิกหัวข้อหรือเปิด Ask AI</div>`;
+        grid.innerHTML = `<div class="panel-glass" style="grid-column:1/-1;text-align:center;color:var(--muted);">ไม่พบเพื่อนที่ตรงเงื่อนไข ลองกดยกเลิกหัวข้อหรือเปิด Jadvadet AI</div>`;
         return;
       }
 
@@ -1948,7 +2730,7 @@
         const fb = skyImg(f.topic, f.zone);
         const avFb = skyImg(f.name.charAt(0), '');
         return `
-          <article class="friend-card" data-detail="${f.id}">
+          <article class="friend-card" data-peer="${f.id}">
             <div class="card-cover">
               <img src="${f.photo || fb}" alt="${f.topic}" onerror="this.src='${fb}'" />
               <div class="cover-layer">
@@ -1964,7 +2746,7 @@
                 <img class="person-avatar" src="${f.avatar || avFb}" alt="${f.name}" onerror="this.src='${avFb}'" />
                 <div>
                   <div class="person-name">${f.name}</div>
-                  <div class="person-sub">ช่วยแล้ว ${f.done} ครั้ง</div>
+                  <div class="person-sub">ช่วยแล้ว ${f.done} ครั้ง • กดดูโปรไฟล์</div>
                 </div>
               </div>
               <div class="help-text" title="${f.help}">${f.help}</div>
@@ -1985,10 +2767,10 @@
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-detail]').forEach(c => {
+      grid.querySelectorAll('[data-peer]').forEach(c => {
         c.addEventListener('click', (e) => {
           if (e.target.closest('[data-invite]')) return;
-          openDetail(Number(c.dataset.detail));
+          openPeerProfile(Number(c.dataset.peer));
         });
       });
       grid.querySelectorAll('[data-invite]').forEach(b => {
@@ -1999,31 +2781,53 @@
       });
     }
 
-    const detailModal = document.getElementById('detailModal');
-    function openDetail(id) {
+    function openPeerProfile(id) {
       const f = state.friends.find(x => x.id === id);
       if (!f) return;
-      state.modalId = id;
-      document.getElementById('mTopic').textContent = f.topic + (f.topic === 'ปรึกษากฎหมาย' ? ' • แลกเปลี่ยนมุมมอง ไม่ใช่ทนาย' : '');
-      document.getElementById('mHelp').textContent = f.help;
-      document.getElementById('mPerson').textContent = `${f.name} • ★ ${f.rating} • ช่วยแล้ว ${f.done} ครั้ง`;
+      state.selectedPeerId = id;
+
       const fb = skyImg(f.topic, f.zone);
-      const mImg = document.getElementById('mImg');
-      mImg.src = f.photo || fb;
-      mImg.onerror = () => { mImg.src = fb; };
-      document.getElementById('mPkg').textContent = f.pkg || f.cond;
-      document.getElementById('mMeta').textContent = `เวลา: ${f.time} | โซน: ${f.zone}`;
-      document.getElementById('mCond').textContent = f.cond;
-      document.getElementById('mReviews').innerHTML = (f.reviews || ['เพื่อนร่วมงานอัธยาศัยดี']).map(r =>
-        `<div style="background:var(--blue-tint);padding:8px 11px;border-radius:10px;margin-top:6px;font-size:0.82rem;color:var(--ink-body);">“${r}”</div>`
+      const avFb = skyImg(f.name.charAt(0), '');
+
+      const coverEl = document.getElementById('peerCoverImg');
+      coverEl.src = f.photo || fb;
+      coverEl.onerror = () => { coverEl.src = fb; };
+
+      const avEl = document.getElementById('peerAvatarImg');
+      avEl.src = f.avatar || avFb;
+      avEl.onerror = () => { avEl.src = avFb; };
+
+      document.getElementById('peerTopicBadge').textContent = f.topic + (f.topic === 'ปรึกษากฎหมาย' ? ' • แลกเปลี่ยนมุมมอง ไม่ใช่ทนาย' : '');
+      document.getElementById('peerNameHeading').textContent = f.name;
+      document.getElementById('peerSubMeta').textContent = `📍 ${f.zone} • พร้อมรับคิวงาน`;
+
+      document.getElementById('peerStatRating').textContent = `★ ${f.rating}`;
+      document.getElementById('peerStatDone').textContent = `${f.done} ครั้ง`;
+      document.getElementById('peerStatCond').textContent = f.cond;
+
+      document.getElementById('peerHelpTitle').textContent = f.help;
+      document.getElementById('peerPkgDesc').textContent = f.pkg || f.cond;
+      document.getElementById('peerTimeChip').textContent = `⏰ ${f.time}`;
+      document.getElementById('peerZoneChip').textContent = `📍 ${f.zone}`;
+
+      document.getElementById('peerTagsWrap').innerHTML = (f.tags || [f.topic]).map(tag =>
+        `<span class="thread-type-tag" style="padding:3px 10px;font-size:0.75rem;">#${tag}</span>`
       ).join('');
-      detailModal.classList.add('open');
+
+      document.getElementById('peerReviewsList').innerHTML = (f.reviews || ['เพื่อนร่วมงานอัธยาศัยดี']).map(r =>
+        `<div style="background:var(--surface-card);padding:9px 12px;border-radius:12px;margin-top:6px;font-size:0.84rem;color:var(--ink-body);box-shadow:var(--shadow-soft);">“${r}”</div>`
+      ).join('');
+
+      document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === 'view-peer-profile'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    document.getElementById('btnCloseDetail').addEventListener('click', () => detailModal.classList.remove('open'));
-    detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.classList.remove('open'); });
-    document.getElementById('mBtnInvite').addEventListener('click', () => {
-      detailModal.classList.remove('open');
-      if (state.modalId) inviteFriendToChat(state.modalId);
+
+    document.getElementById('btnBackFromPeer').addEventListener('click', () => {
+      switchTab('explore');
+    });
+
+    document.getElementById('btnPeerInviteChat').addEventListener('click', () => {
+      if (state.selectedPeerId) inviteFriendToChat(state.selectedPeerId);
     });
 
     const postModal = document.getElementById('postModal');
@@ -2054,7 +2858,7 @@
         pkg: 'ประกาศใหม่จากสมาชิก พร้อมรับบรีฟและนัดเวลาพูดคุย',
         reviews: ['โพสต์ใหม่ล่าสุด พร้อมร่วมงาน'], tags: [topic]
       });
-      storage.set('search_friends_v11', state.friends);
+      storage.set('search_friends_v13', state.friends);
       state.aud = aud;
       document.querySelectorAll('.aud-pill-card').forEach(b => b.classList.toggle('active', b.dataset.aud === aud));
       postModal.classList.remove('open');
@@ -2077,7 +2881,7 @@
             { who: 'me', sender: state.user ? state.user.name : 'เรา', text: `สวัสดีครับ สนใจทักชวนเรื่อง "${f.topic}" สะดวกช่วงไหนครับ` }
           ]
         };
-        storage.set('search_threads_v11', state.threads);
+        storage.set('search_threads_v13', state.threads);
       }
       state.activeThreadId = tid;
       updateChatCount();
@@ -2146,7 +2950,7 @@
       if (!txt || !th) return;
       th.messages.push({ who: 'me', sender: state.user ? state.user.name : 'เรา', text: txt });
       th.messages.push({ who: 'them', sender: th.name.split(' ')[0], text: 'รับทราบข้อความแล้ว เดี๋ยวประสานรายละเอียดต่อให้เลยนะ' });
-      storage.set('search_threads_v11', state.threads);
+      storage.set('search_threads_v13', state.threads);
       if (typeof customText !== 'string') inp.value = '';
       renderChatView();
     }
@@ -2229,7 +3033,7 @@
         } else {
           state.user.photo = dataUrl;
         }
-        storage.set('search_user_v11', state.user);
+        storage.set('search_user_v13', state.user);
         renderProfileView();
       };
       reader.readAsDataURL(file);
@@ -2251,7 +3055,7 @@
       const email = document.getElementById('regEmail').value.trim();
       const pass = document.getElementById('regPass').value.trim();
       if (!email || !pass) return;
-      const saved = storage.get('search_reg_v11', null);
+      const saved = storage.get('search_reg_v13', null);
       const photoUrl = document.getElementById('regPhotoUrl').value.trim();
       const extraInfo = document.getElementById('regExtraInfo').value.trim();
       const sampleDesc = document.getElementById('regSampleDesc').value.trim();
@@ -2273,9 +3077,9 @@
           extraInfo,
           sampleDesc
         };
-        storage.set('search_reg_v11', state.user);
+        storage.set('search_reg_v13', state.user);
       }
-      storage.set('search_user_v11', state.user);
+      storage.set('search_user_v13', state.user);
       renderProfileView();
     });
 
@@ -2284,16 +3088,35 @@
       state.user.photo = document.getElementById('editPhotoUrl').value.trim();
       state.user.extraInfo = document.getElementById('editExtraInfo').value.trim();
       state.user.sampleDesc = document.getElementById('editSampleDesc').value.trim();
-      storage.set('search_user_v11', state.user);
-      storage.set('search_reg_v11', state.user);
+      storage.set('search_user_v13', state.user);
+      storage.set('search_reg_v13', state.user);
       renderProfileView();
     });
 
     document.getElementById('btnLogout').addEventListener('click', () => {
       state.user = null;
-      storage.set('search_user_v11', null);
+      storage.set('search_user_v13', null);
       renderProfileView();
     });
+
+    // ลูกเล่นเผยตัวนุ่มๆ เมื่อเลื่อนลงมาถึงส่วนแนะนำ TSU.Search
+    (function initTsuGuideMotion() {
+      const guideSec = document.getElementById('tsuGuideSection');
+      if (!guideSec) return;
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              guideSec.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        obs.observe(guideSec);
+      } else {
+        guideSec.classList.add('is-visible');
+      }
+    })();
 
     applyLanguage();
     renderTopics();
