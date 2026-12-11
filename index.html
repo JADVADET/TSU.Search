@@ -48,7 +48,11 @@
       --shadow-lux: 0 14px 32px rgba(2, 6, 23, 0.55);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
@@ -229,6 +233,10 @@
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(21, 101, 192, 0.24);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
+      max-width: 185px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .btn-primary-lux:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(21, 101, 192, 0.32); }
 
@@ -617,6 +625,46 @@
       background: #ffffff;
     }
 
+    /* แบนเนอร์โปรโมต 2 ภาพด้านล่าง (ขนาดใหญ่เต็มตา คงสัดส่วนต้นฉบับเท่าเดิม) */
+    .sub-promo-wrap {
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: var(--shadow-lux);
+      background: var(--surface-card);
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+    .sub-promo-wrap:active { cursor: grabbing; }
+    .sub-promo-track {
+      display: flex;
+      align-items: center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .sub-promo-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sub-promo-slide img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .sub-promo-slide img {
+        max-height: 420px;
+      }
+    }
+
     /* แถบหมวดหลัก 4 ปุ่ม พร้อมอิโมจิกิจกรรมที่ค่อยๆ เปลี่ยนไปเรื่อยๆ โดยขนาดเท่าเดิม */
     .macro-bar {
       display: grid;
@@ -913,7 +961,7 @@
     .cond-cap { font-size: 0.68rem; color: var(--muted); display: block; }
     .cond-price { font-size: 0.84rem; font-weight: 700; color: var(--blue-primary); }
 
-    /* ฟีเจอร์โพสต์หาเพื่อนที่ชอบอะไรเหมือนกัน (รูปแบบใหม่) */
+    /* ฟีเจอร์โพสต์หาเพื่อนที่ชอบอะไรเหมือนกัน */
     .social-head {
       display: flex;
       flex-wrap: wrap;
@@ -2079,19 +2127,19 @@
       </div>
     </section>
 
-    <!-- แบนเนอร์โฆษณา 3 ภาพ -->
+    <!-- แบนเนอร์โฆษณา 3 ภาพ (สลับนำภาพ SEARCH แอปดีดีสำหรับชาวมอทัก มาแสดงเป็นภาพแรก) -->
     <section class="band-banner" aria-label="พื้นที่โฆษณา">
       <div class="band-inner">
         <div class="ad-carousel-wrap" id="adCarouselWrap">
           <div class="ad-carousel-track" id="adCarouselTrack">
             <div class="ad-slide">
-              <img src="https://drive.google.com/thumbnail?id=15K_9Zker2aB3AHqHdM4V7gzLQrlOzOBz&sz=w1400" alt="แบนเนอร์โฆษณา 1" />
+              <img src="https://drive.google.com/thumbnail?id=1aeLs1g6XdNzCQEoNIdw9WfT1264UsLV0&sz=w1400" alt="SEARCH แอปดีดีสำหรับชาวมอทัก" />
             </div>
             <div class="ad-slide">
-              <img src="https://drive.google.com/thumbnail?id=1aN_sEPHZBDdObk1cwK94Xj__OtmYDKsu&sz=w1400" alt="แบนเนอร์โฆษณา 2" />
+              <img src="https://drive.google.com/thumbnail?id=15K_9Zker2aB3AHqHdM4V7gzLQrlOzOBz&sz=w1400" alt="แบนเนอร์โฆษณา 2" />
             </div>
             <div class="ad-slide">
-              <img src="https://drive.google.com/thumbnail?id=1aeLs1g6XdNzCQEoNIdw9WfT1264UsLV0&sz=w1400" alt="แบนเนอร์โฆษณา 3" />
+              <img src="https://drive.google.com/thumbnail?id=1aN_sEPHZBDdObk1cwK94Xj__OtmYDKsu&sz=w1400" alt="แบนเนอร์โฆษณา 3" />
             </div>
           </div>
           <div class="ad-dots" id="adDots">
@@ -2211,7 +2259,7 @@
               </select>
               <div class="fb-idea-chips">
                 <button type="button" class="fb-idea-btn" data-idea="หาเพื่อนกินชาบูเย็นนี้ 1-2 คน หารกันแบบชิลๆ ใครว่างทักมาเลย 🍲🔥" data-spot="ชาบูหน้ามอ" data-time="เย็นนี้ 18:30 น.">+ ชาบูเย็นนี้</button>
-                <button type="button" class="fb-idea-btn" data-idea="หาเพื่อนแมวพันธุ์บริติชมาผสมพันธุ์ น้องนิสัยเรียบร้อย ฉีดวัคซีนครบ 🐱💕" data-spot="สงขลา - หาดใหญ่" data-time="เสาร์-อาทิตย์"> + หาเพื่อนแมว</button>
+                <button type="button" class="fb-idea-btn" data-idea="หาเพื่อนแมวพันธุ์บริติชมาผสมพันธุ์ น้องนิสัยเรียบร้อย ฉีดวัคซีนครบ 🐱💕" data-spot="สงขลา - หาดใหญ่" data-time="เสาร์-อาทิตย์">+ หาเพื่อนแมว</button>
                 <button type="button" class="fb-idea-btn" data-idea="คืนนี้มีใครอยากไปนั่งดูดาว + กินมาม่าคัพบนเขาคอหงส์บ้าง หาเพื่อนร่วมอุดมการณ์ 🌌🍜" data-spot="เขาคอหงส์" data-time="คืนนี้ 21:00 น.">+ ดูดาวกินมาม่า</button>
               </div>
             </div>
@@ -2351,6 +2399,22 @@
           </div>
         </div>
       </div>
+
+      <!-- แบนเนอร์ 2 ภาพด้านล่างหน้าดูโปรไฟล์คนอื่น -->
+      <div class="sub-promo-wrap" data-sub-promo>
+        <div class="sub-promo-track">
+          <div class="sub-promo-slide">
+            <img src="https://drive.google.com/thumbnail?id=1O4YK9BIE6IFf2RtLYuaWeP0FrEu-JwvF&sz=w1400" alt="แบนเนอร์ประชาสัมพันธ์ 1" />
+          </div>
+          <div class="sub-promo-slide">
+            <img src="https://drive.google.com/thumbnail?id=1jrYjCOEyMdm8sliwrPpXHIXH0fWhD8AN&sz=w1400" alt="แบนเนอร์ประชาสัมพันธ์ 2" />
+          </div>
+        </div>
+        <div class="ad-dots">
+          <button type="button" class="ad-dot active" data-sub-dot="0" aria-label="ภาพที่ 1"></button>
+          <button type="button" class="ad-dot" data-sub-dot="1" aria-label="ภาพที่ 2"></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2402,10 +2466,26 @@
           </div>
         </div>
       </div>
+
+      <!-- แบนเนอร์ 2 ภาพด้านล่างหน้าแชต -->
+      <div class="sub-promo-wrap" data-sub-promo>
+        <div class="sub-promo-track">
+          <div class="sub-promo-slide">
+            <img src="https://drive.google.com/thumbnail?id=1O4YK9BIE6IFf2RtLYuaWeP0FrEu-JwvF&sz=w1400" alt="แบนเนอร์ประชาสัมพันธ์ 1" />
+          </div>
+          <div class="sub-promo-slide">
+            <img src="https://drive.google.com/thumbnail?id=1jrYjCOEyMdm8sliwrPpXHIXH0fWhD8AN&sz=w1400" alt="แบนเนอร์ประชาสัมพันธ์ 2" />
+          </div>
+        </div>
+        <div class="ad-dots">
+          <button type="button" class="ad-dot active" data-sub-dot="0" aria-label="ภาพที่ 1"></button>
+          <button type="button" class="ad-dot" data-sub-dot="1" aria-label="ภาพที่ 2"></button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- หน้า 3: โปรไฟล์ตัวเอง -->
+  <!-- หน้า 3: โปรไฟล์ตัวเอง / เข้าสู่ระบบ -->
   <section id="view-profile" class="page-view band-feed">
     <div class="band-inner">
       <div class="panel-glass">
@@ -2492,6 +2572,22 @@
             <textarea id="editSampleDesc" rows="3" placeholder="เขียนคำอธิบายตัวอย่างของคุณ..."></textarea>
           </div>
           <button type="button" class="btn-primary-lux" style="margin-top:10px;" id="btnSaveProfileEdit">อัปเดตโปรไฟล์</button>
+        </div>
+      </div>
+
+      <!-- แบนเนอร์ 2 ภาพด้านล่างหน้าโปรไฟล์ / เข้าสู่ระบบ -->
+      <div class="sub-promo-wrap" data-sub-promo>
+        <div class="sub-promo-track">
+          <div class="sub-promo-slide">
+            <img src="https://drive.google.com/thumbnail?id=1O4YK9BIE6IFf2RtLYuaWeP0FrEu-JwvF&sz=w1400" alt="แบนเนอร์ประชาสัมพันธ์ 1" />
+          </div>
+          <div class="sub-promo-slide">
+            <img src="https://drive.google.com/thumbnail?id=1jrYjCOEyMdm8sliwrPpXHIXH0fWhD8AN&sz=w1400" alt="แบนเนอร์ประชาสัมพันธ์ 2" />
+          </div>
+        </div>
+        <div class="ad-dots">
+          <button type="button" class="ad-dot active" data-sub-dot="0" aria-label="ภาพที่ 1"></button>
+          <button type="button" class="ad-dot" data-sub-dot="1" aria-label="ภาพที่ 2"></button>
         </div>
       </div>
     </div>
@@ -2955,7 +3051,7 @@
       }, 2800);
     })();
 
-    // แบนเนอร์โฆษณา 3 ภาพ เริ่มต้นที่ภาพแรก (adSlideIdx = 0) + เลื่อนอัตโนมัติ + ลาก/ปัดเลื่อนได้
+    // แบนเนอร์โฆษณา 3 ภาพหน้าแรก (เริ่มที่ภาพ SEARCH แอปดีดีสำหรับชาวมอทัก)
     const adCarouselWrap = document.getElementById('adCarouselWrap');
     const adCarouselTrack = document.getElementById('adCarouselTrack');
     const adDots = document.querySelectorAll('#adDots .ad-dot');
@@ -3013,6 +3109,59 @@
 
     goToAdSlide(0);
     startAdAutoPlay();
+
+    // แบนเนอร์โปรโมต 2 ภาพด้านล่างหน้าดูโปรไฟล์คนอื่น / หน้าแชต / หน้าโปรไฟล์-เข้าสู่ระบบ
+    document.querySelectorAll('[data-sub-promo]').forEach(wrap => {
+      const track = wrap.querySelector('.sub-promo-track');
+      const dots = wrap.querySelectorAll('[data-sub-dot]');
+      let idx = 0;
+      const total = dots.length;
+      let timer = null;
+      let startX = 0;
+      let dragging = false;
+
+      function goSubSlide(n) {
+        idx = ((n % total) + total) % total;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      function startSubAuto() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => goSubSlide(idx + 1), 5500);
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          goSubSlide(Number(dot.dataset.subDot));
+          startSubAuto();
+        });
+      });
+
+      wrap.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        dragging = true;
+        if (timer) clearInterval(timer);
+      });
+
+      wrap.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 32) {
+          goSubSlide(diff < 0 ? idx + 1 : idx - 1);
+        }
+        startSubAuto();
+      });
+
+      wrap.addEventListener('pointercancel', () => {
+        dragging = false;
+        startSubAuto();
+      });
+
+      goSubSlide(0);
+      startSubAuto();
+    });
 
     const settingsThemeSwitch = document.getElementById('settingsThemeSwitch');
     function applyTheme() {
@@ -3466,7 +3615,7 @@
       });
     }
 
-    // ฟีเจอร์โพสต์หาเพื่อนที่ชอบอะไรเหมือนกัน (รูปแบบใหม่)
+    // ฟีเจอร์โพสต์หาเพื่อนที่ชอบอะไรเหมือนกัน
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -3664,7 +3813,7 @@
           if (!val) return;
           const p = state.socialPosts.find(x => x.id === pid);
           if (!p) return;
-          const myName = state.user ? state.user.name : 'คุณ';
+          const myName = state.user ? state.user.name : 'ผู้ใช้งาน';
           p.comments.push({ name: myName, text: val });
           storage.set('search_social_v15', state.socialPosts);
           renderSocialPosts();
@@ -3674,157 +3823,108 @@
 
     document.querySelectorAll('.fb-idea-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const box = document.getElementById('fbPostInput');
-        box.value = btn.dataset.idea;
-        if (btn.dataset.spot) document.getElementById('fbSpotInput').value = btn.dataset.spot;
-        if (btn.dataset.time) document.getElementById('fbTimeInput').value = btn.dataset.time;
-        box.focus();
+        document.getElementById('fbPostInput').value = btn.dataset.idea || '';
+        document.getElementById('fbSpotInput').value = btn.dataset.spot || '';
+        document.getElementById('fbTimeInput').value = btn.dataset.time || '';
       });
     });
 
     document.getElementById('btnPublishFbPost').addEventListener('click', () => {
-      const box = document.getElementById('fbPostInput');
-      const txt = box.value.trim();
-      if (!txt) {
-        box.focus();
+      const txtEl = document.getElementById('fbPostInput');
+      const spotEl = document.getElementById('fbSpotInput');
+      const timeEl = document.getElementById('fbTimeInput');
+      const quotaEl = document.getElementById('fbQuotaSelect');
+      const moodEl = document.getElementById('fbMoodSelect');
+      const text = txtEl.value.trim();
+      if (!text) {
+        txtEl.focus();
         return;
       }
-      const mood = document.getElementById('fbMoodSelect').value;
-      const spot = document.getElementById('fbSpotInput').value.trim() || state.gpsZone;
-      const when = document.getElementById('fbTimeInput').value.trim() || 'วันนี้ / นัดคุย';
-      const quotaMax = Number(document.getElementById('fbQuotaSelect').value) || 2;
-      const authorName = state.user ? state.user.name : 'สมาชิก SEARCH () • หน้ามอ';
-
-      state.socialPosts.unshift({
+      const newPost = {
         id: Date.now(),
-        author: authorName,
+        author: state.user ? state.user.name : 'สมาชิก SEARCH ()',
         avatar: getAvatarSrc(),
         time: 'เมื่อสักครู่',
-        spot,
-        when,
-        quotaMax,
+        spot: spotEl.value.trim(),
+        when: timeEl.value.trim(),
+        quotaMax: Number(quotaEl.value) || 2,
         quotaJoined: 0,
         photo: state.draftPhotoData || '',
-        mood,
-        text: txt,
+        mood: moodEl.value,
+        text,
         likes: 1,
         liked: true,
         joined: false,
         comments: []
-      });
+      };
+      state.socialPosts.unshift(newPost);
       storage.set('search_social_v15', state.socialPosts);
-      box.value = '';
-      document.getElementById('fbSpotInput').value = '';
-      document.getElementById('fbTimeInput').value = '';
+      txtEl.value = '';
+      spotEl.value = '';
+      timeEl.value = '';
       state.draftPhotoData = '';
       document.getElementById('fbPhotoInput').value = '';
       document.getElementById('fbPreviewBanner').classList.remove('show');
       renderSocialPosts();
     });
 
+    // เปิดหน้าดูโปรไฟล์เพื่อน
     function openPeerProfile(id) {
       const f = state.friends.find(x => x.id === id);
       if (!f) return;
       state.selectedPeerId = id;
-
       const fb = skyImg(f.topic, f.zone);
       const avFb = skyImg(f.name.charAt(0), '');
 
-      const coverEl = document.getElementById('peerCoverImg');
-      coverEl.src = f.photo || fb;
-      coverEl.onerror = () => { coverEl.src = fb; };
-
-      const avEl = document.getElementById('peerAvatarImg');
-      avEl.src = f.avatar || avFb;
-      avEl.onerror = () => { avEl.src = avFb; };
-
-      document.getElementById('peerTopicBadge').textContent = f.topic + (f.topic === 'ปรึกษากฎหมาย' ? ' • แลกเปลี่ยนมุมมอง ไม่ใช่ทนาย' : '');
+      document.getElementById('peerCoverImg').src = f.photo || fb;
+      document.getElementById('peerCoverImg').onerror = function () { this.src = fb; };
+      document.getElementById('peerAvatarImg').src = f.avatar || avFb;
+      document.getElementById('peerAvatarImg').onerror = function () { this.src = avFb; };
+      document.getElementById('peerTopicBadge').textContent = f.topic;
       document.getElementById('peerNameHeading').textContent = f.name;
-      document.getElementById('peerSubMeta').textContent = `📍 ${f.zone} • พร้อมรับคิวงาน`;
-
+      document.getElementById('peerSubMeta').textContent = `${f.zone} • พร้อมรับงานและร่วมกิจกรรม`;
       document.getElementById('peerStatRating').textContent = `★ ${f.rating}`;
       document.getElementById('peerStatDone').textContent = `${f.done} ครั้ง`;
       document.getElementById('peerStatCond').textContent = f.cond;
-
       document.getElementById('peerHelpTitle').textContent = f.help;
-      document.getElementById('peerPkgDesc').textContent = f.pkg || f.cond;
+      document.getElementById('peerPkgDesc').textContent = f.pkg || f.help;
       document.getElementById('peerTimeChip').textContent = `⏰ ${f.time}`;
       document.getElementById('peerZoneChip').textContent = `📍 ${f.zone}`;
 
-      document.getElementById('peerTagsWrap').innerHTML = (f.tags || [f.topic]).map(tag =>
-        `<span class="thread-type-tag" style="padding:3px 10px;font-size:0.75rem;">#${tag}</span>`
-      ).join('');
+      const tagsWrap = document.getElementById('peerTagsWrap');
+      tagsWrap.innerHTML = (f.tags || [f.topic]).map(t => `<span class="pill-topic">#${escapeHtml(t)}</span>`).join('');
 
-      document.getElementById('peerReviewsList').innerHTML = (f.reviews || ['เพื่อนร่วมงานอัธยาศัยดี']).map(r =>
-        `<div style="background:var(--surface-card);padding:9px 12px;border-radius:12px;margin-top:6px;font-size:0.84rem;color:var(--ink-body);box-shadow:var(--shadow-soft);">“${r}”</div>`
-      ).join('');
+      const revList = document.getElementById('peerReviewsList');
+      revList.innerHTML = (f.reviews && f.reviews.length)
+        ? f.reviews.map(r => `<div style="font-size:0.84rem;color:var(--ink-body);padding:6px 0;border-bottom:1px solid rgba(21,101,192,0.08);">“${escapeHtml(r)}”</div>`).join('')
+        : `<div style="font-size:0.84rem;color:var(--muted);">ยังไม่มีรีวิวเพิ่มเติม</div>`;
 
-      document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === 'view-peer-profile'));
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-peer-profile').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.getElementById('btnBackFromPeer').addEventListener('click', () => {
-      switchTab('explore');
-    });
-
+    document.getElementById('btnBackFromPeer').addEventListener('click', () => switchTab('explore'));
     document.getElementById('btnPeerInviteChat').addEventListener('click', () => {
       if (state.selectedPeerId) inviteFriendToChat(state.selectedPeerId);
     });
 
-    const postModal = document.getElementById('postModal');
-    document.getElementById('btnOpenPost').addEventListener('click', () => {
-      if (state.user && !document.getElementById('pName').value) document.getElementById('pName').value = state.user.name;
-      if (state.gpsZone) document.getElementById('pZone').value = state.gpsZone;
-      postModal.classList.add('open');
-    });
-    document.getElementById('btnClosePost').addEventListener('click', () => postModal.classList.remove('open'));
-    postModal.addEventListener('click', (e) => { if (e.target === postModal) postModal.classList.remove('open'); });
-
-    document.getElementById('postForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const price = Number(document.getElementById('pPrice').value) || 0;
-      const aud = document.getElementById('pAud').value;
-      const topic = document.getElementById('pTopic').value;
-      const name = document.getElementById('pName').value.trim();
-      const zone = document.getElementById('pZone').value.trim();
-      const photo = document.getElementById('pPhoto').value.trim();
-      const tObj = TOPICS.find(t => t.id === topic);
-      state.friends.unshift({
-        id: Date.now(), aud, macro: tObj ? tObj.macro : 'popular', topic, name,
-        help: document.getElementById('pHelp').value.trim(),
-        time: document.getElementById('pTime').value.trim(), zone,
-        cond: price > 0 ? `เริ่ม ${price}.-` : 'ฟรี / แลกเปลี่ยน', price, rating: 5.0, done: 1,
-        photo: photo || (tObj && tObj.img) || skyImg(topic, zone),
-        avatar: (state.user && state.user.photo) || EXTRA_PEOPLE_AVATARS[0],
-        pkg: 'ประกาศใหม่จากสมาชิก พร้อมรับบรีฟและนัดเวลาพูดคุย',
-        reviews: ['โพสต์ใหม่ล่าสุด พร้อมร่วมงาน'], tags: [topic]
-      });
-      storage.set('search_friends_v15', state.friends);
-      state.aud = aud;
-      document.querySelectorAll('.aud-pill-card').forEach(b => b.classList.toggle('active', b.dataset.aud === aud));
-      postModal.classList.remove('open');
-      e.target.reset();
-      switchTab('explore');
-      renderTopics();
-      renderFeed();
-    });
-
-    function inviteFriendToChat(friendId) {
-      const f = state.friends.find(x => x.id === friendId);
+    // ทักชวนเพื่อนเข้าห้องแชต LINE
+    function inviteFriendToChat(id) {
+      const f = state.friends.find(x => x.id === id);
       if (!f) return;
       const tid = 'friend_' + f.id;
       if (!state.threads[tid]) {
         state.threads[tid] = {
           id: tid,
-          friendId: f.id,
           type: 'friend',
-          typeLabel: 'เพื่อน',
+          typeLabel: f.topic,
           name: f.name,
-          status: `${f.topic} • ${f.zone}`,
-          avatar: f.avatar || CHAT_SINGLE_2_IMG,
+          status: `${f.zone} • ${f.cond}`,
+          avatar: f.avatar || CHAT_SINGLE_1_IMG,
           messages: [
-            { who: 'them', sender: f.name, avatar: f.avatar || CHAT_SINGLE_2_IMG, time: nowTimeStr(), text: `สวัสดี! ยินดีช่วยเรื่อง "${f.topic}" (${f.cond}) ว่างช่วง ${f.time} โซน ${f.zone} ถามรายละเอียดได้เลยนะ` },
-            { who: 'me', sender: state.user ? state.user.name : 'เรา', time: nowTimeStr(), read: true, text: `สวัสดีครับ สนใจทักชวนเรื่อง "${f.topic}" สะดวกช่วงไหนครับ` }
+            { who: 'them', sender: f.name.split(' ')[0], avatar: f.avatar || CHAT_SINGLE_1_IMG, time: nowTimeStr(), text: `สวัสดีครับ ยินดีเลย! สนใจให้ช่วยเรื่อง "${f.topic}" ช่วงไหนบอกได้เลยนะครับ` },
+            { who: 'me', sender: state.user ? state.user.name : 'เรา', time: nowTimeStr(), read: true, text: `สวัสดีครับ สนใจทักชวนเรื่อง ${f.help} (${f.cond})` }
           ]
         };
         storage.set('search_threads_v15', state.threads);
@@ -3834,66 +3934,75 @@
       switchTab('chat');
     }
 
+    // ระบบแชตสไตล์ LINE
     function updateChatCount() {
-      const n = Object.keys(state.threads).length;
-      document.getElementById('chatCount').textContent = n ? `(${n})` : '';
+      const count = Object.keys(state.threads).length;
+      const el = document.getElementById('chatCount');
+      if (el) el.textContent = count ? `(${count})` : '';
     }
 
-    document.querySelectorAll('#chatFilterPills .cf-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.chatFilter = btn.dataset.ctype;
-        document.querySelectorAll('#chatFilterPills .cf-pill').forEach(x => x.classList.toggle('active', x === btn));
+    document.querySelectorAll('#chatFilterPills .cf-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.chatFilter = pill.dataset.ctype;
+        document.querySelectorAll('#chatFilterPills .cf-pill').forEach(x => x.classList.toggle('active', x === pill));
         renderChatView();
       });
     });
 
     function renderChatView() {
-      const all = Object.values(state.threads);
-      const filtered = state.chatFilter === 'all' ? all : all.filter(t => t.type === state.chatFilter);
       const listEl = document.getElementById('chatThreadList');
-      listEl.innerHTML = filtered.map(th => {
-        const lastMsg = th.messages[th.messages.length - 1]?.text || '';
+      const allThreads = Object.values(state.threads);
+      const filtered = state.chatFilter === 'all'
+        ? allThreads
+        : allThreads.filter(t => t.type === state.chatFilter);
+
+      listEl.innerHTML = filtered.map(t => {
+        const lastMsg = t.messages[t.messages.length - 1];
+        const preview = lastMsg ? lastMsg.text : 'เริ่มสนทนา...';
         return `
-          <button type="button" class="thread-card ${String(th.id) === String(state.activeThreadId) ? 'selected' : ''}" data-tid="${th.id}">
-            <img class="thread-avatar" src="${th.avatar || LOGO_URL}" alt="${th.name}" onerror="this.src='${LOGO_URL}'" />
+          <button type="button" class="thread-card ${String(t.id) === String(state.activeThreadId) ? 'selected' : ''}" data-tid="${t.id}">
+            <img class="thread-avatar" src="${t.avatar || LOGO_URL}" alt="" onerror="this.src='${LOGO_URL}'" />
             <div style="flex:1;min-width:0;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <strong style="font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${th.name}</strong>
-                <span class="thread-type-tag">${th.typeLabel}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                <strong style="font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.name)}</strong>
+                <span class="thread-type-tag">${escapeHtml(t.typeLabel || 'แชต')}</span>
               </div>
-              <div style="font-size:0.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${lastMsg}</div>
+              <div style="font-size:0.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${escapeHtml(preview)}</div>
             </div>
           </button>
         `;
       }).join('');
+
       listEl.querySelectorAll('[data-tid]').forEach(btn => {
-        btn.addEventListener('click', () => { state.activeThreadId = btn.dataset.tid; renderChatView(); });
+        btn.addEventListener('click', () => {
+          const rawId = btn.dataset.tid;
+          state.activeThreadId = state.threads[rawId] ? rawId : Number(rawId);
+          renderChatView();
+        });
       });
 
-      const current = state.threads[state.activeThreadId] || filtered[0];
-      if (!current) return;
-      state.activeThreadId = current.id;
-      const roomAv = document.getElementById('lineRoomAvatar');
-      roomAv.src = current.avatar || LOGO_URL;
-      roomAv.onerror = () => { roomAv.src = LOGO_URL; };
-      document.getElementById('lineRoomName').textContent = current.name;
-      document.getElementById('lineRoomStatus').textContent = current.status;
-      document.getElementById('lineRoomBadge').textContent = current.typeLabel;
+      const active = state.threads[state.activeThreadId] || filtered[0] || allThreads[0];
+      if (!active) return;
+      state.activeThreadId = active.id;
+
+      document.getElementById('lineRoomAvatar').src = active.avatar || LOGO_URL;
+      document.getElementById('lineRoomName').textContent = active.name;
+      document.getElementById('lineRoomStatus').textContent = active.status || 'ออนไลน์';
+      document.getElementById('lineRoomBadge').textContent = active.typeLabel || 'LINE Chat';
 
       const msgBox = document.getElementById('lineMessages');
-      msgBox.innerHTML = `<span class="line-date-divider">วันนี้</span>` + current.messages.map(m => {
+      msgBox.innerHTML = `<span class="line-date-divider">วันนี้</span>` + active.messages.map(m => {
         const isMe = m.who === 'me';
-        const av = m.avatar || current.avatar || LOGO_URL;
         return `
           <div class="line-msg-unit ${isMe ? 'me' : 'them'}">
-            ${!isMe ? `<img class="line-msg-pic" src="${av}" alt="${m.sender}" onerror="this.src='${LOGO_URL}'" />` : ''}
+            ${!isMe ? `<img class="line-msg-pic" src="${m.avatar || active.avatar || LOGO_URL}" alt="" onerror="this.src='${LOGO_URL}'" />` : ''}
             <div class="line-msg-col">
-              ${!isMe ? `<span class="line-msg-sender">${m.sender}</span>` : ''}
+              ${!isMe ? `<span class="line-msg-sender">${escapeHtml(m.sender || active.name)}</span>` : ''}
               <div class="line-bubble-wrap">
-                <div class="line-bubble-box">${m.text}</div>
+                <div class="line-bubble-box">${escapeHtml(m.text)}</div>
                 <div class="line-msg-meta">
-                  ${isMe ? '<span class="line-read-tag">อ่านแล้ว</span>' : ''}
-                  <span>${m.time || 'เมื่อสักครู่'}</span>
+                  ${isMe && m.read ? '<span class="line-read-tag">อ่านแล้ว</span>' : ''}
+                  <span>${m.time || nowTimeStr()}</span>
                 </div>
               </div>
             </div>
@@ -3903,189 +4012,102 @@
       msgBox.scrollTop = msgBox.scrollHeight;
     }
 
-    function generateSmartChatReply(th, userText) {
-      const q = userText.toLowerCase();
-      const peer = th.friendId ? state.friends.find(x => x.id === th.friendId) : null;
-      const firstName = th.name.split(' ')[0];
+    function sendLineMessage(customText) {
+      const inp = document.getElementById('lineInput');
+      const txt = (typeof customText === 'string' ? customText : inp.value).trim();
+      if (!txt) return;
+      const active = state.threads[state.activeThreadId];
+      if (!active) return;
 
-      if (peer) {
-        if (q.includes('ราคา') || q.includes('กี่บาท') || q.includes('เรท') || q.includes('งบ') || q.includes('ค่า')) {
-          return `เรทของ${firstName}ตอนนี้คือ "${peer.cond}" ครับ (${peer.pkg}) ถ้างานด่วนหรือหลายคิวคุยปรับงบกันได้นะ`;
-        }
-        if (q.includes('ว่าง') || q.includes('กี่โมง') || q.includes('วันไหน') || q.includes('เสาร์') || q.includes('อาทิตย์') || q.includes('คิว')) {
-          return `ช่วงที่${firstName}สะดวกคือ "${peer.time}" ครับ สนใจนัดวันไหน เวลาไหนบอกได้เลย เดี๋ยวล็อกคิวไว้ให้!`;
-        }
-        if (q.includes('ที่ไหน') || q.includes('โซน') || q.includes('สถานที่') || q.includes('นัดเจอ') || q.includes('หาดใหญ่') || q.includes('สงขลา')) {
-          return `${firstName}รับงานโซน "${peer.zone}" เป็นหลักครับ นัดเจอจุดสาธารณะหรือคาเฟ่แถวนี้ได้หมดเลย`;
-        }
-        if (q.includes('บรีฟ') || q.includes('ตัวอย่าง') || q.includes('ผลงาน') || q.includes('ทำอะไรได้')) {
-          return `รายละเอียดงานของ${firstName}: ${peer.pkg} — ส่งบรีฟคร่าวๆ มาในแชตนี้ได้เลยครับ`;
-        }
-        if (q.includes('คอนเฟิร์ม') || q.includes('ตกลง') || q.includes('โอเค')) {
-          return `เรียบร้อยครับ! บันทึกนัดหมายเรื่อง "${peer.topic}" ไว้ให้แล้ว ถึงวันนัดเดี๋ยวทักเตือนอีกทีนะครับ 🙌`;
-        }
-        return `รับทราบครับ! สำหรับงาน "${peer.topic}" (${peer.cond}) ${firstName}พร้อมช่วยเต็มที่ มีรายละเอียดเวลาหรือสถานที่เพิ่มเติมพิมพ์บอกได้เลยครับ`;
-      }
-
-      if (q.includes('ราคา') || q.includes('เรท') || q.includes('งบ')) {
-        return `เรื่องงบประมาณเดี๋ยวส่งใบเสนอราคาและเรทแพ็กเกจให้ดูในแชตนี้นะครับ คุยกันได้สบายๆ`;
-      }
-      if (q.includes('ว่าง') || q.includes('คิว') || q.includes('เย็น') || q.includes('เวลา')) {
-        return `ช่วงเย็นหลัง 17:30 น. หรือเสาร์-อาทิตย์สะดวกคุยรายละเอียดเลยครับ นัดเวลาที่ลงตัวกันได้เลย`;
-      }
-      if (q.includes('ที่ไหน') || q.includes('โซน') || q.includes('นัด')) {
-        return `สะดวกนัดเจอแถว ${state.gpsZone} หรือจุดสาธารณะ/คาเฟ่ที่เดินทางง่ายทั้งสองฝ่ายครับ`;
-      }
-      if (q.includes('บรีฟ') || q.includes('ตัวอย่าง')) {
-        return `ได้เลยครับ เดี๋ยวอัปโหลดตัวอย่างงานและรายละเอียดบรีฟส่งตามไปให้ดูทันที`;
-      }
-      return `รับทราบข้อความแล้วครับ! เดี๋ยวเช็กคิวและรายละเอียดให้ตรงกับที่ถาม "${userText}" แล้วตอบกลับทันทีครับ`;
-    }
-
-    function sendLineMessage(txt) {
-      const clean = (txt || '').trim();
-      if (!clean) return;
-      const th = state.threads[state.activeThreadId];
-      if (!th) return;
-      th.messages.push({
+      active.messages.push({
         who: 'me',
         sender: state.user ? state.user.name : 'เรา',
         time: nowTimeStr(),
-        read: true,
-        text: clean
+        read: false,
+        text: txt
       });
+      if (typeof customText !== 'string') inp.value = '';
+      storage.set('search_threads_v15', state.threads);
       renderChatView();
+
       setTimeout(() => {
-        const replyText = generateSmartChatReply(th, clean);
-        th.messages.push({
+        const myLast = active.messages[active.messages.length - 1];
+        if (myLast && myLast.who === 'me') myLast.read = true;
+        active.messages.push({
           who: 'them',
-          sender: th.name.split(' ')[0],
-          avatar: th.avatar || CHAT_SINGLE_2_IMG,
+          sender: active.name.split(' ')[0],
+          avatar: active.avatar || CHAT_SINGLE_1_IMG,
           time: nowTimeStr(),
-          text: replyText
+          text: 'รับทราบครับ! เดี๋ยวเราดูรายละเอียดแล้วคอนเฟิร์มเวลาที่สะดวกให้อีกทีนะ 👍'
         });
         storage.set('search_threads_v15', state.threads);
         if (document.getElementById('view-chat').classList.contains('active')) {
           renderChatView();
         }
-      }, 450);
+      }, 650);
     }
 
-    document.getElementById('btnSendLine').addEventListener('click', () => {
-      const inp = document.getElementById('lineInput');
-      sendLineMessage(inp.value);
-      inp.value = '';
-    });
-    document.getElementById('lineInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        sendLineMessage(e.target.value);
-        e.target.value = '';
-      }
-    });
-    document.querySelectorAll('.quick-replies .qr-btn').forEach(btn => {
-      btn.addEventListener('click', () => sendLineMessage(btn.dataset.qr));
+    document.getElementById('btnSendLine').addEventListener('click', () => sendLineMessage());
+    document.getElementById('lineInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendLineMessage(); });
+    document.querySelectorAll('.qr-btn').forEach(b => {
+      b.addEventListener('click', () => sendLineMessage(b.dataset.qr));
     });
 
+    // หน้าโปรไฟล์ตัวเอง & สถานะการเข้าสู่ระบบ
     function getAvatarSrc() {
-      return (state.user && state.user.photo) ? state.user.photo : LOGO_URL;
+      if (state.user && state.user.photo) return state.user.photo;
+      return LOGO_URL;
     }
 
     function syncTopBarAuthAndStatus() {
-      const btnAuth = document.getElementById('btnHeaderAuth');
+      const en = state.lang === 'en';
       const statusBox = document.getElementById('topStatusBox');
       const statusText = document.getElementById('topStatusText');
-      const en = state.lang === 'en';
+      const authBtn = document.getElementById('btnHeaderAuth');
 
       if (state.user) {
-        btnAuth.textContent = state.user.name;
         statusBox.classList.add('logged-in');
-        statusText.textContent = en ? 'Logged in' : 'เข้าสู่ระบบแล้ว';
+        statusText.textContent = en ? 'Online' : 'เข้าสู่ระบบแล้ว';
+        authBtn.textContent = state.user.name || (en ? 'My Profile' : 'โปรไฟล์ของฉัน');
+        authBtn.title = state.user.name || '';
       } else {
-        btnAuth.textContent = en ? 'Login' : 'เข้าสู่ระบบ';
         statusBox.classList.remove('logged-in');
-        statusText.textContent = en ? 'Not logged in' : 'ยังไม่เข้าสู่ระบบ';
+        statusText.textContent = en ? 'Not signed in' : 'ยังไม่เข้าสู่ระบบ';
+        authBtn.textContent = en ? 'Sign In' : 'เข้าสู่ระบบ';
+        authBtn.title = '';
       }
     }
 
     function renderProfileView() {
-      syncTopBarAuthAndStatus();
-      const avSrc = getAvatarSrc();
-      const mainAv = document.getElementById('profMainAvatar');
-      mainAv.src = avSrc;
-      mainAv.onerror = () => { mainAv.src = LOGO_URL; };
-
-      const composerAv = document.getElementById('fbComposerAvatar');
-      if (composerAv) {
-        composerAv.src = avSrc;
-        composerAv.onerror = () => { composerAv.src = LOGO_URL; };
-      }
+      const av = document.getElementById('profMainAvatar');
+      av.src = getAvatarSrc();
+      av.onerror = () => { av.src = LOGO_URL; };
 
       document.getElementById('vibeText').textContent = VIBES[state.vibeIdx % VIBES.length];
 
       if (state.user) {
+        document.getElementById('profDisplayHeading').textContent = state.user.name;
+        document.getElementById('profDisplayBio').textContent = state.user.bio || 'ยังไม่ได้เขียนคำอธิบายตัวอย่าง ลองกรอกด้านล่างได้เลย';
         document.getElementById('authBox').style.display = 'none';
         document.getElementById('loggedEditBox').style.display = 'block';
-        document.getElementById('profDisplayHeading').textContent = state.user.name;
-        document.getElementById('profDisplayBio').textContent = state.user.sampleDesc || 'ยังไม่ได้เขียนคำอธิบายตัวอย่าง';
         document.getElementById('infoEmail').textContent = state.user.email || '-';
         document.getElementById('infoPhone').textContent = state.user.phone || '-';
-        document.getElementById('infoExtra').textContent = state.user.extraInfo || '-';
+        document.getElementById('infoExtra').textContent = state.user.extra || '-';
         document.getElementById('editPhotoUrl').value = state.user.photo || '';
-        document.getElementById('editExtraInfo').value = state.user.extraInfo || '';
-        document.getElementById('editSampleDesc').value = state.user.sampleDesc || '';
+        document.getElementById('editExtraInfo').value = state.user.extra || '';
+        document.getElementById('editSampleDesc').value = state.user.bio || '';
       } else {
-        document.getElementById('authBox').style.display = 'block';
-        document.getElementById('loggedEditBox').style.display = 'none';
         document.getElementById('profDisplayHeading').textContent = 'ผู้ใช้งาน SEARCH ()';
         document.getElementById('profDisplayBio').textContent = 'ยังไม่ได้เขียนคำอธิบายตัวอย่าง ลองกรอกด้านล่างได้เลย';
-        document.getElementById('authTitle').textContent = state.loginMode ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก / เข้าสู่ระบบ';
-        document.getElementById('btnSwitchAuth').textContent = state.loginMode ? 'สลับเป็นสมัครสมาชิก' : 'สลับเป็นเข้าสู่ระบบ';
-        document.getElementById('wrapName').style.display = state.loginMode ? 'none' : 'flex';
-        document.getElementById('wrapPhone').style.display = state.loginMode ? 'none' : 'flex';
-        document.getElementById('regName').required = !state.loginMode;
-        document.getElementById('regPhone').required = !state.loginMode;
-        document.getElementById('btnAuthSubmit').textContent = state.loginMode ? 'เข้าสู่ระบบ' : 'บันทึกและเข้าสู่ระบบ';
+        document.getElementById('authBox').style.display = 'block';
+        document.getElementById('loggedEditBox').style.display = 'none';
       }
     }
 
-    document.getElementById('btnSwitchAuth').addEventListener('click', () => {
-      state.loginMode = !state.loginMode;
-      renderProfileView();
-    });
-
-    document.getElementById('authForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('regEmail').value.trim();
-      const photoUrl = document.getElementById('regPhotoUrl').value.trim();
-      const extraInfo = document.getElementById('regExtraInfo').value.trim();
-      const sampleDesc = document.getElementById('regSampleDesc').value.trim();
-      const name = state.loginMode
-        ? (email.split('@')[0] || 'สมาชิก')
-        : document.getElementById('regName').value.trim();
-      const phone = state.loginMode ? '-' : document.getElementById('regPhone').value.trim();
-
-      state.user = {
-        name,
-        phone,
-        email,
-        photo: photoUrl || LOGO_URL,
-        extraInfo: extraInfo || state.gpsZone,
-        sampleDesc: sampleDesc || 'พร้อมช่วยงานและทำกิจกรรมร่วมกับเพื่อนๆ'
-      };
-      storage.set('search_user_v15', state.user);
-      renderProfileView();
-      renderSocialPosts();
-    });
-
-    document.getElementById('btnSaveProfileEdit').addEventListener('click', () => {
-      if (!state.user) return;
-      const newPhoto = document.getElementById('editPhotoUrl').value.trim();
-      if (newPhoto) state.user.photo = newPhoto;
-      state.user.extraInfo = document.getElementById('editExtraInfo').value.trim();
-      state.user.sampleDesc = document.getElementById('editSampleDesc').value.trim();
-      storage.set('search_user_v15', state.user);
-      renderProfileView();
-      renderSocialPosts();
+    document.getElementById('btnCycleVibe').addEventListener('click', () => {
+      state.vibeIdx = (state.vibeIdx + 1) % VIBES.length;
+      storage.set('search_vibe_idx', state.vibeIdx);
+      document.getElementById('vibeText').textContent = VIBES[state.vibeIdx];
     });
 
     document.getElementById('profFileInput').addEventListener('change', (e) => {
@@ -4094,85 +4116,148 @@
       const reader = new FileReader();
       reader.onload = () => {
         if (!state.user) {
-          state.user = {
-            name: 'สมาชิก SEARCH ()',
-            phone: '-',
-            email: '-',
-            photo: reader.result,
-            extraInfo: state.gpsZone,
-            sampleDesc: ''
-          };
+          state.user = { name: 'สมาชิก SEARCH ()', email: '', phone: '', extra: '', bio: '', photo: reader.result };
         } else {
           state.user.photo = reader.result;
         }
         storage.set('search_user_v15', state.user);
+        syncTopBarAuthAndStatus();
         renderProfileView();
         renderSocialPosts();
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      state.user = null;
-      storage.set('search_user_v15', null);
+    document.getElementById('btnSparkleBurst').addEventListener('click', () => {
+      const hero = document.querySelector('.profile-hero');
+      if (!hero) return;
+      hero.style.boxShadow = '0 0 0 4px rgba(43, 149, 246, 0.35), 0 18px 40px rgba(21, 101, 192, 0.25)';
+      setTimeout(() => { hero.style.boxShadow = ''; }, 900);
+    });
+
+    document.getElementById('btnSwitchAuth').addEventListener('click', () => {
+      state.loginMode = !state.loginMode;
+      document.getElementById('wrapName').style.display = state.loginMode ? 'none' : 'flex';
+      document.getElementById('wrapPhone').style.display = state.loginMode ? 'none' : 'flex';
+      document.getElementById('regName').required = !state.loginMode;
+      document.getElementById('regPhone').required = !state.loginMode;
+      document.getElementById('authTitle').textContent = state.loginMode ? 'เข้าสู่ระบบด้วยอีเมล' : 'สมัครสมาชิก / เข้าสู่ระบบ';
+      document.getElementById('btnSwitchAuth').textContent = state.loginMode ? 'สลับเป็นสมัครสมาชิก' : 'สลับเป็นเข้าสู่ระบบ';
+      document.getElementById('btnAuthSubmit').textContent = state.loginMode ? 'เข้าสู่ระบบทันที' : 'บันทึกและเข้าสู่ระบบ';
+    });
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim();
+      const name = state.loginMode ? (email.split('@')[0] || 'สมาชิก SEARCH ()') : document.getElementById('regName').value.trim();
+      state.user = {
+        name,
+        phone: document.getElementById('regPhone').value.trim(),
+        email,
+        photo: document.getElementById('regPhotoUrl').value.trim() || LOGO_URL,
+        extra: document.getElementById('regExtraInfo').value.trim(),
+        bio: document.getElementById('regSampleDesc').value.trim()
+      };
+      storage.set('search_user_v15', state.user);
+      syncTopBarAuthAndStatus();
       renderProfileView();
       renderSocialPosts();
     });
 
-    document.getElementById('btnCycleVibe').addEventListener('click', () => {
-      state.vibeIdx = (state.vibeIdx + 1) % VIBES.length;
-      storage.set('search_vibe_idx', state.vibeIdx);
+    document.getElementById('btnSaveProfileEdit').addEventListener('click', () => {
+      if (!state.user) return;
+      const urlVal = document.getElementById('editPhotoUrl').value.trim();
+      if (urlVal) state.user.photo = urlVal;
+      state.user.extra = document.getElementById('editExtraInfo').value.trim();
+      state.user.bio = document.getElementById('editSampleDesc').value.trim();
+      storage.set('search_user_v15', state.user);
+      syncTopBarAuthAndStatus();
       renderProfileView();
+      renderSocialPosts();
     });
 
-    document.getElementById('btnSparkleBurst').addEventListener('click', () => {
-      const hero = document.querySelector('.profile-hero');
-      hero.style.boxShadow = '0 0 0 3px #7cc4ff, 0 18px 36px rgba(43, 149, 246, 0.35)';
-      setTimeout(() => { hero.style.boxShadow = ''; }, 700);
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      state.user = null;
+      storage.set('search_user_v15', null);
+      syncTopBarAuthAndStatus();
+      renderProfileView();
+      renderSocialPosts();
     });
 
-    // เอฟเฟกต์ค่อยๆ จางชัดและลอยขึ้นเมื่อเลื่อนหน้าลงมาด้านล่าง
-    (function initBottomScrollReveal() {
-      const targets = document.querySelectorAll(
-        '.tsu-guide-kicker, .tsu-guide-heading, .tsu-why-item, .tsu-step-item, .site-footer'
-      );
-      targets.forEach((el, idx) => {
-        el.classList.add('scroll-reveal-up');
-        el.style.transitionDelay = `${(idx % 3) * 0.08}s`;
+    // Modal ลงประกาศรับงาน ("เริ่มรับงาน")
+    const postModal = document.getElementById('postModal');
+    document.getElementById('btnOpenPost').addEventListener('click', () => {
+      if (state.user && state.user.name) {
+        document.getElementById('pName').value = state.user.name;
+      }
+      postModal.classList.add('open');
+    });
+    document.getElementById('btnClosePost').addEventListener('click', () => postModal.classList.remove('open'));
+    postModal.addEventListener('click', (e) => { if (e.target === postModal) postModal.classList.remove('open'); });
+
+    document.getElementById('postForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const topicVal = document.getElementById('pTopic').value;
+      const topicObj = TOPICS.find(t => t.id === topicVal);
+      const priceVal = Number(document.getElementById('pPrice').value) || 0;
+      const newFriend = {
+        id: Date.now(),
+        aud: document.getElementById('pAud').value,
+        macro: topicObj ? topicObj.macro : 'popular',
+        topic: topicVal,
+        name: document.getElementById('pName').value.trim(),
+        help: document.getElementById('pHelp').value.trim(),
+        time: document.getElementById('pTime').value.trim(),
+        zone: document.getElementById('pZone').value.trim(),
+        cond: priceVal === 0 ? 'เริ่ม 0.- (คุยเงื่อนไขกันได้)' : `เริ่ม ${priceVal}.-`,
+        price: priceVal,
+        rating: 5.0,
+        done: 1,
+        photo: document.getElementById('pPhoto').value.trim() || (topicObj ? topicObj.img : skyImg(topicVal, '')),
+        avatar: getAvatarSrc(),
+        pkg: document.getElementById('pHelp').value.trim(),
+        reviews: ['เพิ่งลงประกาศใหม่ พร้อมรับงานและพูดคุยรายละเอียดทันที'],
+        tags: [topicVal, 'พร้อมรับงาน']
+      };
+      state.friends.unshift(newFriend);
+      storage.set('search_friends_v15', state.friends);
+      postModal.classList.remove('open');
+      e.target.reset();
+      state.aud = newFriend.aud;
+      document.querySelectorAll('.aud-pill-card').forEach(x => x.classList.toggle('active', x.dataset.aud === state.aud));
+      renderTopics();
+      renderFeed();
+    });
+
+    // Scroll reveal animation สำหรับส่วนแนะนำ TSU.Search และ Footer
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.tsu-why-item, .tsu-step-item, .site-footer');
+      targets.forEach(el => {
+        if (!el.classList.contains('site-footer')) el.classList.add('scroll-reveal-up');
       });
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-revealed');
-              observer.unobserve(entry.target);
+              obs.unobserve(entry.target);
             }
           });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-      );
+        }, { threshold: 0.12 });
+        targets.forEach(el => obs.observe(el));
+      } else {
+        targets.forEach(el => el.classList.add('is-revealed'));
+      }
+    }
 
-      targets.forEach((el) => observer.observe(el));
-
-      setTimeout(() => {
-        targets.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.92) {
-            el.classList.add('is-revealed');
-            observer.unobserve(el);
-          }
-        });
-      }, 150);
-    })();
-
-    // เริ่มต้นแสดงผลทั้งหมด
+    // เริ่มต้นการทำงานทั้งหมด
     applyLanguage();
+    syncAi(false);
     renderTopics();
     renderFeed();
     renderSocialPosts();
     updateChatCount();
-    syncAi(false);
+    initScrollReveal();
   </script>
 </body>
 </html>
